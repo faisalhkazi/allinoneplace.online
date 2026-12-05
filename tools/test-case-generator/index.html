@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Case Generator: Positive, Negative &amp; Boundary Cases | All in One Place</title>
+<meta name="description" content="Describe your form fields and get positive, negative and boundary test cases with inputs and expected results. Export as CSV.">
+<link rel="canonical" href="https://allinoneplace.online/tools/test-case-generator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Test Case Generator: Positive, Negative &amp; Boundary Cases | All in One Place">
+<meta property="og:description" content="Describe your form fields and get positive, negative and boundary test cases with inputs and expected results. Export as CSV.">
+<meta property="og:url" content="https://allinoneplace.online/tools/test-case-generator/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Test Case Generator", "url": "https://allinoneplace.online/tools/test-case-generator/", "description": "Describe your form fields and get positive, negative and boundary test cases with inputs and expected results. Export as CSV.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "QA & Testing", "item": "https://allinoneplace.online/?c=qa"}, {"@type": "ListItem", "position": 3, "name": "Test Case Generator", "item": "https://allinoneplace.online/tools/test-case-generator/"}]}]</script>
+</head>
+<body class="ds" data-tool="test-case-generator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=qa#browse">QA &amp; Testing</a></li><li aria-current="page">Test Case Generator</li></ol>
+<h1>Test Case Generator</h1>
+<p class="lede">List the fields on a form or API and generate positive, negative and boundary test cases for each, ready to export.</p>
+<section class="tool-panel" aria-label="Test Case Generator">
+<div class="field"><label for="feat">Feature or screen name</label><input id="feat" value="Sign-up form" autocomplete="off"></div>
+<div id="fl"></div>
+<div class="action-row"><button type="button" class="secondary-btn" id="addf">Add field</button></div>
+<div class="action-row"><button type="button" class="primary-btn" id="go">Generate test cases</button><button type="button" class="secondary-btn" id="csv">Download CSV</button><button type="button" class="secondary-btn" data-copy="plain">Copy as text</button></div>
+<div class="result"><div class="err" id="err" role="alert"></div><div id="sum" class="mini-note"></div><div style="overflow:auto"><table class="tbl" id="tb"></table></div><textarea id="plain" hidden></textarea></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Add each input on the form or API request and say what type it is, whether it is required and its limits. The generator produces positive cases (should work), negative cases (should be rejected), boundary cases at and just beyond each limit, and edge cases such as Unicode input, SQL and script characters, and keyboard use.</p><p>The list is a starting point built from common testing techniques (boundary value analysis and equivalence partitioning). Remove cases that do not apply and add the business rules only you know. Export it as CSV for a test-management tool or spreadsheet.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Does it understand my application?</summary><p>No. It applies standard testing patterns to the field types and limits you enter, so review and extend the list with your own business rules.</p></details><details><summary>Can I import the cases elsewhere?</summary><p>Yes. Download the CSV and import it into a spreadsheet or test-management tool.</p></details><details><summary>Is anything sent to a server?</summary><p>No. Cases are generated in your browser.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="qa"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const KINDS={text:'Text',email:'Email',number:'Number',password:'Password',date:'Date',select:'Dropdown'};
+function addField(n,k,req,min,max){
+  const d=document.createElement('div');d.className='field-row';d.style.alignItems='end';
+  d.innerHTML='<div class="field"><label>Field name</label><input class="fn" aria-label="Field name" autocomplete="off"></div><div class="field"><label>Type</label><select class="fk" aria-label="Field type">'+Object.keys(KINDS).map(x=>'<option value="'+x+'">'+KINDS[x]+'</option>').join('')+'</select></div><div class="field" style="max-width:110px"><label class="lmin">Min length</label><input class="fmin" aria-label="Minimum" type="number" min="0"></div><div class="field" style="max-width:110px"><label class="lmax">Max length</label><input class="fmax" aria-label="Maximum" type="number" min="0"></div><label class="check"><input class="fr" type="checkbox" aria-label="Required"> Required</label><button type="button" class="secondary-btn rm" aria-label="Remove field">×</button>';
+  d.querySelector('.fn').value=n||'';d.querySelector('.fk').value=k||'text';d.querySelector('.fr').checked=!!req;d.querySelector('.fmin').value=min==null?'':min;d.querySelector('.fmax').value=max==null?'':max;
+  const lab=()=>{const num=d.querySelector('.fk').value==='number';d.querySelector('.lmin').textContent=num?'Min value':'Min length';d.querySelector('.lmax').textContent=num?'Max value':'Max length'};lab();d.querySelector('.fk').onchange=lab;
+  d.querySelector('.rm').onclick=()=>d.remove();$('fl').appendChild(d);
+}
+let cases=[];
+function gen(){
+  const err=$('err');err.textContent='';cases=[];
+  const feat=$('feat').value.trim()||'Feature';
+  const fields=[...document.querySelectorAll('#fl .field-row')].map(r=>({n:r.querySelector('.fn').value.trim(),k:r.querySelector('.fk').value,req:r.querySelector('.fr').checked,min:r.querySelector('.fmin').value===''?null:+r.querySelector('.fmin').value,max:r.querySelector('.fmax').value===''?null:+r.querySelector('.fmax').value}));
+  if(!fields.length){err.textContent='Add at least one field.';return}
+  for(const f of fields){if(!f.n){err.textContent='Every field needs a name.';return}if(f.min!=null&&f.max!=null&&f.min>f.max){err.textContent='Field "'+f.n+'": min cannot be greater than max.';return}}
+  const add=(f,type,scenario,input,expected)=>cases.push({id:'TC-'+String(cases.length+1).padStart(3,'0'),field:f.n,type:type,scenario:scenario,input:input,expected:expected});
+  const rep=(c,n)=>new Array(n+1).join(c);
+  for(const f of fields){
+    const N=f.n;
+    if(f.req){add(f,'Negative','Leave '+N+' empty','(empty)','Validation error shown: '+N+' is required; form not submitted');
+      add(f,'Negative',N+' contains only spaces','"   "','Treated as empty; required error shown')}
+    else add(f,'Positive',N+' left empty (optional)','(empty)','Form accepted; no error for '+N);
+    if(f.k==='text'||f.k==='password'){
+      add(f,'Positive','Valid '+N,f.k==='password'?'Str0ng!Passw0rd':'Sample value','Accepted');
+      if(f.min!=null&&f.min>0){add(f,'Boundary',N+' exactly at minimum length ('+f.min+')',rep('a',f.min),'Accepted');if(f.min>1)add(f,'Boundary',N+' one below minimum ('+(f.min-1)+')',rep('a',f.min-1),'Validation error: minimum length is '+f.min)}
+      if(f.max!=null){add(f,'Boundary',N+' exactly at maximum length ('+f.max+')',rep('a',f.max),'Accepted');add(f,'Boundary',N+' one above maximum ('+(f.max+1)+')',rep('a',f.max+1),'Rejected or truncated; error shown for maximum length '+f.max)}
+      add(f,'Negative',N+' with HTML/script characters','<scr'+'ipt>alert(1)<'+'/scr'+'ipt>','Input escaped or rejected; no script executes');
+      add(f,'Negative',N+' with SQL metacharacters',"' OR '1'='1",'Treated as plain text; no query error or data exposure');
+      add(f,'Edge',N+' with Unicode and emoji','Zoë 李 😀','Handled correctly (accepted or clear message), stored and displayed intact');
+      if(f.k==='password'){add(f,'Negative',N+' too weak','12345','Strength/validation message shown');add(f,'Edge',N+' is masked on screen','(typed value)','Characters hidden; no value in URL or logs')}}
+    if(f.k==='email'){
+      add(f,'Positive','Valid '+N,'user@example.com','Accepted');add(f,'Positive',N+' with plus tag and subdomain','user+tag@mail.example.co.uk','Accepted');
+      ['plainaddress','user@','@example.com','user@@example.com','user@example','user name@example.com'].forEach(v=>add(f,'Negative','Invalid '+N+' format',v,'Validation error: enter a valid email'));
+      add(f,'Edge',N+' with leading/trailing spaces','  user@example.com  ','Trimmed and accepted, or clear error');add(f,'Edge',N+' in upper case','USER@EXAMPLE.COM','Accepted; treated case-insensitively')}
+    if(f.k==='number'){
+      add(f,'Positive','Valid '+N,f.min!=null&&f.max!=null?String(Math.round((f.min+f.max)/2)):'10','Accepted');
+      if(f.min!=null){add(f,'Boundary',N+' at minimum ('+f.min+')',String(f.min),'Accepted');add(f,'Boundary',N+' below minimum ('+(f.min-1)+')',String(f.min-1),'Validation error: minimum is '+f.min)}
+      if(f.max!=null){add(f,'Boundary',N+' at maximum ('+f.max+')',String(f.max),'Accepted');add(f,'Boundary',N+' above maximum ('+(f.max+1)+')',String(f.max+1),'Validation error: maximum is '+f.max)}
+      add(f,'Negative',N+' with letters','abc','Rejected: numbers only');add(f,'Edge',N+' is zero','0','Accepted or rejected according to rules');add(f,'Edge',N+' negative','-1','Accepted or rejected according to rules');add(f,'Edge',N+' decimal','1.5','Accepted or rejected according to rules');add(f,'Edge',N+' very large','99999999999999999999','Handled without error or overflow')}
+    if(f.k==='date'){
+      add(f,'Positive','Valid '+N,'2025-06-15','Accepted');add(f,'Negative','Impossible date','2025-02-30','Validation error');add(f,'Negative','Wrong format','15/6/25xx','Validation error');
+      add(f,'Boundary','Leap day','2024-02-29','Accepted');add(f,'Boundary','Non-leap Feb 29','2025-02-29','Validation error');add(f,'Edge','Date in the past','1900-01-01','Accepted or rejected according to rules');add(f,'Edge','Date in the far future','2999-12-31','Accepted or rejected according to rules')}
+    if(f.k==='select'){
+      add(f,'Positive','Choose each valid option for '+N,'(each option in turn)','Accepted; correct value saved');add(f,'Negative','Submit default placeholder for '+N,'(Select…)',f.req?'Validation error: choose an option':'Accepted as empty');add(f,'Negative','Tampered value for '+N,'(value not in list)','Rejected server-side')}
+  }
+  add({n:'(form)'},'Positive','Submit '+feat+' with all fields valid','(all valid)','Success confirmation; data saved once');
+  add({n:'(form)'},'Negative','Submit '+feat+' with every field empty','(all empty)','Errors for each required field; nothing saved');
+  add({n:'(form)'},'Edge','Double-click Submit','(valid data, two quick clicks)','Only one record created');
+  add({n:'(form)'},'Edge','Press Enter key to submit','(valid data)','Behaves same as clicking Submit');
+  add({n:'(form)'},'Edge','Keyboard-only: tab through all fields','(Tab / Shift+Tab)','Logical focus order, visible focus, labels read by screen reader');
+  render(feat);
+}
+function render(feat){
+  const tb=$('tb');tb.innerHTML='<thead><tr><th>ID</th><th>Field</th><th>Type</th><th>Scenario</th><th>Input</th><th>Expected result</th></tr></thead><tbody>'+cases.map(c=>'<tr><td>'+esc(c.id)+'</td><td>'+esc(c.field)+'</td><td>'+c.type+'</td><td>'+esc(c.scenario)+'</td><td class="mono">'+esc(c.input)+'</td><td>'+esc(c.expected)+'</td></tr>').join('')+'</tbody>';
+  const cnt={};cases.forEach(c=>cnt[c.type]=(cnt[c.type]||0)+1);
+  $('sum').textContent=cases.length+' test cases for “'+feat+'”: '+Object.keys(cnt).map(k=>cnt[k]+' '+k.toLowerCase()).join(', ')+'.';
+  $('plain').value=cases.map(c=>c.id+' ['+c.type+'] '+c.scenario+'\n  Input: '+c.input+'\n  Expected: '+c.expected).join('\n\n');
+}
+const cc=v=>{v=String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+$('csv').onclick=()=>{if(!cases.length)return;download('test-cases.csv',['ID,Field,Type,Scenario,Input,Expected result'].concat(cases.map(c=>[c.id,c.field,c.type,c.scenario,c.input,c.expected].map(cc).join(','))).join('\n'),'text/csv')};
+$('addf').onclick=()=>addField('','text',false);$('go').onclick=gen;
+addField('Full name','text',true,2,50);addField('Email','email',true);addField('Password','password',true,8,64);addField('Age','number',false,18,99);gen();
+
+</script>
+</body>
+</html>

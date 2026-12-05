@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume &amp; Job Description Keyword Matcher | All in One Place</title>
+<meta name="description" content="Paste a job description and your resume to see which keywords from the job appear in your resume and which are missing. Private, in your browser, for any role.">
+<link rel="canonical" href="https://allinoneplace.online/tools/resume-job-match-analyzer/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resume &amp; Job Description Keyword Matcher | All in One Place">
+<meta property="og:description" content="Paste a job description and your resume to see which keywords from the job appear in your resume and which are missing. Private, in your browser, for any role.">
+<meta property="og:url" content="https://allinoneplace.online/tools/resume-job-match-analyzer/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resume & Job Match Analyzer", "url": "https://allinoneplace.online/tools/resume-job-match-analyzer/", "description": "Paste a job description and your resume to see which keywords from the job appear in your resume and which are missing. Private, in your browser, for any role.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Career", "item": "https://allinoneplace.online/?c=career"}, {"@type": "ListItem", "position": 3, "name": "Resume & Job Match Analyzer", "item": "https://allinoneplace.online/tools/resume-job-match-analyzer/"}]}]</script>
+</head>
+<body class="ds" data-tool="resume-job-match-analyzer">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=career#browse">Career</a></li><li aria-current="page">Resume &amp; Job Match Analyzer</li></ol>
+<h1>Resume &amp; Job Match Analyzer</h1>
+<p class="lede">Compare your resume with a job posting. See the keywords the posting emphasises, which ones you already cover and which you are missing.</p>
+<section class="tool-panel" aria-label="Resume &amp; Job Match Analyzer">
+<div class="field"><label for="jd">Job description</label><textarea id="jd" rows="8" placeholder="Paste the job posting here"></textarea></div>
+<div class="field"><label for="cv">Your resume text (optional)</label><textarea id="cv" rows="8" placeholder="Paste your resume text to compare. Leave empty to only analyse the job description."></textarea></div>
+<div class="action-row"><button type="button" class="primary-btn" id="go">Analyze</button><button type="button" class="secondary-btn" id="clr">Clear</button></div>
+<div class="result"><div class="err" id="err" role="alert"></div><div id="out"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Paste the job posting, and optionally your resume. The tool finds the words and two-word phrases that the posting repeats most, ignoring filler such as “the” or “experience”, then checks which of them appear in your resume.</p><p>It works for any occupation: nurses, accountants, developers or designers. Nothing is uploaded; the comparison is simple text matching in your browser. Treat the result as a prompt to review your wording, not as a score a hiring system will assign.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is my resume stored?</summary><p>No. The text stays in your browser and is not sent anywhere.</p></details><details><summary>Is the percentage an ATS score?</summary><p>No. It only shows how many of the posting’s most repeated terms appear in your text.</p></details><details><summary>Should I add every missing keyword?</summary><p>No. Add only terms that truthfully describe your experience, and use them in context rather than as a list.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="career"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const STOP=new Set(('a able about above across after all also am an and any are as at be because been before being below between both but by can could did do does doing down during each either else etc few for from further had has have having he her here hers him his how i if in into is it its just may me might more most must my no nor not of off on once only or other our ours out over own per same she should so some such than that the their theirs them then there these they this those through to too under until up us very via was we were what when where which while who whom why will with within without would you your yours able including include includes ability candidate candidates role roles job jobs position work working works team teams company looking seeking join years year plus strong good great excellent required requirements preferred responsibilities responsible experience experienced skills skill knowledge using use used new well need needs must etc will across within ensure support help provide providing'.split(' ')));
+function tok(t){return (t.toLowerCase().replace(/[^a-z0-9+#.\/\s-]/g,' ').replace(/(^|\s)[.\-\/]+|[.\-\/]+(?=\s|$)/g,' ').match(/[a-z0-9][a-z0-9+#.\/-]*/g)||[])}
+function terms(text){
+  const w=tok(text),f={};
+  const ok=x=>x.length>1&&!STOP.has(x)&&!/^\d+$/.test(x);
+  w.forEach(x=>{if(ok(x))f[x]=(f[x]||0)+1});
+  for(let i=0;i<w.length-1;i++){const a=w[i],b=w[i+1];if(ok(a)&&ok(b)){const k=a+' '+b;f[k]=(f[k]||0)+1}}
+  return f}
+function has(cvTokens,cvText,term){return term.indexOf(' ')>-1?cvText.indexOf(term)>-1:cvTokens.has(term)}
+function run(){
+  const err=$('err'),out=$('out');err.textContent='';out.innerHTML='';
+  const jd=$('jd').value.trim(),cv=$('cv').value.trim();
+  if(jd.split(/\s+/).length<20){err.textContent='Paste a fuller job description (at least about 20 words).';return}
+  const f=terms(jd);
+  let list=Object.keys(f).map(k=>({t:k,c:f[k]}));
+  const uni=list.filter(x=>x.t.indexOf(' ')<0&&(x.c>1||x.t.length>3));
+  const bi=list.filter(x=>x.t.indexOf(' ')>-1&&x.c>1);
+  let top=uni.sort((a,b)=>b.c-a.c||a.t.localeCompare(b.t)).slice(0,25).concat(bi.sort((a,b)=>b.c-a.c).slice(0,8));
+  // drop unigrams that only appear as part of a chosen phrase with equal count
+  top=top.filter(x=>x.t.indexOf(' ')>-1||!bi.some(b=>b.t.split(' ').indexOf(x.t)>-1&&b.c>=x.c&&top.indexOf(b)>-1&&b.c===x.c));
+  if(!top.length){err.textContent='Not enough repeated terms to analyse. Paste a longer posting.';return}
+  let html='';
+  if(!cv){
+    html+='<h3>Terms the posting emphasises</h3><p class="mini-note">Ranked by how often they appear. Paste your resume above to see which you cover.</p><div class="chips">'+top.map(x=>'<span class="chip">'+esc(x.t)+' <small>×'+x.c+'</small></span>').join(' ')+'</div>';
+  } else {
+    const cvl=cv.toLowerCase(),ct=new Set(tok(cv));
+    const hit=top.filter(x=>has(ct,cvl,x.t)),miss=top.filter(x=>!has(ct,cvl,x.t));
+    const pct=Math.round(hit.length/top.length*100);
+    html+='<div class="stat-grid"><div class="stat"><b>'+pct+'%</b><span>of '+top.length+' key terms found</span></div><div class="stat"><b>'+hit.length+'</b><span>matched</span></div><div class="stat"><b>'+miss.length+'</b><span>missing</span></div></div>';
+    html+='<h3>Missing from your resume</h3>'+(miss.length?'<div class="chips">'+miss.map(x=>'<span class="chip">'+esc(x.t)+' <small>×'+x.c+'</small></span>').join(' ')+'</div><p class="mini-note">Add a term only where it honestly describes your experience. Using the posting’s own wording where it is true helps both people and keyword-based screening.</p>':'<p>Nothing missing. Every key term appears in your resume.</p>');
+    html+='<h3>Already covered</h3><div class="chips">'+hit.map(x=>'<span class="chip">'+esc(x.t)+'</span>').join(' ')+'</div>';
+  }
+  html+='<p class="mini-note">This measures keyword overlap only. It is not an applicant-tracking-system score, and real employers also look at experience, results and fit.</p>';
+  out.innerHTML=html;
+}
+$('go').onclick=run;$('clr').onclick=()=>{$('jd').value='';$('cv').value='';$('out').innerHTML='';$('err').textContent=''};
+
+</script>
+</body>
+</html>

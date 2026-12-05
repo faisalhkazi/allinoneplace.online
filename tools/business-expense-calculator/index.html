@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Expense Calculator | All in One Place</title>
+<meta name="description" content="List your business expenses, mark them monthly, yearly or one-time, and see monthly cost, annual cost, first-year total and a category breakdown. Export to CSV.">
+<link rel="canonical" href="https://allinoneplace.online/tools/business-expense-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business Expense Calculator | All in One Place">
+<meta property="og:description" content="List your business expenses, mark them monthly, yearly or one-time, and see monthly cost, annual cost, first-year total and a category breakdown. Export to CSV.">
+<meta property="og:url" content="https://allinoneplace.online/tools/business-expense-calculator/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Business Expense Calculator", "url": "https://allinoneplace.online/tools/business-expense-calculator/", "description": "List your business expenses, mark them monthly, yearly or one-time, and see monthly cost, annual cost, first-year total and a category breakdown. Export to CSV.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Business", "item": "https://allinoneplace.online/?c=business"}, {"@type": "ListItem", "position": 3, "name": "Business Expense Calculator", "item": "https://allinoneplace.online/tools/business-expense-calculator/"}]}]</script>
+</head>
+<body class="ds" data-tool="business-expense-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=business#browse">Business</a></li><li aria-current="page">Business Expense Calculator</li></ol>
+<h1>Business Expense Calculator</h1>
+<p class="lede">Add your costs and see what your business spends per month, per year and in its first year.</p>
+<section class="tool-panel" aria-label="Business Expense Calculator">
+<table class="tbl" id="exp"><thead><tr><th>Expense</th><th>Category</th><th>Amount</th><th>Frequency</th><th></th></tr></thead><tbody></tbody></table>
+<datalist id="cats"><option>Rent</option><option>Software</option><option>Equipment</option><option>Marketing</option><option>Salaries</option><option>Utilities</option><option>Travel</option><option>Professional fees</option></datalist>
+<div class="action-row"><button type="button" class="secondary-btn" id="add">Add expense</button><button type="button" class="secondary-btn" id="csv">Download CSV</button><button type="button" class="secondary-btn" id="clear">Clear all</button></div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Monthly expenses count as they are. Yearly expenses are divided by 12 to get a monthly equivalent. One-time costs are kept apart, so they do not inflate your regular monthly figure. The first-year total is twelve months of recurring cost plus every one-time cost.</p>
+<p>Use the category column to see where the money goes. The table ranks categories by their first-year cost and share of the total. Your list is not stored anywhere; download the CSV if you want to keep it.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is my expense list saved?</summary><p>No. Everything stays on the page and disappears when you close it. Use Download CSV to keep a copy.</p></details><details><summary>Why are one-time costs separate?</summary><p>A laptop or a licence fee is not a monthly cost. Keeping it separate shows your true running cost, while the first-year total still includes it.</p></details><details><summary>Can I use any currency?</summary><p>Yes. The calculator only adds numbers, so the currency is up to you.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="business"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+function addRow(n,c,a,f){const tr=document.createElement('tr');tr.innerHTML='<td><input class="n" type="text" placeholder="e.g. Office rent" aria-label="Expense"></td><td><input class="c" type="text" list="cats" placeholder="Category" aria-label="Category"></td><td><input class="a" type="number" min="0" step="any" inputmode="decimal" aria-label="Amount"></td><td><select class="f" aria-label="Frequency"><option value="m">Monthly</option><option value="y">Yearly</option><option value="o">One-time</option></select></td><td><button type="button" class="secondary-btn rm" aria-label="Remove expense">×</button></td>';
+  tr.querySelector('.n').value=n||'';tr.querySelector('.c').value=c||'';tr.querySelector('.a').value=a==null?'':a;tr.querySelector('.f').value=f||'m';
+  tr.querySelector('.rm').onclick=()=>{tr.remove();calc()};tr.addEventListener('input',calc);$('exp').tBodies[0].appendChild(tr)}
+function data(){return [...$('exp').tBodies[0].rows].map(r=>({n:r.querySelector('.n').value.trim(),c:r.querySelector('.c').value.trim()||'Uncategorised',a:parseFloat(r.querySelector('.a').value),f:r.querySelector('.f').value})).filter(x=>Number.isFinite(x.a))}
+function calc(){
+  const err=$('err'),out=$('out');err.textContent='';out.innerHTML='';
+  const d=data();if(d.some(x=>x.a<0)){err.textContent='Amounts cannot be negative.';return}
+  let mo=0,one=0;const by={};
+  d.forEach(x=>{if(x.f==='o'){one+=x.a;by[x.c]=(by[x.c]||0)+x.a}else{const m=x.f==='y'?x.a/12:x.a;mo+=m;by[x.c]=(by[x.c]||0)+m*12}});
+  const yr=mo*12,total=yr+one;
+  if(!d.length){out.innerHTML='<p class="mini-note">Add an expense with an amount to see totals.</p>';return}
+  out.innerHTML='<div class="result-row primary"><span class="label">Monthly recurring cost</span><span class="value" id="mo">'+fmt(mo)+'</span></div>'+
+   '<div class="result-row"><span class="label">Annual recurring cost</span><span class="value" id="yr">'+fmt(yr)+'</span></div>'+
+   '<div class="result-row"><span class="label">One-time costs</span><span class="value" id="one">'+fmt(one)+'</span></div>'+
+   '<div class="result-row"><span class="label">First-year total</span><span class="value" id="fy">'+fmt(total)+'</span></div>'+
+   '<table class="tbl" style="margin-top:16px"><thead><tr><th>Category</th><th>First-year cost</th><th>Share</th></tr></thead><tbody>'+
+   Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'<tr><td>'+esc(k)+'</td><td>'+fmt(by[k])+'</td><td>'+fmt(total?by[k]/total*100:0,1)+'%</td></tr>').join('')+'</tbody></table>';
+}
+$('add').onclick=()=>{addRow();calc()};
+$('clear').onclick=()=>{$('exp').tBodies[0].innerHTML='';calc()};
+$('csv').onclick=()=>{const d=data();if(!d.length){$('err').textContent='Nothing to export yet.';return}
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';download('business-expenses.csv',['Expense,Category,Amount,Frequency'].concat(d.map(x=>[q(x.n),q(x.c),x.a,{m:'Monthly',y:'Yearly',o:'One-time'}[x.f]].join(','))).join('\n'),'text/csv')};
+addRow('Office rent','Rent',1200,'m');addRow('Software subscriptions','Software',240,'y');addRow('Laptop','Equipment',1500,'o');calc();
+
+</script>
+</body>
+</html>

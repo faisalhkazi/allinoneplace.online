@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/resume-builder.html">
+<title>ATS Resume Builder: Free Resume Maker | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/resume-builder.html">
 <meta name="description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text.">
-<meta property="og:type" content="website"><meta property="og:title" content="ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place"><meta property="og:description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text."><meta property="og:url" content="https://allinoneplace.online/resume-builder.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place"><meta name="twitter:description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text.">
+<meta property="og:type" content="website"><meta property="og:title" content="ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place"><meta property="og:description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text."><meta property="og:url" content="https://allinoneplace.online/resume-builder.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place"><meta name="twitter:description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text.">
 <style>
 
 :root {
@@ -506,7 +506,7 @@ textarea {
   line-height: 1.5;
   min-height: 400px;
 }
-.resume-preview h1 { font-family: 'Georgia', serif; color: #111; font-size: 1.5rem; margin-bottom: 2px; }
+.resume-preview h1, .resume-preview .rp-name { display:block; font-weight:700; font-family: 'Georgia', serif; color: #111; font-size: 1.5rem; margin-bottom: 2px; }
 .resume-preview .contact-line { color: #444; font-size: 0.85rem; margin-bottom: 16px; }
 .resume-preview h2 {
   font-family: 'Georgia', serif;
@@ -612,29 +612,21 @@ textarea {
 }
 
 </style>
-<link rel="stylesheet" href="site.css">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="ds-pages.css">
+<script src="tools-data.js" defer></script><script src="ds.js" defer></script>
 <script src="site.js" defer></script>
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png"><meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Career", "item": "https://allinoneplace.online/?c=career"}, {"@type": "ListItem", "position": 3, "name": "ATS Resume Builder", "item": "https://allinoneplace.online/resume-builder.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ATS Resume Builder", "url": "https://allinoneplace.online/resume-builder.html", "description": "Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
-<body data-page="resume">
+<body data-seo="1" class="ds" data-page="resume">
 
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="brand" href="index.html"><span class="mark"></span>All in One Place <small>everything, one place</small></a>
-    <nav class="site-nav">
-      <a class="home-button" href="index.html">⌂ Home</a>
-      <a href="index.html" class="">Calculators</a>
-      <a href="resume-builder.html" class="current">Resume Builder</a>
-      <a href="videos.html" class="">Videos</a>
-      <a href="credit-cards.html" class="">Credit Cards</a>
-    </nav>
-  </div>
-</header>
+<header id="aop-header"></header>
 
 <main>
   <div class="wrap"><div class="ad-slot page-ad-top ad-wide" data-ad="top"></div></div>
   <div class="wrap" style="max-width: 1100px;">
-    <a class="back-link" href="index.html">&larr; Back home</a>
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=career">Career</a></li><li aria-current="page">ATS Resume Builder</li></ol>
     <h1>ATS Resume Builder</h1>
     <p class="lede">Fill in the fields on the left — the preview on the right updates as you type. The layout is deliberately plain: single column, no tables, no graphics, no columns — the format applicant tracking systems parse most reliably.</p>
 
@@ -642,7 +634,7 @@ textarea {
       <div class="strength-head">
         <div class="strength-score-ring" id="strengthRing"><span id="strengthScoreNum">0</span></div>
         <div>
-          <h3>Resume Strength Score</h3>
+          <h2 class="h3s">Resume Strength Score</h2>
           <div class="strength-label" id="strengthLabel">Fill in the form to see your score</div>
         </div>
       </div>
@@ -653,7 +645,7 @@ textarea {
       <div>
         <div class="card">
           <div class="form-section">
-            <h3>Contact details</h3>
+            <h2 class="h3s">Contact details</h2>
             <div class="field"><label for="fName">Full name</label><input id="fName" value="Jordan Ellis"></div>
             <div class="field-row">
               <div class="field"><label for="fEmail">Email</label><input id="fEmail" value="jordan.ellis@email.com"></div>
@@ -666,26 +658,26 @@ textarea {
           </div>
 
           <div class="form-section">
-            <h3>Professional summary</h3>
+            <h2 class="h3s">Professional summary</h2>
             <div class="field">
-              <textarea id="fSummary" rows="3">Operations coordinator with 4+ years streamlining logistics and vendor workflows for mid-size retail teams. Reduced fulfillment turnaround by 22% through process redesign.</textarea>
+              <textarea id="fSummary" aria-label="Professional summary" rows="3">Operations coordinator with 4+ years streamlining logistics and vendor workflows for mid-size retail teams. Reduced fulfillment turnaround by 22% through process redesign.</textarea>
             </div>
           </div>
 
           <div class="form-section">
-            <h3>Work experience</h3>
+            <h2 class="h3s">Work experience</h2>
             <div id="expList"></div>
             <button class="add-btn" id="addExp" type="button">+ Add another role</button>
           </div>
 
           <div class="form-section">
-            <h3>Education</h3>
+            <h2 class="h3s">Education</h2>
             <div id="eduList"></div>
             <button class="add-btn" id="addEdu" type="button">+ Add another entry</button>
           </div>
 
           <div class="form-section">
-            <h3>Skills</h3>
+            <h2 class="h3s">Skills</h2>
             <div class="field">
               <label for="fSkills">Comma-separated</label>
               <input id="fSkills" value="Inventory management, Vendor negotiation, Excel/Sheets, SAP, Process improvement, Team leadership">
@@ -716,12 +708,7 @@ textarea {
 
 <div class="wrap"><div class="ad-slot ad-wide" data-ad="middle"></div></div>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span><a href="index.html">All in One Place</a> — built for quick answers</span>
-    <span>&copy; 2026</span>
-  </div>
-</footer>
+<footer id="aop-footer"></footer>
 
 
 <script>
@@ -735,11 +722,11 @@ textarea {
     div.innerHTML = `
       <button type="button" class="remove-btn">Remove</button>
       <div class="field-row">
-        <div class="field"><label>Company</label><input class="exp-company" value="${company}"></div>
-        <div class="field"><label>Role</label><input class="exp-role" value="${role}"></div>
+        <div class="field"><label>Company</label><input class="exp-company" aria-label="Company" value="${company}"></div>
+        <div class="field"><label>Role</label><input class="exp-role" aria-label="Role" value="${role}"></div>
       </div>
-      <div class="field"><label>Dates</label><input class="exp-dates" value="${dates}"></div>
-      <div class="field"><label>Bullet points (one per line)</label><textarea class="exp-bullets" rows="3">${bullets}</textarea></div>
+      <div class="field"><label>Dates</label><input class="exp-dates" aria-label="Dates" value="${dates}"></div>
+      <div class="field"><label>Bullet points (one per line)</label><textarea class="exp-bullets" aria-label="Bullet points" rows="3">${bullets}</textarea></div>
     `;
     div.querySelector('.remove-btn').addEventListener('click', () => { div.remove(); render(); });
     div.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', render));
@@ -751,10 +738,10 @@ textarea {
     div.className = 'entry-block';
     div.innerHTML = `
       <button type="button" class="remove-btn">Remove</button>
-      <div class="field"><label>School</label><input class="edu-school" value="${school}"></div>
+      <div class="field"><label>School</label><input class="edu-school" aria-label="School" value="${school}"></div>
       <div class="field-row">
-        <div class="field"><label>Degree</label><input class="edu-degree" value="${degree}"></div>
-        <div class="field"><label>Dates</label><input class="edu-dates" value="${dates}"></div>
+        <div class="field"><label>Degree</label><input class="edu-degree" aria-label="Degree" value="${degree}"></div>
+        <div class="field"><label>Dates</label><input class="edu-dates" aria-label="Dates" value="${dates}"></div>
       </div>
     `;
     div.querySelector('.remove-btn').addEventListener('click', () => { div.remove(); render(); });
@@ -904,7 +891,7 @@ textarea {
     });
 
     preview.innerHTML = `
-      <h1>${esc(name)}</h1>
+      <div class="rp-name">${esc(name)}</div>
       <div class="contact-line">${contactParts.map(esc).join(' · ')}</div>
       ${summary ? `<h2>Summary</h2><p>${esc(summary)}</p>` : ''}
       ${expHtml ? `<h2>Experience</h2>${expHtml}` : ''}

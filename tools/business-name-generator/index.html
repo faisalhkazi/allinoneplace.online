@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Name Generator: Brandable Name Ideas | All in One Place</title>
+<meta name="description" content="Turn your keywords into brandable business name ideas using blends, suffixes, prefixes and short invented words. Includes domain-style handles. Runs in your browser.">
+<link rel="canonical" href="https://allinoneplace.online/tools/business-name-generator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business Name Generator: Brandable Name Ideas | All in One Place">
+<meta property="og:description" content="Turn your keywords into brandable business name ideas using blends, suffixes, prefixes and short invented words. Includes domain-style handles. Runs in your browser.">
+<meta property="og:url" content="https://allinoneplace.online/tools/business-name-generator/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Business Name Generator", "url": "https://allinoneplace.online/tools/business-name-generator/", "description": "Turn your keywords into brandable business name ideas using blends, suffixes, prefixes and short invented words. Includes domain-style handles. Runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Business", "item": "https://allinoneplace.online/?c=business"}, {"@type": "ListItem", "position": 3, "name": "Business Name Generator", "item": "https://allinoneplace.online/tools/business-name-generator/"}]}]</script>
+</head>
+<body class="ds" data-tool="business-name-generator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=business#browse">Business</a></li><li aria-current="page">Business Name Generator</li></ol>
+<h1>Business Name Generator</h1>
+<p class="lede">Enter a few words that describe your business and get dozens of name ideas built from your own keywords.</p>
+<section class="tool-panel" aria-label="Business Name Generator">
+<div class="field"><label for="kw">Keywords (comma separated)</label><input id="kw" value="coffee, morning" autocomplete="off"></div>
+<div class="field-row">
+<div class="field"><label for="style">Style</label><select id="style"><option value="all">Mix of everything</option><option value="blend">Blends</option><option value="suffix">Keyword + suffix</option><option value="prefix">Prefix + keyword</option><option value="invent">Short invented words</option></select></div>
+<div class="field"><label for="maxl">Max length</label><input id="maxl" type="number" min="4" max="30" value="14"></div>
+</div>
+<div class="action-row"><button type="button" class="primary-btn" id="go">Generate names</button></div>
+<div class="result"><div class="err" id="err" role="alert"></div><div id="res" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div></div>
+<p class="mini-note">Ideas only. This tool does not check trademarks or whether a domain is available, so search both before you commit.</p>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Names are assembled from your own keywords using four methods: blends that merge two words, keyword plus a common suffix (such as <em>-ly</em> or <em>-hub</em>), a prefix in front of a keyword, and short invented words built from the start of a keyword. Press Generate again for a fresh set.</p><p>The domain-style handle shown under each name is a formatting suggestion only. Always check trademark databases and domain registrars before choosing a name.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Does it check if the domain is free?</summary><p>No. It works fully in your browser and makes no lookups, so check availability at a registrar.</p></details><details><summary>Why do I get different results each time?</summary><p>Blends and affixes are picked at random on every run, so generate again for more options.</p></details><details><summary>Can I use more than one keyword?</summary><p>Yes. Separate keywords with commas and the tool will also combine them with each other.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="business"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const SUF=['ly','ify','hub','lab','works','nest','base','wise','craft','ora','io','ful','ster','ville','point','loop','spot','stack','forge','mate'];
+const PRE=['go','my','the','pure','true','bright','nova','neo','prime','alpha','blue','swift','urban','evergreen','micro','one','next','open','smart','daily'];
+const VOW='aeiou',CON='bcdfghjklmnprstvz';
+let seen=null;
+function clean(w){return w.toLowerCase().replace(/[^a-z0-9]/g,'')}
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
+function blend(a,b){const ia=Math.max(2,Math.ceil(a.length*0.6)),ib=Math.floor(b.length*0.4);return a.slice(0,ia)+b.slice(ib)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function gen(){
+  const err=$('err');err.textContent='';const res=$('res');res.innerHTML='';
+  const kws=$('kw').value.split(',').map(clean).filter(Boolean);
+  if(!kws.length){err.textContent='Enter at least one keyword.';return}
+  const maxl=Math.max(4,Math.min(30,+$('maxl').value||14)),st=$('style').value;
+  const set=new Set(),want=st==='all'?['blend','suffix','prefix','invent']:[st];
+  const out=[];const add=(n,t)=>{const k=n.toLowerCase();if(n.length>=3&&n.length<=maxl&&!set.has(k)&&!kws.includes(k)){set.add(k);out.push({n:n,t:t})}};
+  if(want.includes('suffix'))kws.forEach(k=>shuffle(SUF.slice()).slice(0,6).forEach(s=>add(cap(k)+s,'Keyword + suffix')));
+  if(want.includes('prefix'))kws.forEach(k=>shuffle(PRE.slice()).slice(0,5).forEach(p=>add(cap(p)+k,'Prefix + keyword')));
+  if(want.includes('blend')){kws.forEach(a=>kws.forEach(b=>{if(a!==b){add(cap(blend(a,b)),'Blend');add(cap(a)+cap(b),'Compound')}}));
+    if(kws.length===1)shuffle(SUF.slice()).slice(0,4).forEach(s=>add(cap(blend(kws[0],s)),'Blend'))}
+  if(want.includes('invent'))kws.forEach(k=>{const base=k.replace(/[aeiou]+$/,'');for(let i=0;i<6;i++){const tail=VOW[Math.floor(Math.random()*5)]+CON[Math.floor(Math.random()*CON.length)]+VOW[Math.floor(Math.random()*5)];add(cap(base.slice(0,Math.max(2,Math.min(5,base.length)))+tail),'Invented')}});
+  if(!out.length){err.textContent='No names fit the length limit. Raise the max length or use shorter keywords.';return}
+  shuffle(out).slice(0,36).forEach(o=>{const d=document.createElement('div');d.className='item';d.style.cssText='padding:12px;border:1px solid var(--line,#d2d2d7);border-radius:12px';
+    d.innerHTML='<b style="font-size:1.1rem">'+esc(o.n)+'</b><div class="mini-note">'+o.t+' · '+esc(o.n.toLowerCase())+'.com</div><button type="button" class="secondary-btn" style="margin-top:8px">Copy</button>';
+    d.querySelector('button').onclick=function(){copyText(o.n,this)};res.appendChild(d)});
+}
+$('go').onclick=gen;$('kw').addEventListener('keydown',e=>{if(e.key==='Enter')gen()});gen();
+
+</script>
+</body>
+</html>

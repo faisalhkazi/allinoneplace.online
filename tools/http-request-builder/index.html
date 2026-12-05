@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTP Request Builder: cURL, fetch, Python | All in One Place</title>
+<meta name="description" content="Build an HTTP request and get ready-to-run cURL, JavaScript fetch and Python requests code. Nothing is sent. Runs in your browser.">
+<link rel="canonical" href="https://allinoneplace.online/tools/http-request-builder/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HTTP Request Builder: cURL, fetch, Python | All in One Place">
+<meta property="og:description" content="Build an HTTP request and get ready-to-run cURL, JavaScript fetch and Python requests code. Nothing is sent. Runs in your browser.">
+<meta property="og:url" content="https://allinoneplace.online/tools/http-request-builder/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "HTTP Request Builder", "url": "https://allinoneplace.online/tools/http-request-builder/", "description": "Build an HTTP request and get ready-to-run cURL, JavaScript fetch and Python requests code. Nothing is sent. Runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Developer", "item": "https://allinoneplace.online/?c=developer"}, {"@type": "ListItem", "position": 3, "name": "HTTP Request Builder", "item": "https://allinoneplace.online/tools/http-request-builder/"}]}]</script>
+</head>
+<body class="ds" data-tool="http-request-builder">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=developer#browse">Developer</a></li><li aria-current="page">HTTP Request Builder</li></ol>
+<h1>HTTP Request Builder</h1>
+<p class="lede">Describe a request once and copy it as cURL, JavaScript fetch or Python requests code.</p>
+<section class="tool-panel" aria-label="HTTP Request Builder">
+<div class="field-row"><div class="field"><label for="method">Method</label><select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option></select></div><div class="field"><label for="url">URL</label><input id="url" type="url" value="https://api.example.com/users" spellcheck="false"></div></div>
+<div class="field"><label for="hdr">Headers <small>one per line, Name: value</small></label><textarea id="hdr" class="mono" spellcheck="false">Accept: application/json
+Content-Type: application/json</textarea></div>
+<div class="field"><label for="tok">Bearer token <small>optional, placeholder is fine</small></label><input id="tok" type="text" class="mono" placeholder="YOUR_TOKEN" spellcheck="false" autocomplete="off"></div>
+<div class="field"><label for="body">Body <small>for POST, PUT and PATCH</small></label><textarea id="body" class="mono" spellcheck="false">{"name":"Ada"}</textarea></div>
+<div class="err" id="err" role="alert"></div>
+<h2 class="h3s" style="margin-top:22px">cURL</h2><div class="copy-row"><code id="o-curl" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-curl">Copy</button></div>
+<h2 class="h3s" style="margin-top:22px">JavaScript fetch</h2><div class="copy-row"><code id="o-fetch" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-fetch">Copy</button></div>
+<h2 class="h3s" style="margin-top:22px">Python requests</h2><div class="copy-row"><code id="o-py" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-py">Copy</button></div>
+<p class="mini-note">This tool only writes code. It never sends the request. Use placeholders instead of real secrets when sharing code.</p>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Fill in the method, URL, headers and body. The three code boxes update as you type, so you can copy a request straight into a terminal, a script or a bug report. Header lines use the form <code>Name: value</code>. A bearer token adds an <code>Authorization</code> header unless you already wrote one.</p>
+<p>Nothing is sent from this page, so there is no cross-origin restriction and no risk of triggering a real API call. Bodies are included for POST, PUT, PATCH and DELETE when the body box is not empty.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Does this send the request?</summary><p>No. It only generates code. Run the code yourself to send a request.</p></details><details><summary>Is it safe to paste a real token?</summary><p>The token stays in your browser, but use a placeholder if you will share the generated code.</p></details><details><summary>Why is the body missing for GET?</summary><p>GET and HEAD requests normally carry no body, so the body box is ignored for them.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="developer"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const sq=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
+function headers(){const h=[];$('hdr').value.split('\n').forEach(l=>{l=l.trim();if(!l)return;const i=l.indexOf(':');if(i>0)h.push([l.slice(0,i).trim(),l.slice(i+1).trim()])});
+  const t=$('tok').value.trim();if(t&&!h.some(x=>x[0].toLowerCase()==='authorization'))h.push(['Authorization','Bearer '+t]);return h}
+function build(){
+  const err=$('err');err.textContent='';const m=$('method').value,u=$('url').value.trim(),h=headers(),hasBody=['POST','PUT','PATCH','DELETE'].includes(m)&&$('body').value.trim()!=='',b=$('body').value;
+  if(!/^https?:\/\/\S+$/i.test(u)){err.textContent='Enter a full URL starting with http:// or https://.';['o-curl','o-fetch','o-py'].forEach(i=>$(i).textContent='');return}
+  let curl='curl'+(m==='GET'?'':m==='HEAD'?' -I':' -X '+m)+' '+sq(u);h.forEach(x=>curl+=' \\\n  -H '+sq(x[0]+': '+x[1]));if(hasBody)curl+=' \\\n  -d '+sq(b);
+  const ho=h.length?'  headers: {\n'+h.map(x=>'    '+JSON.stringify(x[0])+': '+JSON.stringify(x[1])).join(',\n')+'\n  }':'';
+  const fo=['  method: '+JSON.stringify(m)];if(ho)fo.push(ho);if(hasBody)fo.push('  body: '+JSON.stringify(b));
+  const f='const response = await fetch('+JSON.stringify(u)+', {\n'+fo.join(',\n')+'\n});\nconsole.log(response.status, await response.text());';
+  const py='import requests\n\nresponse = requests.request(\n    '+JSON.stringify(m)+',\n    '+JSON.stringify(u)+',\n'+(h.length?'    headers={\n'+h.map(x=>'        '+JSON.stringify(x[0])+': '+JSON.stringify(x[1])).join(',\n')+',\n    },\n':'')+(hasBody?'    data='+JSON.stringify(b)+',\n':'')+')\nprint(response.status_code, response.text)';
+  $('o-curl').textContent=curl;$('o-fetch').textContent=f;$('o-py').textContent=py;
+}
+['method','url','hdr','tok','body'].forEach(id=>$(id).addEventListener('input',build));build();
+
+</script>
+</body>
+</html>

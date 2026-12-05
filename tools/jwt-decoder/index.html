@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JWT Decoder: Read JSON Web Token Header and Payload | All in One Place</title>
+<meta name="description" content="Decode a JWT to read its header and payload as JSON. Decoding happens in your browser and the signature is not verified.">
+<link rel="canonical" href="https://allinoneplace.online/tools/jwt-decoder/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JWT Decoder: Read JSON Web Token Header and Payload | All in One Place">
+<meta property="og:description" content="Decode a JWT to read its header and payload as JSON. Decoding happens in your browser and the signature is not verified.">
+<meta property="og:url" content="https://allinoneplace.online/tools/jwt-decoder/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script><script src="/site.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "JWT Decoder", "url": "https://allinoneplace.online/tools/jwt-decoder/", "description": "Decode a JWT to read its header and payload as JSON. Decoding happens in your browser and the signature is not verified.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Developer", "item": "https://allinoneplace.online/?c=developer"}, {"@type": "ListItem", "position": 3, "name": "JWT Decoder", "item": "https://allinoneplace.online/tools/jwt-decoder/"}]}]</script>
+</head>
+<body class="ds" data-tool="jwt-decoder" data-no-ads>
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=developer#browse">Developer</a></li><li aria-current="page">JWT Decoder</li></ol>
+<h1>JWT Decoder</h1>
+<p class="lede">Paste a JSON Web Token to read its header and payload.</p>
+<section class="tool-panel" aria-label="JWT Decoder">
+<div id="tool-host"><noscript><p>This tool needs JavaScript.</p></noscript></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>A JWT has three Base64URL parts separated by dots: header, payload and signature. Paste the token and press Decode to see the header and payload as formatted JSON, including claims such as <code>exp</code>, <code>iat</code> and <code>sub</code>.</p><p>Decoding does not prove a token is genuine. This tool does not check the signature, so never trust a token’s contents just because it decodes. Tokens are processed in your browser only.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Does it verify the signature?</summary><p>No. It only decodes. Verification needs the secret or public key and should happen on your server.</p></details><details><summary>Is it safe to paste a real token?</summary><p>It never leaves your browser, but tokens grant access, so prefer test or expired tokens when you can.</p></details><details><summary>What are exp and iat?</summary><p>exp is the expiry time and iat is when the token was issued, both as Unix timestamps in seconds.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="developer"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+
+window.addEventListener('DOMContentLoaded',function(){openTool('jwt-decoder')});
+</script>
+</body>
+</html>

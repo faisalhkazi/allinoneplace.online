@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hash Generator: MD5, SHA-1, SHA-256 | All in One Place</title>
+<meta name="description" content="Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly. Your text never leaves your browser.">
+<link rel="canonical" href="https://allinoneplace.online/tools/hash-generator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hash Generator: MD5, SHA-1, SHA-256 | All in One Place">
+<meta property="og:description" content="Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly. Your text never leaves your browser.">
+<meta property="og:url" content="https://allinoneplace.online/tools/hash-generator/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hash Generator", "url": "https://allinoneplace.online/tools/hash-generator/", "description": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly. Your text never leaves your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Developer", "item": "https://allinoneplace.online/?c=developer"}, {"@type": "ListItem", "position": 3, "name": "Hash Generator", "item": "https://allinoneplace.online/tools/hash-generator/"}]}]</script>
+</head>
+<body class="ds" data-tool="hash-generator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=developer#browse">Developer</a></li><li aria-current="page">Hash Generator</li></ol>
+<h1>Hash Generator</h1>
+<p class="lede">Type or paste text to get its MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes.</p>
+<section class="tool-panel" aria-label="Hash Generator">
+<div class="field"><label for="inp">Text to hash</label><textarea id="inp" class="mono" spellcheck="false">abc</textarea></div>
+<label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="upper"> Uppercase hex</label>
+<div id="out"></div>
+<p class="mini-note">MD5 and SHA-1 are broken for security use. Use them only for checksums and compatibility. Prefer SHA-256 or stronger.</p>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>A hash function turns any input into a fixed-length fingerprint. The same text always gives the same hash, and even a tiny change gives a completely different one. Hashes are one-way: you cannot recover the text from the hash.</p>
+<p>Your text is converted to UTF-8 bytes and hashed in your browser. Nothing is sent to a server. Use hashes to check that two files or strings match, to create cache keys, or to compare against a published checksum. Do not use plain MD5 or SHA-1 to store passwords.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is my text uploaded?</summary><p>No. All hashing happens in your browser.</p></details><details><summary>Why are MD5 and SHA-1 marked as weak?</summary><p>Attackers can create different inputs with the same MD5 or SHA-1 hash, so they should not be used for signatures or security. They are still fine for non-security checksums.</p></details><details><summary>Can I hash a file?</summary><p>This tool hashes text only. Trailing spaces and line breaks count, so check them if your hash differs from another tool.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="developer"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+function md5(bytes){const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21],K=[];
+  for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0;
+  let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;const l=bytes.length,n=((l+8)>>6)+1,buf=new Uint8Array(n*64);buf.set(bytes);buf[l]=0x80;
+  const dv=new DataView(buf.buffer);dv.setUint32(n*64-8,(l*8)>>>0,true);dv.setUint32(n*64-4,Math.floor(l*8/4294967296),true);
+  for(let i=0;i<n;i++){const M=[];for(let j=0;j<16;j++)M[j]=dv.getUint32(i*64+j*4,true);let A=a0,B=b0,C=c0,D=d0;
+    for(let j=0;j<64;j++){let F,g;if(j<16){F=(B&C)|(~B&D);g=j}else if(j<32){F=(D&B)|(~D&C);g=(5*j+1)%16}else if(j<48){F=B^C^D;g=(3*j+5)%16}else{F=C^(B|~D);g=(7*j)%16}
+      F=(F+A+K[j]+M[g])>>>0;A=D;D=C;C=B;B=(B+((F<<S[j])|(F>>>(32-S[j]))))>>>0}
+    a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C)>>>0;d0=(d0+D)>>>0}
+  const o=new DataView(new ArrayBuffer(16));[a0,b0,c0,d0].forEach((v,i)=>o.setUint32(i*4,v,true));return hex(new Uint8Array(o.buffer))}
+function sha1(bytes){const l=bytes.length,n=((l+8)>>6)+1,buf=new Uint8Array(n*64);buf.set(bytes);buf[l]=0x80;const dv=new DataView(buf.buffer);dv.setUint32(n*64-8,Math.floor(l*8/4294967296));dv.setUint32(n*64-4,(l*8)>>>0);
+  let h0=0x67452301,h1=0xEFCDAB89,h2=0x98BADCFE,h3=0x10325476,h4=0xC3D2E1F0;const w=new Array(80);
+  for(let i=0;i<n;i++){for(let t=0;t<16;t++)w[t]=dv.getUint32(i*64+t*4);for(let t=16;t<80;t++){const x=w[t-3]^w[t-8]^w[t-14]^w[t-16];w[t]=(x<<1)|(x>>>31)}
+    let a=h0,b=h1,c=h2,d=h3,e=h4;for(let t=0;t<80;t++){let f,k;if(t<20){f=(b&c)|(~b&d);k=0x5A827999}else if(t<40){f=b^c^d;k=0x6ED9EBA1}else if(t<60){f=(b&c)|(b&d)|(c&d);k=0x8F1BBCDC}else{f=b^c^d;k=0xCA62C1D6}
+      const tmp=(((a<<5)|(a>>>27))+f+e+k+w[t])>>>0;e=d;d=c;c=(b<<30)|(b>>>2);b=a;a=tmp}
+    h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0}
+  return [h0,h1,h2,h3,h4].map(v=>v.toString(16).padStart(8,'0')).join('')}
+const P=[];for(let n=2;P.length<64;n++)if(P.every(p=>n%p))P.push(n);
+const K256=P.map(p=>Math.floor((Math.cbrt(p)%1)*4294967296)>>>0),H256=P.slice(0,8).map(p=>Math.floor((Math.sqrt(p)%1)*4294967296)>>>0);
+function sha256(bytes){const l=bytes.length,n=((l+8)>>6)+1,buf=new Uint8Array(n*64);buf.set(bytes);buf[l]=0x80;const dv=new DataView(buf.buffer);dv.setUint32(n*64-8,Math.floor(l*8/4294967296));dv.setUint32(n*64-4,(l*8)>>>0);
+  const H=H256.slice(),w=new Array(64),rr=(x,s)=>(x>>>s)|(x<<(32-s));
+  for(let i=0;i<n;i++){for(let t=0;t<16;t++)w[t]=dv.getUint32(i*64+t*4);for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3),s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)>>>0}
+    let[a,b,c,d,e,f,g,h]=H;for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K256[t]+w[t])>>>0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
+    [a,b,c,d,e,f,g,h].forEach((v,j)=>H[j]=(H[j]+v)>>>0)}
+  return H.map(v=>v.toString(16).padStart(8,'0')).join('')}
+const enc=new TextEncoder(),canSubtle=!!(window.crypto&&crypto.subtle);
+async function digest(alg,bytes){return hex(new Uint8Array(await crypto.subtle.digest(alg,bytes)))}
+async function render(){
+  const bytes=enc.encode($('inp').value),up=$('upper').checked,f=s=>up?s.toUpperCase():s;
+  const rows=[['MD5',md5(bytes)],['SHA-1',sha1(bytes)],['SHA-256',sha256(bytes)]];
+  if(canSubtle){rows.push(['SHA-384',await digest('SHA-384',bytes)],['SHA-512',await digest('SHA-512',bytes)])}
+  $('out').innerHTML=rows.map((r,i)=>'<div style="margin-top:12px"><label>'+r[0]+'</label><div class="copy-row"><code id="h'+i+'">'+f(r[1])+'</code><button type="button" class="secondary-btn" data-copy="h'+i+'">Copy</button></div></div>').join('')+(canSubtle?'':'<p class="mini-note">SHA-384 and SHA-512 need a secure (HTTPS) page, so they are hidden here.</p>');
+}
+$('inp').addEventListener('input',render);$('upper').addEventListener('change',render);render();
+
+</script>
+</body>
+</html>

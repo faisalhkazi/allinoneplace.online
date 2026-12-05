@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barcode Generator: Code 128, EAN, UPC, Code 39 | All in One Place</title>
+<meta name="description" content="Generate Code 128, EAN-13, UPC-A, Code 39 and ITF-14 barcodes and download them as SVG or PNG. Runs in your browser with no uploads.">
+<link rel="canonical" href="https://allinoneplace.online/tools/barcode-generator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barcode Generator: Code 128, EAN, UPC, Code 39 | All in One Place">
+<meta property="og:description" content="Generate Code 128, EAN-13, UPC-A, Code 39 and ITF-14 barcodes and download them as SVG or PNG. Runs in your browser with no uploads.">
+<meta property="og:url" content="https://allinoneplace.online/tools/barcode-generator/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Barcode Generator", "url": "https://allinoneplace.online/tools/barcode-generator/", "description": "Generate Code 128, EAN-13, UPC-A, Code 39 and ITF-14 barcodes and download them as SVG or PNG. Runs in your browser with no uploads.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Website Tools", "item": "https://allinoneplace.online/?c=website"}, {"@type": "ListItem", "position": 3, "name": "Barcode Generator", "item": "https://allinoneplace.online/tools/barcode-generator/"}]}]</script>
+</head>
+<body class="ds" data-tool="barcode-generator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=website#browse">Website Tools</a></li><li aria-current="page">Barcode Generator</li></ol>
+<h1>Barcode Generator</h1>
+<p class="lede">Create a barcode for labels, shelves or inventory. Everything is generated in your browser.</p>
+<section class="tool-panel" aria-label="Barcode Generator">
+<div class="field-row">
+<div class="field"><label for="fmt">Format</label><select id="fmt"><option value="CODE128">Code 128 (any text)</option><option value="EAN13">EAN-13 (12 or 13 digits)</option><option value="UPC">UPC-A (11 or 12 digits)</option><option value="CODE39">Code 39 (A-Z, 0-9, - . space)</option><option value="ITF14">ITF-14 (13 or 14 digits)</option></select></div>
+<div class="field"><label for="val">Value</label><input id="val" value="AOP-12345" autocomplete="off"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="bw">Bar width</label><input id="bw" type="number" min="1" max="6" value="2"></div>
+<div class="field"><label for="bh">Height</label><input id="bh" type="number" min="30" max="300" value="100"></div>
+</div>
+<label class="check"><input id="dv" type="checkbox" checked> Show the value under the bars</label>
+<div class="result"><div style="background:#fff;border-radius:12px;padding:12px;overflow:auto"><svg id="bc" role="img" aria-label="Barcode preview"></svg></div><div class="err" id="err" role="alert"></div></div>
+<div class="action-row"><button type="button" class="primary-btn" id="dlsvg">Download SVG</button><button type="button" class="secondary-btn" id="dlpng">Download PNG</button></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Pick a format, type the value and the barcode appears instantly. Code 128 accepts most text and is a good default for internal labels and inventory. EAN-13 and UPC-A are retail product formats and expect numeric values; the check digit is added for you when you enter one digit fewer than the full length.</p><p>Bars are drawn by the open-source JsBarcode library (MIT) served from this site. Nothing is sent to a server.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Can I use these for retail products?</summary><p>Retail barcodes need a registered company prefix (GS1). This tool draws any valid number but cannot register it for you.</p></details><details><summary>Why does it say my value is invalid?</summary><p>Each format has strict rules: EAN-13 needs digits only and a correct length, Code 39 only allows capitals, digits and a few symbols.</p></details><details><summary>Which format should I choose?</summary><p>Code 128 for general labels, EAN-13 or UPC-A for retail, Code 39 for legacy systems and ITF-14 for shipping cartons.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="website"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script src="/vendor/JsBarcode.all.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+let ok=false;
+function build(){
+  const err=$('err');err.textContent='';ok=false;const s=$('bc');s.innerHTML='';
+  const v=$('val').value;if(!v){err.textContent='Enter a value.';return}
+  try{JsBarcode(s,v,{format:$('fmt').value,width:+$('bw').value||2,height:+$('bh').value||100,displayValue:$('dv').checked,margin:10,background:'#ffffff',lineColor:'#000000',valid:function(g){ok=g;}});
+    if(!ok)throw new Error('invalid')}
+  catch(e){s.innerHTML='';ok=false;err.textContent='That value is not valid for '+$('fmt').selectedOptions[0].textContent+'. Check the allowed characters and length.'}
+}
+['fmt','val','bw','bh','dv'].forEach(i=>$(i).addEventListener('input',build));
+function svgText(){const s=$('bc').cloneNode(true);s.setAttribute('xmlns','http://www.w3.org/2000/svg');return new XMLSerializer().serializeToString(s)}
+$('dlsvg').onclick=()=>{if(ok)download('barcode.svg',svgText(),'image/svg+xml')};
+$('dlpng').onclick=()=>{if(!ok)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='barcode.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)})};
+  const s=$('bc');const w=s.getAttribute('width'),h=s.getAttribute('height');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgText())};
+build();
+
+</script>
+</body>
+</html>

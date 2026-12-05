@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL Encoder and Decoder Online | All in One Place</title>
+<meta name="description" content="Encode or decode URLs and query strings with percent-encoding. Choose component or full-URL mode. Runs in your browser.">
+<link rel="canonical" href="https://allinoneplace.online/tools/url-encoder-decoder/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="URL Encoder and Decoder Online | All in One Place">
+<meta property="og:description" content="Encode or decode URLs and query strings with percent-encoding. Choose component or full-URL mode. Runs in your browser.">
+<meta property="og:url" content="https://allinoneplace.online/tools/url-encoder-decoder/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "URL Encoder / Decoder", "url": "https://allinoneplace.online/tools/url-encoder-decoder/", "description": "Encode or decode URLs and query strings with percent-encoding. Choose component or full-URL mode. Runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Developer", "item": "https://allinoneplace.online/?c=developer"}, {"@type": "ListItem", "position": 3, "name": "URL Encoder / Decoder", "item": "https://allinoneplace.online/tools/url-encoder-decoder/"}]}]</script>
+</head>
+<body class="ds" data-tool="url-encoder-decoder">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=developer#browse">Developer</a></li><li aria-current="page">URL Encoder / Decoder</li></ol>
+<h1>URL Encoder / Decoder</h1>
+<p class="lede">Percent-encode text for safe use in a URL, or decode an encoded string back to readable text.</p>
+<section class="tool-panel" aria-label="URL Encoder / Decoder">
+<div class="field"><label for="inp">Input</label><textarea id="inp" class="mono" spellcheck="false">https://example.com/search?q=café & tea&lang=en</textarea></div>
+<div class="action-row"><button type="button" class="primary-btn" id="enc">Encode component</button><button type="button" class="secondary-btn" id="dec">Decode component</button><button type="button" class="secondary-btn" id="encu">Encode full URL</button><button type="button" class="secondary-btn" id="decu">Decode full URL</button></div>
+<div class="field" style="margin-top:18px"><label for="res">Result</label><textarea id="res" class="mono" readonly spellcheck="false"></textarea></div>
+<div class="action-row"><button type="button" class="secondary-btn" data-copy="res">Copy result</button><button type="button" class="secondary-btn" id="use">Use result as input</button><button type="button" class="secondary-btn" id="clr">Clear</button></div>
+<div class="err" id="err" role="alert"></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>URLs can only contain a limited set of characters. Anything else, such as spaces, accents or symbols, is replaced by a percent sign and the character’s UTF-8 bytes in hex. A space becomes <code>%20</code>, and “é” becomes <code>%C3%A9</code>.</p>
+<p><strong>Component</strong> mode encodes everything except letters, digits and <code>- _ . ! ~ * ' ( )</code>, which is right for a single query value or path segment. <strong>Full URL</strong> mode leaves characters that give a URL its structure (<code>: / ? # &amp; =</code>) alone, so use it on a whole address.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Which mode should I use for a query parameter value?</summary><p>Component mode. It also encodes &amp;, = and ?, which would otherwise break the query string.</p></details><details><summary>Why does decoding show an error?</summary><p>The text contains a % that is not followed by two hex digits, or the encoded bytes are not valid UTF-8.</p></details><details><summary>Is a plus sign a space?</summary><p>Only in form-encoded data. Percent-encoding uses %20 for a space, and this tool does not treat + as a space.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="developer"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+function run(fn){const err=$('err');err.textContent='';try{$('res').value=fn($('inp').value)}catch(e){$('res').value='';err.textContent='This text is not valid percent-encoding (a % sign is not followed by two hex digits, or the bytes are not valid UTF-8).'}}
+$('enc').onclick=()=>run(encodeURIComponent);$('dec').onclick=()=>run(decodeURIComponent);
+$('encu').onclick=()=>run(encodeURI);$('decu').onclick=()=>run(decodeURI);
+$('use').onclick=()=>{$('inp').value=$('res').value;$('res').value=''};$('clr').onclick=()=>{$('inp').value='';$('res').value='';$('err').textContent=''};
+
+</script>
+</body>
+</html>

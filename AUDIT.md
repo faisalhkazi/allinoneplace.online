@@ -1,0 +1,76 @@
+# Phase 1 Audit — All in One Place (2026-12-05)
+
+Checkpoint: local git tag `baseline-before-redesign` (= `main`, commit d0c996a). Working branch: `staging`.
+
+## Current stack
+- Pure static site: 40 hand-written HTML pages (~6.9k lines), one shared `site.css` (93 KB) and `site.js` (46 KB, injects nav/footer/ads and hosts ~40 in-browser tools).
+- No framework, no build step, no database, no auth, no tests, no CI.
+- Hosting: GitHub Pages style (`CNAME` = allinoneplace.online). Optional `converter-server.py` + Dockerfile (LibreOffice) for Office→PDF; not used by the live static host.
+- URLs are flat (`/emi-calculator.html`), not `/tools/<slug>`.
+
+## What exists (keep)
+- Calculators: scientific, percentage, age, BMI, EMI, tip, GST, profit margin, markup, break-even, invoice, 5 loan pages, credit cards.
+- Dev/QA/website tools (in `site.js`): JSON formatter/validator, JWT, Base64, UUID, timestamp, regex, HTTP status, meta/robots/sitemap/favicon generators, QR, barcode, URL shortener, test-case/bug-report/test-data/SQL generators, color, HTML formatter.
+- Career: resume builder, resume analyzer, JD analyzer, mock interview. Islamic: tasbeeh, zakat, hijri, prayer, qibla, ramadan, quiz, Quran/Hadith/Dua.
+- Others: file converter, website builder + 5 downloadable templates, website monitor, videos, education, AI-tools advice, legal pages.
+
+## Gaps vs. the brief
+- Missing tools: Date, Discount, Salary, Tax, Business Expense calculators; URL encoder, hash generator, HTML/CSS minify, word counter, JSON compare, XPath helper, HTTP request builder, text summarizer/email/caption AI tools; DNS, SSL, uptime, domain info (need a backend).
+- No global search, favorites, recents, dark mode, accounts, dashboard, newsletter, admin, analytics, blog.
+- Monetization: no real ads wired (`AD_URLS` are placeholders, no `adsbygoogle` script on any page); affiliate links all empty; no premium/credits.
+- Homepage is a card dashboard, not the requested hero + search + sections.
+
+## Defects and risks found
+1. **AdSense ID mismatch**: `ads.txt` and page meta use `pub-4992792502210826`; `site.js` has `ca-pub-4992795020210826`. One is wrong; verify against your AdSense account before enabling ads.
+2. Sitemap lists 30 URLs for 40 pages; only the homepage has JSON-LD; no breadcrumbs, no per-tool landing pages.
+3. HTTP status checker and website monitor run in the browser, so they are CORS-limited and unreliable. They need a server-side function to be honest tools.
+4. URL shortener depends on third-party is.gd; QR relies on an external service per README.
+5. File converter server binds 127.0.0.1:8765 with no size limit/rate limit review yet; do not expose publicly as-is.
+6. Inline-heavy HTML (long one-line scripts) and duplicated head/markup across pages make maintenance and consistency hard.
+7. No automated tests; broken-link scan of static hrefs found none (only JS template strings).
+
+## Recommended architecture
+Don't replace what works. Keep the site static and fast (good for SEO/Core Web Vitals and free hosting), and migrate in steps:
+- **Now (static):** a design system in CSS variables (Apple-inspired tokens from your brief, light/dark), shared component JS, a `tools.json` registry that drives nav, search, categories, sitemap and related tools. Generate `/tools/<slug>/` pages from templates with a small Node build script; add redirects from old `.html` URLs (static redirect stubs with canonical + meta refresh, since Pages has no server redirects).
+- **Later (needs backend):** accounts, sync, premium, AI credits, admin, monitoring tools, analytics. Suggested: Cloudflare Workers/Pages Functions + D1 (or Supabase) + Stripe, with secrets kept server-side. This is a decision to make when we reach Phase 6+.
+
+## Monetization approach (realistic)
+AdSense slots outside tool controls (needs correct publisher ID and consent banner for EEA/UK), clearly disclosed affiliate cards (only real links you supply), then premium/AI credits once accounts exist. No fabricated numbers or reviews.
+
+## Phase plan
+1. Audit (this doc) — done.
+2. Design system + components.
+3. Homepage + navigation (hero, search, trending/categories/featured/new, newsletter, footer).
+4. Rebuild existing tool pages on the new system, verify each works.
+5. New high-value client-side tools from the gap list.
+6. Search, favorites, recents (localStorage first), then accounts.
+7. SEO: `/tools/` URLs, redirects, sitemap, JSON-LD, content.
+8. Monetization infrastructure.
+9. Admin dashboard (backend required).
+10. Security/perf/a11y/testing.
+11. Deployment prep.
+
+Each phase is previewed at http://192.168.0.135:8765 on `staging` and only merged to `main` after your approval.
+
+## Decisions needed from you
+- Confirm the correct AdSense publisher ID.
+- Backend platform preference for Phase 6+ (Cloudflare vs Supabase vs your own server).
+- Homepage changes are what you'll see first; OK to start with Phase 2–3?
+
+## Progress log
+- Phases 1–3 done: audit, design system (`ds.css`), tools registry (`tools-data.js`), new homepage.
+- Phase 4 done: all inner pages on the new header/footer/tokens, placeholder offers and fake plans hidden.
+- Phase 5 done (2026-12-05): 11 new browser-only tools at `/tools/<slug>/`, generated by `scripts/build_tools.py` from `scripts/tool_specs.py` (edit the specs, then re-run the script). Added to sitemap and registry.
+- Phase 6 (client side) done (2026-12-05): `/dashboard/` (favorites, recently used, recommendations, history, theme preference, JSON export/import), favorite + share buttons on tool pages, homepage "Recommended for you", keyboard shortcuts (`/`, `g d`, `g h`, `t`). All data lives in browser localStorage. Accounts and automatic cross-device sync are NOT built; they need a backend decision.
+- Phase 7 (SEO) done (2026-12-05): 19 dedicated `/tools/<slug>/` landing pages for working site.js tools (inline mode via `#tool-host`), breadcrumbs + BreadcrumbList/WebApplication JSON-LD + og:image on every indexable page, shorter titles, regenerated sitemap (69 URLs, `scripts/build_sitemap.py`), robots.txt disallows `/dashboard/`. Existing `.html` URLs were deliberately NOT moved, so no redirects are needed.
+- Weak tools found (no dedicated page, need rebuilding): SQL Query Generator (returns SELECT * with two keyword hacks), Test-case Generator (10 fixed generic cases), Business Name Generator, Test Data / Random Test Data (fixed patterns), Resume / JD Analyzer (hard-coded QA keyword list), HTTP Status Checker (CORS-limited), QR and Barcode generators (send your text to third-party services api.qrserver.com / barcode.tec-it.com), Quran/Hadith/Prayer/Qibla (link-outs only).
+- Weak tools rebuilt (2026-12-05): QR Code Generator and Barcode Generator now run fully in the browser using vendored MIT libraries in `/vendor` (no third-party requests; see `vendor/LICENSES.md`). New pages: SQL Query Builder (validated identifiers, escaped values, no-WHERE warnings), Test Data Generator (schema, CSV/JSON, seeded repeatable output, replaces Random Test Data), Test Case Generator (positive/negative/boundary/edge cases per field, CSV export), Business Name Generator (built from the user's keywords), Resume & Job Match Analyzer (generic keyword overlap, replaces Resume and Job Description analyzers; the hard-coded QA keyword list is gone). Old `?tool=` deep links forward to the new pages. Specs live in `scripts/tool_specs_rebuilt.py`. Still open: HTTP Status Checker (needs server-side function) and the Quran/Hadith/Prayer/Qibla link-outs.
+- Phase 8 (monetization infrastructure) done on the static side (2026-12-05): consent-gated AdSense loader `ads.js`, switched on only when `AOP_CONFIG.adsenseClient` (in `tools-data.js`) holds a valid publisher ID; until then no banner, no Google requests and no ad space is shown. Accept/decline banner, "Ad choices" footer link to change the choice, ad units via `AOP_CONFIG.adSlots`. Legacy ad loader and placeholder boxes in `site.js` disabled (it also held a mismatched publisher ID). AI Tools page: removed the developer "Affiliate setup" panel and the dead "link not added yet" buttons; "Try this tool" buttons appear only when a real affiliate URL is set. NOT built (needs backend and your input): premium plans, AI credits, Stripe checkout, newsletter sending. Needs from you: the correct AdSense publisher ID, ad unit IDs, real affiliate URLs.
+- Phase 10 (security / performance / accessibility / testing) done (2026-12-05):
+  - Accessibility: automated sweep of all 76 sitemap pages (lang, title, description, single h1, no heading skips, unique ids, alt text, names on buttons/links, labelled fields). Fixed footer headings, hub and loan page heading order, and unlabeled dynamic fields (resume builder, new generators). Now 0 findings. Focus-visible outlines and reduced-motion handling were already in `ds.css`.
+  - Performance: removed unused 92 KB `site.css`; pages load only `ds.css` (11 KB) + `ds-pages.css` (16 KB) with deferred scripts; no web fonts on site pages (system font stack).
+  - Privacy/security: QR and barcode no longer contact third parties; AdSense loads only after consent; no secrets in frontend; all `target=_blank` links carry `noopener`. Remaining third-party calls: is.gd (URL Shortener, disclosed on the tool), YouTube thumbnails/embeds on Videos, thum.io (website builder/monitor preview), and fonts inside the downloadable templates only.
+  - Not done: a Content-Security-Policy (needs HTTP headers; GitHub Pages cannot set them and pages use inline scripts, so do this with Cloudflare headers plus nonces during deployment), HTTP security headers in general, rate limiting (no backend yet).
+  - Housekeeping to consider before launch: developer files (`converter-server.py`, `Dockerfile`, `docker-compose.yml`, `*_REPORT.md`, `.bat`) are published on GitHub Pages; consider moving them out of the site root.
+  - Tests: `tests/run.sh` runs 7 browser suites (smoke of every URL on desktop and mobile, 36 calculator/tool checks, dashboard, inline tool pages, rebuilt tools, ad consent, accessibility sweep). Setup instructions are at the top of the script.
+- Phase 11 (deployment prep) done (2026-12-05): release, rollback and settings guide appended to `DEPLOYMENT.md`, static pre-release check `tests/links.py` (internal links, sitemap, canonicals, JSON-LD, placeholders, CNAME) added to `tests/run.sh`, `.nojekyll` added. `staging` is 10 commits ahead of `main`; nothing has been merged or pushed.

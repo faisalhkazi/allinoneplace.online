@@ -21,7 +21,7 @@
 <script>try{var t=localStorage.getItem('aop-theme');if(t){t=JSON.parse(t);if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}}catch(e){}</script>
 <link rel="stylesheet" href="ds.css">
 <script src="tools-data.js" defer></script>
-<script src="ds.js" defer></script><script src="videos-data.js" defer></script><script src="watch.js" defer></script>
+<script src="ds.js" defer></script><script src="resume-engine.js" defer></script><script src="videos-data.js" defer></script><script src="watch.js" defer></script>
 <script src="site-content.js" defer></script><script src="contact.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"All in One Place","url":"https://allinoneplace.online/","description":"Free calculators, business tools, career utilities, developer helpers and practical resources."}</script>
 </head>
@@ -47,6 +47,19 @@
       </div>
       <p class="quick" id="quick" aria-label="Popular searches"></p>
     </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="resH" style="padding-top:8px">
+    <div class="wrap"><div class="rs-band">
+      <div class="rs-copy">
+        <p class="rs-eyebrow">New &middot; 100% free</p>
+        <h2 id="resH">Free ATS Resume Builder</h2>
+        <p>Build a resume that applicant tracking systems can read. Pick from <strong>100 templates</strong>, edit it live and download as PDF or editable Word. No sign-up, no watermark.</p>
+        <ul class="rs-pts"><li>ATS-friendly, single-column layouts</li><li>PDF, Word (.docx) and text download</li><li>Your data stays in your browser</li></ul>
+        <div class="rs-actions"><a class="btn btn-primary" href="/resume-builder.html">Build my free resume</a><a class="rs-more" href="/resume-builder.html#templates">Browse 100 templates &rarr;</a></div>
+      </div>
+      <div class="rs-stack" id="resStack" aria-hidden="true"></div>
+    </div></div>
   </section>
 
   <section class="section tight" data-watch="home" aria-labelledby="watchH" hidden style="padding-top:8px"></section>
@@ -119,5 +132,10 @@
 
 <footer id="aop-footer"></footer>
 <noscript><p style="text-align:center;padding:24px">Please enable JavaScript to browse and search the tools.</p></noscript>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var R=window.AOPResume,el=document.getElementById('resStack');if(!R||!el)return;R.ensureCss();
+[[2,'a'],[14,'b'],[29,'c']].forEach(function(x){var d=document.createElement('div');d.className='rs-sheet rs-'+x[1];d.innerHTML=R.render(R.SAMPLE,R.TEMPLATES[x[0]]);el.appendChild(d)});
+function fit(){[].forEach.call(el.children,function(c){var s=c.clientWidth/794;c.firstChild.style.transform='scale('+s+')'})}fit();window.addEventListener('resize',fit)});
+</script>
 </body>
 </html>

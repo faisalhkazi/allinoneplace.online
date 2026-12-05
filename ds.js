@@ -42,7 +42,7 @@ function renderHeader(){
   var links=NAV_CATS.map(function(id){return '<a href="/?c='+id+'#browse">'+esc(catName[id])+'</a>'}).join('');
   host.outerHTML='<header class="aop-header"><div class="wrap">'+
    '<a class="aop-brand" href="/" aria-label="All in One Place home"><img src="/assets/favicon.svg" alt="" width="28" height="28"><span>All in One Place</span></a>'+
-   '<nav class="aop-nav" id="aopNav" aria-label="Primary"><a href="/#browse" '+(page==='index.html'?'aria-current="page"':'')+'>All tools</a>'+links+(CFG.youtube?'<a class="aop-yt" href="'+esc(CFG.youtube)+'" target="_blank" rel="noopener">&#9654; YouTube</a>':'')+'</nav>'+
+   '<nav class="aop-nav" id="aopNav" aria-label="Primary"><a href="/#browse" '+(page==='index.html'?'aria-current="page"':'')+'>All tools</a>'+links+'<a class="aop-hl" href="/resume-builder.html">Free ATS Resume</a>'+(CFG.youtube?'<a class="aop-yt" href="'+esc(CFG.youtube)+'" target="_blank" rel="noopener">&#9654; YouTube</a>':'')+'</nav>'+
    '<a class="aop-icon-btn" href="/dashboard/" aria-label="Your dashboard: favorites and history" title="Your dashboard">'+ICON_STAR+'</a>'+
    '<button class="aop-icon-btn" id="aopSearchBtn" type="button" aria-label="Search tools">'+ICON_SEARCH+'</button>'+
    '<button class="aop-icon-btn" id="aopTheme" type="button" aria-label="Toggle light and dark mode"></button>'+

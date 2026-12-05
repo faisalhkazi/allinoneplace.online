@@ -1,7 +1,7 @@
 # Specs for the new tool pages. Each runs entirely in the browser.
 CATEGORY_NAMES = {
     'calculators': 'Calculators', 'business': 'Business', 'finance': 'Loans & Cards', 'developer': 'Developer',
-    'website': 'Website Tools', 'qa': 'QA & Testing', 'career': 'Career', 'islamic': 'Islamic', 'create': 'Create & Learn'}
+    'website': 'Website Tools', 'qa': 'QA & Testing', 'career': 'Career', 'teacher': 'Teacher Toolkit', 'islamic': 'Islamic', 'create': 'Create & Learn'}
 
 SPECS = []
 

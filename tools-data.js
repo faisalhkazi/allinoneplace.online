@@ -10,6 +10,7 @@ window.AOP_CATEGORIES = [
   {id:'website',     name:'Website Tools',    blurb:'QR codes, passwords, meta tags, sitemaps.'},
   {id:'qa',          name:'QA & Testing',     blurb:'Test cases, bug reports, test data and SQL.'},
   {id:'career',      name:'Career',           blurb:'Resume builder, analyzer and interview prep.'},
+  {id:'teacher',     name:'Teacher Toolkit',  blurb:'Report cards, ID cards, learning games and daily classroom tools.'},
   {id:'islamic',     name:'Islamic',          blurb:'Zakat, prayer, Quran, Hadith and daily duas.'},
   {id:'create',      name:'Create & Learn',   blurb:'Website builder, templates, education and AI tool picks.'}
 ];
@@ -100,6 +101,9 @@ window.AOP_TOOLS = [
   {n:'Quran Resources', d:'Read and explore the Quran.', c:'islamic', u:'islamic-tools.html?tool=quran', k:'quran recitation'},
   {n:'Hadith Resources', d:'Explore Hadith collections.', c:'islamic', u:'islamic-tools.html?tool=hadith', k:'sunnah'},
   {n:'Islamic Quiz', d:'Test your Islamic knowledge.', c:'islamic', u:'islamic-tools.html?tool=quiz', k:'trivia'},
+
+  // Teacher Toolkit
+  {n:'Report Card Maker', d:'Report cards for the whole class from one spreadsheet.', c:'teacher', u:'tools/report-card-maker/', k:'marks school student progress pdf', added:'2026-12-05', pop:1},
 
   // Create & Learn
   {n:'Website Builder', d:'Start a site from a ready-made template.', c:'create', u:'website-builder.html', k:'template html', added:'2026-09-27'},

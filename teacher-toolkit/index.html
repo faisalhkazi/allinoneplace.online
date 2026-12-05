@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Toolkit: Free Report Card, ID Card and Classroom Tools | All in One Place</title>
+<meta name="description" content="Free tools for teachers: report card maker, student ID card maker, learning games, attendance, lesson plans, timetables, worksheets and more. No sign-up, and student data stays on your device.">
+<link rel="canonical" href="https://allinoneplace.online/teacher-toolkit/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Teacher Toolkit: Free Classroom Tools | All in One Place">
+<meta property="og:description" content="Report cards, ID cards, learning games and daily classroom tools for teachers. Free, no sign-up.">
+<meta property="og:url" content="https://allinoneplace.online/teacher-toolkit/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"}]}</script>
+<style>
+.tt-hero{position:relative;margin:18px 0 8px;padding:42px 34px;border-radius:28px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#06402f 0%,#0b4fd8 100%)}
+.tt-hero:before{content:"";position:absolute;inset:0;background:url(/assets/tiles/teacher.webp) center/cover;opacity:.35}
+.tt-hero>*{position:relative}
+.ds .tt-hero h1{color:#fff;margin:6px 0 10px}
+.ds .tt-hero p{color:rgba(255,255,255,.92);max-width:60ch}
+.tt-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.tt-badges li{background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:14px}
+.tt-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 6px}
+@media(max-width:860px){.tt-feat{grid-template-columns:1fr}}
+.tt-f{display:block;padding:18px 0 14px;border-top:3px solid var(--accent)}
+.tt-f h3{font-size:21px;margin:0 0 6px}.tt-f p{color:var(--text-2);margin:0 0 8px}
+.tt-f span{color:var(--accent);font-weight:600}
+.tt-f:hover h3{color:var(--accent)}
+.tt-priv{margin:30px 0 10px;padding:16px 0;border-top:1px solid var(--line);color:var(--text-2)}
+</style>
+</head>
+<body class="ds" data-page="teacher-toolkit">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Teacher Toolkit</li></ol>
+<section class="tt-hero">
+  <p class="eyebrow" style="color:#bff3de;margin:0">For teachers and schools</p>
+  <h1>Teacher Toolkit</h1>
+  <p>Everything for the school day in one place: report cards for the whole class, student ID cards, learning games, attendance, lesson plans and more. Free, with no sign-up.</p>
+  <ul class="tt-badges"><li>Free</li><li>No sign-up</li><li>Student data stays on your device</li></ul>
+</section>
+
+<h2 style="margin-top:30px">Start here</h2>
+<div class="tt-feat" id="feat"></div>
+
+<h2 style="margin-top:34px">All teacher tools</h2>
+<div class="plist" id="all"></div>
+
+<p class="tt-priv"><strong>Your students' privacy:</strong> these tools run in your browser. Names, marks and photos are never uploaded to our server. They are saved only on the device you are using, so export or print your work before clearing your browser data.</p>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.AOP,T=(window.AOP_TOOLS||[]).filter(function(t){return t.c==='teacher'});
+  var FEAT=['Report Card Maker','Student ID Card Maker','Learning Games'];
+  var feat=FEAT.map(function(n){return T.filter(function(t){return t.n===n})[0]}).filter(Boolean);
+  document.getElementById('feat').innerHTML=feat.map(function(t){return '<a class="tt-f" href="'+A.esc(A.U(t.u))+'"><h3>'+A.esc(t.n)+'</h3><p>'+A.esc(t.d)+'</p><span>Open &rarr;</span></a>'}).join('');
+  var rest=T.filter(function(t){return FEAT.indexOf(t.n)<0});
+  document.getElementById('all').innerHTML=T.map(function(t){return A.row(t)}).join('');
+  A.wireFavs(document.getElementById('all'));
+});
+</script>
+</body>
+</html>

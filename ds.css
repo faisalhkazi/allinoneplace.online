@@ -318,3 +318,6 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 :root[data-theme="light"] .ext-tag{filter:brightness(.42) saturate(1.7)}
 :root[data-theme="light"] .edu-security-item strong{color:#157a45}
 .ds .engine-retry{border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--accent)}
+.aop-nav a.aop-tt{background:linear-gradient(135deg,#0f9d77,#0a84ff);color:#fff;font-weight:600}
+.aop-nav a.aop-tt:hover{filter:brightness(1.1);color:#fff}
+@media(max-width:900px){.aop-nav a.aop-tt,.aop-nav a.aop-hl{margin:4px 0;text-align:center}}

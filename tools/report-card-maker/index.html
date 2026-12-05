@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Report Card Maker: Make Report Cards for the Whole Class | All in One Place</title>
+<meta name="description" content="Make professional report cards for every student at once. Add your school logo, upload marks from Excel or CSV, pick a template, colour and font, and download one PDF or a ZIP of separate PDFs. Free, and student data stays on your device.">
+<link rel="canonical" href="https://allinoneplace.online/tools/report-card-maker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Report Card Maker | All in One Place">
+<meta property="og:description" content="Report cards for the whole class from one spreadsheet. Logo, templates, colours, fonts. One PDF or a ZIP of separate PDFs.">
+<meta property="og:url" content="https://allinoneplace.online/tools/report-card-maker/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/rc-engine.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Report Card Maker","url":"https://allinoneplace.online/tools/report-card-maker/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free report card generator for teachers and schools."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Report Card Maker","item":"https://allinoneplace.online/tools/report-card-maker/"}]}</script>
+<style>
+.sc-step{margin-top:34px;padding-top:6px;border-top:1px solid var(--line)}
+.sc-step>h2{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.6vw,28px)}
+.sc-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:16px;flex:none}
+.sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.sc-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+@media(max-width:760px){.sc-grid,.sc-grid3{grid-template-columns:minmax(0,1fr)}}
+.sc-f{display:block;margin:12px 0 0}
+.sc-f>span{display:block;font-size:13px;color:var(--text-2);margin-bottom:4px}
+.sc-f input,.sc-f textarea,.sc-f select,.sc-in{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px}
+.sc-f input[type=color]{padding:2px;height:42px}
+.sc-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.sc-btn{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font:inherit;font-size:15px}
+.sc-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ds .sc-btn.pri{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.sc-btn[disabled]{opacity:.5;cursor:not-allowed}
+.sc-link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:14px;padding:4px 0}
+.sc-note{font-size:14px;color:var(--text-2)}
+.sc-logo{display:flex;align-items:center;gap:14px;margin-top:12px}
+.sc-logo img{width:72px;height:72px;object-fit:contain;border:1px dashed var(--line);border-radius:10px;background:#fff}
+.sc-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin-top:10px}
+.sc-col{display:flex;align-items:center;gap:8px}
+.sc-col input[type=text],.sc-col input[type=number]{flex:1;min-width:0}
+.sc-tablewrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.sc-t{border-collapse:collapse;width:100%;font-size:14px}
+.sc-t th{position:sticky;top:0;background:var(--bg-alt);text-align:left;padding:8px;white-space:nowrap;z-index:1;font-weight:600}
+.sc-t td{padding:2px;border-top:1px solid var(--line)}
+.sc-t td input{width:100%;min-width:76px;padding:7px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text);font:inherit;font-size:14px}
+.sc-t td input:focus{border-color:var(--accent);background:var(--surface)}
+.sc-t td input.bad{border-color:#e5484d;background:rgba(229,72,77,.14)}
+.sc-t td input.warn{border-color:#d9a400}
+.sc-t td.n{color:var(--text-2);padding:0 8px}
+.sc-issues{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.sc-issues ul{margin:6px 0 0;padding-left:18px}.sc-err{color:#ff6b6f}.sc-ok{color:#4ade80}.sc-wr{color:#e0b341}
+:root[data-theme="light"] .sc-err{color:#b3261e}:root[data-theme="light"] .sc-ok{color:#157a45}:root[data-theme="light"] .sc-wr{color:#8a6500}
+.sc-map td,.sc-map th{padding:6px 8px;text-align:left;border-top:1px solid var(--line);font-size:14px}
+.sc-lay{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:12px}
+.sc-lay button{background:none;border:0;padding:0;cursor:pointer;color:var(--text);text-align:left;font:inherit}
+.sc-th{position:relative;width:100%;aspect-ratio:794/1123;overflow:hidden;border-radius:6px;box-shadow:0 5px 16px rgba(0,0,0,.35);background:#fff;border:3px solid transparent}
+.sc-th .rc{position:absolute;left:0;top:0;transform-origin:top left;pointer-events:none}
+.sc-lay button[aria-pressed=true] .sc-th{border-color:var(--accent)}
+.sc-lay span{display:block;margin-top:6px;font-size:14px}
+.sc-sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.sc-sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sc-sw button[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 2px var(--bg)}
+.sc-chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+.sc-prev{width:100%;overflow:hidden;border-radius:6px;box-shadow:0 10px 36px rgba(0,0,0,.35);background:#fff;margin-top:10px}
+.sc-prev>.rc{transform-origin:top left}
+.sc-prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0;max-width:420px}.sc-prog i{display:block;height:100%;width:0;background:var(--grad)}
+.sc-msg{min-height:22px;font-size:14px;color:var(--text-2)}
+</style>
+</head>
+<body class="ds" data-page="report-card-maker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Report Card Maker</li></ol>
+<h1>Report Card Maker</h1>
+<p class="lede">Report cards for the whole class from one spreadsheet. Add your logo, choose the headings, pick a template, and download every report card at once. Free, and your students' data never leaves your device.</p>
+
+<section class="sc-step" aria-labelledby="s1"><h2 id="s1"><span class="sc-num">1</span>Your school</h2>
+  <div class="sc-grid">
+    <label class="sc-f"><span>School name</span><input id="sName" autocomplete="off"></label>
+    <label class="sc-f"><span>Tagline (optional)</span><input id="sTag" autocomplete="off"></label>
+    <label class="sc-f"><span>Address or contact line (optional)</span><input id="sAddr" autocomplete="off"></label>
+    <label class="sc-f"><span>Report title</span><input id="sTitle" autocomplete="off"></label>
+    <label class="sc-f"><span>Exam or term</span><input id="sExam" autocomplete="off"></label>
+    <label class="sc-f"><span>Academic year</span><input id="sYear" placeholder="2026-27" autocomplete="off"></label>
+    <label class="sc-f"><span>Date printed on the report (optional)</span><input id="sDate" placeholder="e.g. 31 March 2027" autocomplete="off"></label>
+  </div>
+  <div class="sc-grid3">
+    <label class="sc-f"><span>Left signature label</span><input id="sT1" autocomplete="off"></label>
+    <label class="sc-f"><span>Middle signature label</span><input id="sT2" autocomplete="off"></label>
+    <label class="sc-f"><span>Right signature label</span><input id="sT3" autocomplete="off"></label>
+  </div>
+  <div class="sc-logo"><img id="logoImg" alt="School logo preview" hidden><div><button class="sc-btn" id="logoBtn" type="button">Upload school logo</button> <button class="sc-link" id="logoRm" type="button" hidden>Remove logo</button><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><div class="sc-note">PNG or JPG from your computer. It stays on this device.</div></div></div>
+</section>
+
+<section class="sc-step" aria-labelledby="s2"><h2 id="s2"><span class="sc-num">2</span>Choose the headings</h2>
+  <p class="sc-note">Decide what appears on every report card. These headings also become the column names in your spreadsheet.</p>
+  <label class="sc-f" style="max-width:360px"><span>Start from a subject list</span><select id="starter"></select></label>
+  <h3 style="margin-top:18px">Student details to show</h3>
+  <div class="sc-cols" id="fieldList"></div>
+  <p><button class="sc-link" id="addField" type="button">+ Add another detail (for example House or Bus No)</button></p>
+  <h3 style="margin-top:18px">Subjects and maximum marks</h3>
+  <div class="sc-cols" id="subjList"></div>
+  <p><button class="sc-link" id="addSubj" type="button">+ Add a subject</button></p>
+  <div class="sc-btns"><button class="sc-btn pri" id="dlSheet" type="button">Download blank spreadsheet (CSV)</button><span class="sc-note">Open it in Excel or Google Sheets, fill in one row per student, then upload it in step 3.</span></div>
+</section>
+
+<section class="sc-step" aria-labelledby="s3"><h2 id="s3"><span class="sc-num">3</span>Add your students</h2>
+  <p class="sc-note">Upload your filled spreadsheet (CSV or Excel .xlsx), paste rows copied from Excel, or type directly into the table below.</p>
+  <div class="sc-btns"><button class="sc-btn pri" id="upBtn" type="button">Upload spreadsheet</button><input id="upFile" type="file" accept=".csv,.xlsx,.txt,text/csv" hidden><button class="sc-btn" id="pasteBtn" type="button">Paste from Excel</button><button class="sc-btn" id="addStu" type="button">Add a student</button><button class="sc-btn" id="loadDemo" type="button">Try with sample students</button></div>
+  <div id="pasteBox" hidden><label class="sc-f"><span>Paste here (include the heading row)</span><textarea id="pasteTa" rows="5" class="sc-in"></textarea></label><div class="sc-btns"><button class="sc-btn pri" id="pasteGo" type="button">Read pasted rows</button></div></div>
+  <div id="mapBox" hidden></div>
+  <p class="sc-msg" id="impMsg" role="status"></p>
+  <div class="sc-issues" id="issues" hidden></div>
+  <div class="sc-tablewrap" id="gridWrap"><table class="sc-t" id="grid"></table></div>
+  <div class="sc-btns"><button class="sc-btn" id="expCsv" type="button">Download these students (CSV)</button><button class="sc-btn" id="clearStu" type="button">Remove all students</button><span class="sc-note" id="stuCount"></span></div>
+</section>
+
+<section class="sc-step" aria-labelledby="s4"><h2 id="s4"><span class="sc-num">4</span>Pick the design</h2>
+  <div class="sc-lay" id="layouts"></div>
+  <div class="sc-grid" style="margin-top:8px">
+    <div><span class="sc-note">Colour</span><div class="sc-sw" id="swatches"></div></div>
+    <label class="sc-f"><span>Font</span><select id="fontSel"></select></label>
+  </div>
+  <h3 style="margin-top:22px">What to show</h3>
+  <div class="sc-grid" id="shows"></div>
+  <h3 style="margin-top:18px">Grades and pass mark</h3>
+  <div class="sc-grid3" style="align-items:end">
+    <label class="sc-f"><span>Pass mark (%)</span><input id="passPct" type="number" min="0" max="100"></label>
+    <label class="sc-chk" style="margin-top:28px"><input id="failAny" type="checkbox"> Fail if any one subject is below the pass mark</label>
+  </div>
+  <div class="sc-cols" id="gradeList" style="margin-top:12px"></div>
+  <p><button class="sc-link" id="addGrade" type="button">+ Add a grade band</button> &nbsp; <button class="sc-link" id="resetGrade" type="button">Reset grades</button></p>
+</section>
+
+<section class="sc-step" aria-labelledby="s5"><h2 id="s5"><span class="sc-num">5</span>Preview and download</h2>
+  <label class="sc-f" style="max-width:360px"><span>Preview student</span><select id="prevSel"></select></label>
+  <div class="sc-prev" id="prevBox"></div>
+  <div class="sc-btns">
+    <button class="sc-btn pri" id="dlAll" type="button">Download all as one PDF</button>
+    <button class="sc-btn pri" id="dlZip" type="button">Download ZIP of separate PDFs</button>
+  </div>
+  <div class="sc-prog" id="prog" hidden><i></i></div>
+  <p class="sc-msg" id="genMsg" role="status"></p>
+  <p class="sc-note"><strong>One PDF:</strong> opens the print window. Choose "Save as PDF" as the printer. It keeps real, selectable text.<br><strong>ZIP:</strong> one PDF per student, named by roll number and name, ready to send to each parent. Each page in the ZIP is saved as a sharp picture so it works for any language. Names in Hindi, Urdu, Marathi and other languages show correctly if your device has the font.</p>
+</section>
+
+<section class="tool-section" style="margin-top:40px"><h2>How it works</h2>
+<ol><li>Enter your school name and upload your logo.</li><li>Choose the subjects and the details you want on each report card, then download the blank spreadsheet.</li><li>Fill in the spreadsheet and upload it. The tool checks every row and points out mistakes such as marks above the maximum, repeated roll numbers or missing names.</li><li>Pick a template, colour and font, then download all report cards at once.</li></ol>
+<p>Total, percentage, grade, result and class rank are worked out for you. Rank is calculated within each class and section.</p></section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is my students' data uploaded anywhere?</summary><p>No. Everything is processed in your browser. Names, marks and your logo are saved only on this device so you can come back to your work. Use "Remove all students" when you are done, especially on a shared computer.</p></details>
+<details><summary>What file formats can I upload?</summary><p>CSV and Excel .xlsx files. If you have an older .xls file, open it in Excel and use Save As to choose .xlsx or CSV.</p></details>
+<details><summary>My column names are different. Will it still work?</summary><p>Yes. After you upload, the tool shows how it matched each of your columns and lets you change any of them before importing.</p></details>
+<details><summary>How do I mark a student as absent?</summary><p>Type AB in the marks cell. It shows as AB on the report card and counts as zero.</p></details>
+<details><summary>Can I use my own grading scale?</summary><p>Yes. In step 4 you can edit the grade bands, the pass mark and whether a single failed subject fails the student.</p></details>
+</section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var S=window.AOPSchool,RC=window.AOPReportCard,$=S.$,esc=S.esc,KEY='aop-rc-v1';
+var st=document.createElement('style');st.textContent=RC.css;document.head.appendChild(st);
+var cfg=RC.defaults(),students=[];
+var sv=S.store.get(KEY,null);
+if(sv&&sv.cfg){cfg=sv.cfg;students=sv.students||[]}
+function save(){S.store.set(KEY,{cfg:cfg,students:students})}
+function msg(id,t,keep){$(id).textContent=t||'';if(t&&!keep)setTimeout(function(){if($(id).textContent===t)$(id).textContent=''},5000)}
+
+/* ---------- step 1 ---------- */
+var SM={sName:'name',sTag:'tagline',sAddr:'address',sTitle:'title',sExam:'exam',sYear:'year',sDate:'date',sT1:'teacherLabel',sT2:'principalLabel',sT3:'parentLabel'};
+Object.keys(SM).forEach(function(id){$(id).value=cfg.school[SM[id]]||'';$(id).addEventListener('input',function(){cfg.school[SM[id]]=this.value;save();later()})});
+function paintLogo(){$('logoImg').hidden=!cfg.school.logo;$('logoRm').hidden=!cfg.school.logo;if(cfg.school.logo)$('logoImg').src=cfg.school.logo}
+$('logoBtn').addEventListener('click',function(){$('logoFile').click()});
+$('logoFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;S.resizeImage(f,500,500,'image/png').then(function(d){cfg.school.logo=d;if(!save())msg('genMsg','Logo is too large to remember, but it will still be used this session.');paintLogo();later()},function(e){alert(e.message)});this.value=''});
+$('logoRm').addEventListener('click',function(){cfg.school.logo='';save();paintLogo();later()});
+paintLogo();
+
+/* ---------- step 2 ---------- */
+$('starter').innerHTML='<option value="">Choose a starting list...</option>'+Object.keys(RC.STARTERS).map(function(k){return '<option>'+esc(k)+'</option>'}).join('');
+$('starter').addEventListener('change',function(){var l=RC.STARTERS[this.value];if(!l)return;
+  if(students.length&&!confirm('Changing subjects will remove marks entered for subjects that are no longer listed. Continue?'))return;
+  cfg.subjects=l.map(function(n){return {name:n,max:100}});students.forEach(function(s){var m={};cfg.subjects.forEach(function(x){m[x.name]=s.marks[x.name]||''});s.marks=m});this.value='';fieldsUI();gridUI();save();later()});
+function fieldsUI(){
+  $('fieldList').innerHTML=cfg.fields.map(function(f,i){return '<div class="sc-col"><input type="checkbox" data-fon="'+i+'" '+(f.on?'checked':'')+(f.req?' disabled':'')+' aria-label="Show '+esc(f.label)+'"><input type="text" class="sc-in" data-flab="'+i+'" value="'+esc(f.label)+'" aria-label="Heading for '+esc(f.key)+'">'+(f.custom?'<button class="sc-link" data-frm="'+i+'" type="button">Remove</button>':'')+'</div>'}).join('');
+  $('subjList').innerHTML=cfg.subjects.map(function(s,i){return '<div class="sc-col"><input type="text" class="sc-in" data-sn="'+i+'" value="'+esc(s.name)+'" aria-label="Subject name"><input type="number" class="sc-in" style="max-width:84px" data-sm="'+i+'" value="'+s.max+'" min="1" aria-label="Maximum marks"><button class="sc-link" data-srm="'+i+'" type="button">Remove</button></div>'}).join('')||'<p class="sc-note">No subjects yet. Add one below.</p>';
+}
+$('fieldList').addEventListener('input',function(e){var t=e.target;if(t.hasAttribute('data-flab')){cfg.fields[+t.getAttribute('data-flab')].label=t.value}
+  if(t.hasAttribute('data-fon')){cfg.fields[+t.getAttribute('data-fon')].on=t.checked}save();gridUI();later()});
+$('fieldList').addEventListener('click',function(e){var i=e.target.getAttribute('data-frm');if(i==null)return;var k=cfg.fields[+i].key;cfg.fields.splice(+i,1);students.forEach(function(s){delete s[k]});fieldsUI();gridUI();save();later()});
+$('addField').addEventListener('click',function(){var n=prompt('Name of the new detail (for example House):');if(!n||!n.trim())return;var key='x'+Date.now();cfg.fields.push({key:key,label:n.trim(),on:true,custom:true});students.forEach(function(s){s[key]=''});fieldsUI();gridUI();save();later()});
+$('subjList').addEventListener('input',function(e){var t=e.target,i;
+  if(t.hasAttribute('data-sn')){i=+t.getAttribute('data-sn');var old=cfg.subjects[i].name,nv=t.value;cfg.subjects[i].name=nv;students.forEach(function(s){s.marks[nv]=s.marks[old];if(nv!==old)delete s.marks[old]})}
+  if(t.hasAttribute('data-sm')){cfg.subjects[+t.getAttribute('data-sm')].max=Math.max(1,Number(t.value)||1)}
+  save();gridUI(true);later()});
+$('subjList').addEventListener('click',function(e){var i=e.target.getAttribute('data-srm');if(i==null)return;var n=cfg.subjects[+i].name;cfg.subjects.splice(+i,1);students.forEach(function(s){delete s.marks[n]});fieldsUI();gridUI();save();later()});
+$('addSubj').addEventListener('click',function(){var n=prompt('Subject name:');if(!n||!n.trim())return;n=n.trim();if(cfg.subjects.some(function(s){return s.name===n})){alert('That subject is already listed.');return}cfg.subjects.push({name:n,max:100});students.forEach(function(s){s.marks[n]=''});fieldsUI();gridUI();save();later()});
+$('dlSheet').addEventListener('click',function(){S.download(new Blob([S.csvStringify(RC.blankSheet(cfg))],{type:'text/csv'}),'student-marks-sheet.csv')});
+fieldsUI();
+
+/* ---------- step 3 ---------- */
+var pending=null;
+function onFields(){return cfg.fields.filter(function(f){return f.on})}
+var vres={errors:[],warnings:[]};
+function gridUI(light){
+  var F=onFields();
+  var h='<thead><tr><th>#</th>'+F.map(function(f){return '<th>'+esc(f.label)+'</th>'}).join('')+cfg.subjects.map(function(s){return '<th>'+esc(s.name)+' <small>/'+s.max+'</small></th>'}).join('')+'<th></th></tr></thead><tbody>';
+  vres=RC.validate(students,cfg);
+  var bad={},warn={};vres.errors.forEach(function(e){bad[e.row+'|'+e.field]=1});vres.warnings.forEach(function(e){warn[e.row+'|'+e.field]=1});
+  students.forEach(function(s,i){
+    h+='<tr><td class="n">'+(i+1)+'</td>'+F.map(function(f){return '<td><input data-r="'+i+'" data-k="'+f.key+'" value="'+esc(s[f.key])+'" class="'+(bad[i+'|'+f.key]?'bad':'')+'" aria-label="'+esc(f.label)+' row '+(i+1)+'"></td>'}).join('')+
+      cfg.subjects.map(function(sb){var k='m:'+sb.name;return '<td><input data-r="'+i+'" data-m="'+esc(sb.name)+'" value="'+esc(s.marks[sb.name])+'" class="'+(bad[i+'|'+k]?'bad':warn[i+'|'+k]?'warn':'')+'" inputmode="decimal" aria-label="'+esc(sb.name)+' marks row '+(i+1)+'"></td>'}).join('')+
+      '<td><button class="sc-link" data-del="'+i+'" type="button" aria-label="Remove row '+(i+1)+'">Remove</button></td></tr>';
+  });
+  $('grid').innerHTML=h+'</tbody>';
+  $('gridWrap').hidden=!students.length;$('stuCount').textContent=students.length?students.length+' student'+(students.length>1?'s':''):'No students yet.';
+  issuesUI();prevSelUI();
+}
+function issuesUI(){
+  var el=$('issues');if(!students.length){el.hidden=true;return}
+  var e=vres.errors,w=vres.warnings,h='';
+  if(!e.length&&!w.length)h='<span class="sc-ok">✓ All '+students.length+' students look correct.</span>';
+  else{
+    if(e.length)h+='<strong class="sc-err">'+e.length+' problem'+(e.length>1?'s':'')+' to fix before you can download:</strong><ul>'+e.slice(0,12).map(function(x){return '<li class="sc-err">'+esc(x.msg)+'</li>'}).join('')+(e.length>12?'<li>and '+(e.length-12)+' more</li>':'')+'</ul>';
+    if(w.length)h+='<p style="margin:8px 0 0"><strong class="sc-wr">'+w.length+' note'+(w.length>1?'s':'')+':</strong> '+esc(w[0].msg)+(w.length>1?' (and '+(w.length-1)+' more, shown in yellow)':'')+'</p>';
+  }
+  el.innerHTML=h;el.hidden=false;
+  var ok=students.length&&!e.length;$('dlAll').disabled=!ok;$('dlZip').disabled=!ok;
+}
+$('grid').addEventListener('input',function(e){var t=e.target,r=t.getAttribute('data-r');if(r==null)return;
+  if(t.hasAttribute('data-k'))students[+r][t.getAttribute('data-k')]=t.value;else students[+r].marks[t.getAttribute('data-m')]=t.value;
+  save();clearTimeout(gt);gt=setTimeout(function(){softCheck();later()},300)});
+var gt;
+function softCheck(){vres=RC.validate(students,cfg);var bad={},warn={};vres.errors.forEach(function(e){bad[e.row+'|'+e.field]=1});vres.warnings.forEach(function(e){warn[e.row+'|'+e.field]=1});
+  [].forEach.call($('grid').querySelectorAll('input[data-r]'),function(inp){var r=inp.getAttribute('data-r'),k=inp.hasAttribute('data-k')?inp.getAttribute('data-k'):'m:'+inp.getAttribute('data-m');inp.className=bad[r+'|'+k]?'bad':warn[r+'|'+k]?'warn':''});issuesUI()}
+$('grid').addEventListener('click',function(e){var i=e.target.getAttribute('data-del');if(i==null)return;students.splice(+i,1);save();gridUI();later()});
+$('addStu').addEventListener('click',function(){students.push(RC.blankStudent(cfg));save();gridUI();later();var r=$('grid').querySelectorAll('tbody tr');if(r.length){var f=r[r.length-1].querySelector('input');if(f)f.focus()}});
+$('clearStu').addEventListener('click',function(){if(students.length&&!confirm('Remove all '+students.length+' students from this device?'))return;students=[];save();gridUI();later()});
+$('expCsv').addEventListener('click',function(){var F=onFields(),rows=[F.map(function(f){return f.label}).concat(cfg.subjects.map(function(s){return s.name}))];students.forEach(function(s){rows.push(F.map(function(f){return s[f.key]}).concat(cfg.subjects.map(function(x){return s.marks[x.name]})))});S.download(new Blob([S.csvStringify(rows)],{type:'text/csv'}),'students-marks.csv')});
+$('loadDemo').addEventListener('click',function(){
+  if(students.length&&!confirm('Replace the current students with sample students?'))return;
+  var names=['Aarav Sharma','Diya Patel','Rohan Mehta','Ananya Iyer','Kabir Khan','Meera Nair'],fa=['Rakesh Sharma','Nilesh Patel','Sanjay Mehta','Venkat Iyer','Imran Khan','Suresh Nair'];
+  students=names.map(function(n,i){var s=RC.blankStudent(cfg);s.name=n;s.roll=String(i+1);s.cls='8';s.sec='A';s.dob='1'+(i+2)+'-0'+(i+1)+'-2012';s.father=fa[i];s.mother='';s.attP=String(205+i*3);s.attT='225';s.remarks=i%2?'Good progress. Keep it up.':'Excellent work this term.';
+    cfg.subjects.forEach(function(sb,j){s.marks[sb.name]=String(Math.max(20,Math.round(sb.max*(0.93-i*0.07-j*0.015))))});return s});
+  save();gridUI();later()});
+
+/* upload and mapping */
+function readFile(f){
+  S.readTable(f).then(function(rows){if(rows.length<2)throw new Error('That file has no student rows. The first row must be the headings.');showMap(rows)}).catch(function(e){msg('impMsg',e.message,true)});
+}
+$('upBtn').addEventListener('click',function(){$('upFile').click()});
+$('upFile').addEventListener('change',function(){if(this.files[0])readFile(this.files[0]);this.value=''});
+$('pasteBtn').addEventListener('click',function(){$('pasteBox').hidden=!$('pasteBox').hidden});
+$('pasteGo').addEventListener('click',function(){var r=S.csvParse($('pasteTa').value);if(r.length<2){msg('impMsg','Paste the heading row and at least one student row.',true);return}$('pasteBox').hidden=true;showMap(r)});
+function showMap(rows){
+  var head=rows[0].map(function(x){return String(x==null?'':x).trim()}),body=rows.slice(1);
+  var guess=RC.guessMapping(head,cfg);
+  pending={head:head,body:body,map:guess};
+  var opts=function(g,i){
+    var o='<option value="i">Ignore this column</option>'+'<optgroup label="Student detail">'+cfg.fields.map(function(f){return '<option value="f:'+f.key+'"'+(g.type==='field'&&g.key===f.key?' selected':'')+'>'+esc(f.label)+'</option>'}).join('')+'</optgroup>';
+    o+='<optgroup label="Subject marks">'+cfg.subjects.map(function(s){return '<option value="s:'+esc(s.name)+'"'+(g.type==='subject'&&g.name===s.name?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'<option value="n">New subject (named like this column)</option></optgroup>';
+    return o};
+  var h='<div class="sc-issues"><strong>Check how your columns were matched</strong><p class="sc-note" style="margin:4px 0 8px">Found '+body.length+' student row'+(body.length>1?'s':'')+'. Change any column that was matched wrongly.</p><div class="sc-tablewrap" style="max-height:320px"><table class="sc-t sc-map"><thead><tr><th>Your column</th><th>Example</th><th>Use it as</th></tr></thead><tbody>';
+  head.forEach(function(hd,i){h+='<tr><td>'+esc(hd||'(blank)')+'</td><td>'+esc(String(body[0][i]==null?'':body[0][i]).slice(0,24))+'</td><td><select class="sc-in" data-mi="'+i+'" aria-label="Use column '+esc(hd)+' as">'+opts(guess[i],i)+'</select></td></tr>'});
+  h+='</tbody></table></div><div class="sc-btns"><button class="sc-btn pri" id="impGo" type="button">Import '+body.length+' student'+(body.length>1?'s':'')+'</button>'+(students.length?'<label class="sc-chk"><input type="checkbox" id="impAppend"> Add to the current list instead of replacing it</label>':'')+'<button class="sc-btn" id="impNo" type="button">Cancel</button></div></div>';
+  $('mapBox').innerHTML=h;$('mapBox').hidden=false;$('mapBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('mapBox').addEventListener('click',function(e){
+  if(e.target.id==='impNo'){$('mapBox').hidden=true;pending=null;return}
+  if(e.target.id!=='impGo'||!pending)return;
+  var map=[],seenKey={},seenSub={};
+  [].forEach.call($('mapBox').querySelectorAll('select[data-mi]'),function(sel,i){
+    var v=sel.value,hd=pending.head[i];
+    if(v==='i')map.push({type:'ignore'});
+    else if(v.indexOf('f:')===0){var k=v.slice(2);if(seenKey[k])map.push({type:'ignore'});else{seenKey[k]=1;map.push({type:'field',key:k});var f=cfg.fields.filter(function(x){return x.key===k})[0];if(f)f.on=true}}
+    else if(v.indexOf('s:')===0)map.push({type:'subject',name:v.slice(2)});
+    else{var nm=hd||('Subject '+(cfg.subjects.length+1));if(!cfg.subjects.some(function(s){return s.name===nm}))cfg.subjects.push({name:nm,max:100});map.push({type:'subject',name:nm})}
+  });
+  if(!map.some(function(m){return m.type==='field'&&m.key==='name'})){alert('Please choose which column holds the student name.');return}
+  var add=RC.mapRows(pending.body,map,cfg);
+  var append=$('impAppend')&&$('impAppend').checked;
+  students.forEach(function(s){cfg.subjects.forEach(function(x){if(s.marks[x.name]==null)s.marks[x.name]=''})});
+  students=append?students.concat(add):add;
+  $('mapBox').hidden=true;pending=null;fieldsUI();save();gridUI();later();msg('impMsg','Imported '+add.length+' student'+(add.length>1?'s':'')+'. Check the table below.');
+});
+
+/* ---------- step 4 ---------- */
+function scaleInto(box,w){var rc=box.querySelector('.rc');if(!rc)return;rc.style.transform='scale('+(box.clientWidth/794)+')'}
+function sampleStudent(){
+  if(students.length)return students[0];
+  var s=RC.blankStudent(cfg);s.name='Student Name';s.roll='1';s.cls='8';s.sec='A';s.dob='14-03-2012';s.father='Parent Name';s.attP='210';s.attT='225';s.remarks='Good progress. Keep it up.';
+  cfg.subjects.forEach(function(sb,j){s.marks[sb.name]=String(Math.round(sb.max*(0.9-j*0.04)))});return s}
+function layoutsUI(){
+  var s=sampleStudent(),c=RC.compute([s],cfg)[0];
+  $('layouts').innerHTML=RC.LAYOUTS.map(function(l){var c2=JSON.parse(JSON.stringify(cfg));c2.tpl.layout=l.id;return '<button type="button" data-lay="'+l.id+'" aria-pressed="'+(cfg.tpl.layout===l.id)+'" aria-label="Template '+l.name+'"><div class="sc-th">'+RC.render(s,c,c2)+'</div><span>'+l.name+'</span></button>'}).join('');
+  [].forEach.call($('layouts').querySelectorAll('.sc-th'),function(b){scaleInto(b)});
+}
+$('layouts').addEventListener('click',function(e){var b=e.target.closest('[data-lay]');if(!b)return;cfg.tpl.layout=b.getAttribute('data-lay');save();layoutsUI();prevUI()});
+function swUI(){
+  $('swatches').innerHTML=S.COLORS.map(function(c){return '<button type="button" data-c="'+c[1]+'" style="background:'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(cfg.tpl.color===c[1])+'"></button>'}).join('')+'<input type="color" id="colCustom" value="'+cfg.tpl.color+'" aria-label="Custom colour" style="width:36px;height:34px;padding:0;border:0;background:none">';
+}
+$('swatches').addEventListener('click',function(e){var c=e.target.getAttribute('data-c');if(!c)return;cfg.tpl.color=c;save();swUI();layoutsUI();prevUI()});
+$('swatches').addEventListener('input',function(e){if(e.target.id==='colCustom'){cfg.tpl.color=e.target.value;save();later()}});
+$('fontSel').innerHTML=S.FONTS.map(function(f){return '<option>'+f.n+'</option>'}).join('');$('fontSel').value=cfg.tpl.font;
+$('fontSel').addEventListener('change',function(){cfg.tpl.font=this.value;save();layoutsUI();prevUI()});
+var SHOWS=[['total','Total marks row'],['pct','Percentage'],['grade','Overall grade'],['subjectGrade','Grade for each subject'],['rank','Class rank'],['result','Pass / Fail result'],['attendancePct','Attendance percentage'],['gradingKey','Grading key at the bottom']];
+$('shows').innerHTML=SHOWS.map(function(s){return '<label class="sc-chk"><input type="checkbox" data-sh="'+s[0]+'"'+(cfg.show[s[0]]?' checked':'')+'> '+s[1]+'</label>'}).join('');
+$('shows').addEventListener('change',function(e){var k=e.target.getAttribute('data-sh');if(!k)return;cfg.show[k]=e.target.checked;save();later()});
+$('passPct').value=cfg.passPct;$('failAny').checked=!!cfg.failIfAnyBelow;
+$('passPct').addEventListener('input',function(){cfg.passPct=Math.min(100,Math.max(0,Number(this.value)||0));save();later()});
+$('failAny').addEventListener('change',function(){cfg.failIfAnyBelow=this.checked;save();later()});
+function gradeUI(){$('gradeList').innerHTML=cfg.grading.map(function(g,i){return '<div class="sc-col"><input type="number" class="sc-in" style="max-width:70px" data-gm="'+i+'" value="'+g.min+'" min="0" max="100" aria-label="Minimum percent"><input type="text" class="sc-in" style="max-width:70px" data-gg="'+i+'" value="'+esc(g.grade)+'" aria-label="Grade"><input type="text" class="sc-in" data-gr="'+i+'" value="'+esc(g.remark)+'" aria-label="Remark"><button class="sc-link" data-grm="'+i+'" type="button">Remove</button></div>'}).join('')}
+$('gradeList').addEventListener('input',function(e){var t=e.target,i;if(t.hasAttribute('data-gm'))cfg.grading[+t.getAttribute('data-gm')].min=Number(t.value)||0;if(t.hasAttribute('data-gg'))cfg.grading[+t.getAttribute('data-gg')].grade=t.value;if(t.hasAttribute('data-gr'))cfg.grading[+t.getAttribute('data-gr')].remark=t.value;save();later()});
+$('gradeList').addEventListener('click',function(e){var i=e.target.getAttribute('data-grm');if(i==null||cfg.grading.length<2)return;cfg.grading.splice(+i,1);gradeUI();save();later()});
+$('addGrade').addEventListener('click',function(){cfg.grading.push({min:0,grade:'F',remark:''});gradeUI();save()});
+$('resetGrade').addEventListener('click',function(){cfg.grading=JSON.parse(JSON.stringify(RC.GRADING));gradeUI();save();later()});
+
+/* ---------- step 5 ---------- */
+function prevSelUI(){var cur=$('prevSel').value;$('prevSel').innerHTML=students.length?students.map(function(s,i){return '<option value="'+i+'">'+esc((s.roll?s.roll+'. ':'')+(s.name||'Row '+(i+1)))+'</option>'}).join(''):'<option value="">Sample student</option>';if(cur&&$('prevSel').querySelector('option[value="'+cur+'"]'))$('prevSel').value=cur}
+function prevUI(){
+  var i=Number($('prevSel').value),s=students.length?(students[i]||students[0]):sampleStudent();
+  var c=RC.compute(students.length?students:[s],cfg),cc=students.length?c[students.indexOf(s)]:c[0];
+  var box=$('prevBox');box.innerHTML=RC.render(s,cc,cfg);var rc=box.querySelector('.rc'),k=box.clientWidth/794;rc.style.transform='scale('+k+')';box.style.height=Math.ceil(1123*k)+'px';
+}
+$('prevSel').addEventListener('change',prevUI);
+window.addEventListener('resize',function(){prevUI();[].forEach.call($('layouts').querySelectorAll('.sc-th'),scaleInto)});
+var lt;function later(){clearTimeout(lt);lt=setTimeout(function(){layoutsUI();prevUI()},250)}
+
+function allCards(){var comp=RC.compute(students,cfg);return students.map(function(s,i){return {s:s,html:RC.render(s,comp[i],cfg)}})}
+$('dlAll').addEventListener('click',function(){
+  if(!students.length||vres.errors.length)return;
+  S.printHtml((cfg.school.name||'School')+' report cards',RC.css+'.rc{margin:0}',allCards().map(function(c){return c.html}).join(''),'size:A4;margin:0');
+  msg('genMsg','In the print window, choose "Save as PDF" as the destination and turn off headers and footers.');
+});
+var busy=false;
+$('dlZip').addEventListener('click',function(){
+  if(!students.length||vres.errors.length||busy)return;busy=true;$('dlZip').disabled=true;
+  var cards=allCards(),files=[],p=$('prog');p.hidden=false;
+  var used={},i=0;
+  function next(){
+    if(i>=cards.length){
+      var zip=S.zip(files,'application/zip');S.download(zip,S.slug(cfg.school.name||'report-cards')+'-report-cards.zip');
+      p.hidden=true;busy=false;$('dlZip').disabled=false;msg('genMsg','Done. '+cards.length+' PDFs saved in one ZIP file.');return;
+    }
+    var c=cards[i];msg('genMsg','Making PDF '+(i+1)+' of '+cards.length+'...',true);p.firstChild.style.width=(i/cards.length*100)+'%';
+    S.htmlToJpeg(c.html,RC.css,794,1123,2).then(function(jpg){
+      var pdf=S.pdfFromJpegs([{jpeg:jpg,w:1588,h:2246}]);return pdf.arrayBuffer()
+    }).then(function(buf){
+      var base=S.slug((c.s.roll?c.s.roll+'-':'')+(c.s.name||'student')),n=base;while(used[n])n=base+'-'+(used[n]+1);used[base]=(used[base]||0)+1;used[n]=used[n]||1;
+      files.push({name:n+'.pdf',data:new Uint8Array(buf)});i++;setTimeout(next,0);
+    }).catch(function(e){p.hidden=true;busy=false;$('dlZip').disabled=false;msg('genMsg','Could not make the ZIP: '+e.message+' Try "Download all as one PDF" instead.',true)});
+  }
+  next();
+});
+
+fieldsUI();gradeUI();swUI();gridUI();layoutsUI();prevUI();
+});
+</script>
+</body>
+</html>

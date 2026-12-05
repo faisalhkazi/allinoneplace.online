@@ -111,6 +111,8 @@ window.AOP_TOOLS = [
 
 /* Site-wide configuration. Leave blank until real values exist. */
 window.AOP_CONFIG = {
+  adsenseClient: '',      // e.g. 'ca-pub-0000000000000000'. Ads and the consent banner stay OFF while empty
+  adSlots: {},            // ad unit IDs from AdSense, e.g. {middle:'1234567890', incontent:'...', bottom:'...'}
   newsletterAction: '',   // POST endpoint of your email provider; section stays hidden while empty
   youtube: 'https://www.youtube.com/@NoorHadithUrdu'
 };

@@ -122,7 +122,6 @@
 
 <div class="ad-slot" data-ad="middle"></div>
 
-<section class="tool-panel"><h2>Affiliate setup</h2><p>Every "Try this tool" button above reads its URL from <code>AI_AFFILIATE_LINKS</code> inside <code>site.js</code> (keys: <code>chatgpt</code>, <code>claude</code>, <code>grammarly</code>, <code>copilot</code>, <code>canva</code>, <code>firefly</code>, <code>capcut</code>, <code>descript</code>, <code>perplexity</code>, <code>notebooklm</code>, <code>notion</code>, <code>otter</code>, <code>midjourney</code>, <code>runway</code>, <code>elevenlabs</code>). Fill in a URL and the button becomes a live affiliate link; leave it empty and the button clearly shows "Affiliate link not added yet" instead of sending visitors to a broken link.</p></section>
 </div>
 <section class="content-card seo-guide"><h2>Choosing an AI tool</h2><p>AI tools are useful for different jobs: writing, coding, research, design, image and video generation, voice, and productivity. Instead of choosing a tool because it is popular, compare the task you need to complete, output quality, privacy options, pricing, usage limits and how easily the tool fits your workflow.</p><p>When using AI for important work, review the output yourself. AI-generated answers can contain errors, unsupported claims or outdated information.</p><h2>How to evaluate an AI service</h2><p>Start with a small real task and measure the result. Check whether the service stores prompts or uploaded files, whether business data is protected, and whether commercial-use rights match your needs.</p><h2>Frequently asked questions</h2><p><strong>Is one AI tool best for everyone?</strong> No. Different tools have different strengths, pricing and privacy models — that's why this page is organized by task rather than a single ranked list.</p><p><strong>Should AI output be trusted without review?</strong> No. Verify important facts and review generated code, documents or recommendations before using them.</p></section>
 <div class="wrap"><div class="ad-slot" data-ad="incontent"></div></div>
@@ -134,7 +133,7 @@ document.addEventListener('DOMContentLoaded',function(){
     const key=a.dataset.aiKey;
     const href=(links[key]||'').trim();
     if(href){ a.href=href; a.target='_blank'; a.rel='nofollow sponsored noopener'; }
-    else { a.href='#'; a.removeAttribute('target'); a.textContent='Affiliate link not added yet'; a.addEventListener('click',e=>e.preventDefault()); }
+    else { a.remove(); }
   });
 });
 </script>

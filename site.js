@@ -101,6 +101,7 @@ function renderFooter(){
   old.outerHTML=`<footer class="site-footer"><div class="wrap"><div class="footer-main"><div><div class="footer-brand">All in One Place</div><div class="footer-copy">Useful tools, calculators, career resources and practical guides in one place.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a></nav></div><div class="footer-note">© 2026 All in One Place. Information and calculator results are provided for general purposes. Financial, tax, legal and other consequential decisions should be verified with the relevant provider or qualified professional.</div></div></footer>`;
 }
 function loadAdSense(){
+  return; // replaced by consent-gated /ads.js (see AOP_CONFIG.adsenseClient)
   if(document.body&&document.body.hasAttribute('data-no-ads')) return;
   const pub=String(window.ADSENSE_PUBLISHER_ID||'').trim();
   if(!/^ca-pub-\d+$/.test(pub)) return;

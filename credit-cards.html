@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Credit Card Picks — Compare cards | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/credit-cards.html">
+<title>Credit Cards Guide — How to choose | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/credit-cards.html">
 <meta name="description" content="A comparison of credit cards we recommend, with current offers and rewards.">
 <meta property="og:type" content="website"><meta property="og:title" content="Credit Card Picks — Compare cards | All in One Place"><meta property="og:description" content="A comparison of credit cards we recommend, with current offers and rewards."><meta property="og:url" content="https://allinoneplace.online/credit-cards.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Credit Card Picks — Compare cards | All in One Place"><meta name="twitter:description" content="A comparison of credit cards we recommend, with current offers and rewards.">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -21,8 +21,8 @@
   <div class="wrap"><div class="ad-slot page-ad-top ad-wide" data-ad="top"></div></div>
   <div class="wrap">
     <a class="back-link" href="index.html">&larr; Back home</a>
-    <h1>Credit Card Picks</h1>
-    <p class="lede">A short list of cards worth considering, based on rewards, fees, and who they suit best.</p>
+    <h1>Credit Cards Guide</h1>
+    <p class="lede">What to look at when choosing a credit card: rewards, fees, interest and who each type suits.</p>
   </div>
 
   <div class="disclosure">
@@ -32,8 +32,7 @@
   <div class="card-grid" id="cardGrid"></div>
 
   <section class="explainer">
-    <h2>Before you edit this page</h2>
-    <p>Every field below is a placeholder — card names, rates, and links are marked REPLACE and are not real. Fill each one in from your actual affiliate network (e.g. an issuer's partner program, or a network like CJ, Impact, or Rakuten Advertising) with the current, verified terms for that card. Rates and rewards on real cards change often, so whatever you enter should be checked against the issuer's live page before you publish, and re-checked periodically after that — outdated rates are the fastest way to lose a reader's trust.</p>
+    
   </section>
 <div class="wrap"><div class="ad-slot page-ad-bottom ad-wide" data-ad="bottom"></div></div>
 <section class="content-card seo-guide"><h2>How to compare credit cards</h2><p>A useful credit-card comparison should look beyond rewards. Check the annual or joining fee, renewal fee, interest rate, reward structure, redemption rules, foreign transaction charges, late-payment charges and eligibility requirements.</p><p>The best card depends on how you spend. A travel-focused card may be valuable for someone who uses airport benefits and travel rewards, while a cashback card may be simpler for everyday purchases. Always read the issuer's current terms before applying.</p><h2>Use offers responsibly</h2><p>Credit cards are a payment and borrowing product, not free money. Paying the full statement balance on time can help avoid interest on eligible purchases, while carrying balances can become expensive. Do not choose a card only because of a welcome offer.</p><h2>Frequently asked questions</h2><p><strong>Does a higher annual fee mean a better card?</strong> No. Compare the fee with benefits you are realistically likely to use.</p><p><strong>Are the offers on this site guaranteed?</strong> No. Eligibility, approval, fees and promotional offers are determined by the relevant issuer or provider and can change.</p></section>
@@ -85,7 +84,7 @@
   ];
 
   const grid = document.getElementById('cardGrid');
-  cards.forEach(c => {
+  cards.filter(d => !/REPLACE/i.test(JSON.stringify(d))).forEach(c => {
     const div = document.createElement('div');
     div.className = 'credit-card';
     div.innerHTML = `
@@ -98,5 +97,6 @@
     grid.appendChild(div);
   });
 </script>
+<script>(function(){var g=document.getElementById("loanDeals")||document.getElementById("cardGrid");if(!g)return;var shown=Array.prototype.some.call(g.children,function(){return true});if(!shown){var d=document.querySelector(".disclosure");if(d)d.hidden=true;if(g.id==="cardGrid"){g.style.display="block";g.innerHTML="<p class=\"lede\">Verified credit card comparisons are on the way. Check back soon.</p>"}else g.hidden=true}})();</script>
 </body>
 </html>

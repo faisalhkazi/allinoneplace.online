@@ -39,7 +39,7 @@ window.AOP_TOOLS = [
   {n:'Bike Loan', d:'Two-wheeler financing basics.', c:'finance', u:'bike-loan.html', k:'motorcycle scooter'},
   {n:'Personal Loan', d:'Unsecured loans: costs, eligibility, comparisons.', c:'finance', u:'personal-loan.html', k:'unsecured'},
   {n:'Education Loan', d:'Funding studies: how education loans work.', c:'finance', u:'education-loan.html', k:'student tuition'},
-  {n:'Credit Card Comparison', d:'Compare cards by rewards, fees and fit.', c:'finance', u:'credit-cards.html', k:'rewards cashback bank', pop:1},
+  {n:'Credit Cards Guide', d:'How to choose a credit card. Comparisons coming soon.', c:'finance', u:'credit-cards.html', k:'rewards cashback bank', pop:1},
 
   // Developer
   {n:'JSON Formatter', d:'Beautify and minify JSON instantly.', c:'developer', u:'api-tools.html?tool=jsonfmt', k:'pretty print beautify', pop:1},

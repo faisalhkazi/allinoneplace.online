@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loans — How loans work &amp; best deals | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/loans.html">
+<title>Loans — How loans work | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/loans.html">
 <meta name="description" content="Understand how home, car, bike, personal and education loans work, and compare the best current loan deals.">
-<meta property="og:type" content="website"><meta property="og:title" content="Loans — How loans work &amp; best deals | All in One Place"><meta property="og:description" content="Understand how home, car, bike, personal and education loans work, and compare the best current loan deals."><meta property="og:url" content="https://allinoneplace.online/loans.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Loans — How loans work &amp; best deals | All in One Place"><meta name="twitter:description" content="Understand how home, car, bike, personal and education loans work, and compare the best current loan deals.">
+<meta property="og:type" content="website"><meta property="og:title" content="Loans — How loans work | All in One Place"><meta property="og:description" content="Understand how home, car, bike, personal and education loans work, and compare the best current loan deals."><meta property="og:url" content="https://allinoneplace.online/loans.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Loans — How loans work | All in One Place"><meta name="twitter:description" content="Understand how home, car, bike, personal and education loans work, and compare the best current loan deals.">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="ds-pages.css">
 <script src="tools-data.js" defer></script><script src="ds.js" defer></script>
@@ -22,8 +22,8 @@
 
   <div class="wrap">
     <a class="back-link" href="index.html">&larr; Back home</a>
-    <h1>Loans, explained simply — then matched to the best deal</h1>
-    <p class="lede">Before you borrow, understand what you're actually signing up for: how the interest is calculated, what changes your rate, and what a lender checks before saying yes. Pick a loan type below for a plain-language walkthrough, and see current top picks once offers are added.</p>
+    <h1>Loans, explained simply</h1>
+    <p class="lede">Before you borrow, understand what you're actually signing up for: how the interest is calculated, what changes your rate, and what a lender checks before saying yes. Pick a loan type below for a plain-language walkthrough.</p>
   </div>
 
   <div class="disclosure">
@@ -78,8 +78,7 @@
       <li><strong>Tenure</strong> — a longer tenure usually means a lower EMI but more total interest paid over the life of the loan.</li>
       <li><strong>Income and existing debt</strong> — lenders check your repayment capacity against what you already owe elsewhere.</li>
     </ul>
-    <h2>Before you edit this page</h2>
-    <p>The loan cards above are placeholders — lender names, rates, and links are marked REPLACE and are not real. Fill each one in from your actual affiliate network or direct lender partnership with current, verified terms. Interest rates and eligibility on real loan products change often, so check the lender's live page before publishing and re-check periodically after that.</p>
+    
   </section>
 
   <div class="wrap"><div class="ad-slot page-ad-bottom ad-wide" data-ad="bottom"></div></div>
@@ -99,7 +98,7 @@
     { name: 'REPLACE Lender Name', tag: 'Best for: REPLACE (e.g. no-collateral personal loan)', perks: ['REPLACE interest rate','REPLACE processing fee','REPLACE max tenure'], finePrint: 'REPLACE eligibility and any other required disclosure text.', link: 'REPLACE_YOUR_AFFILIATE_LINK' }
   ];
   const grid = document.getElementById('loanDeals');
-  loanDeals.forEach(c => {
+  loanDeals.filter(d => !/REPLACE/i.test(JSON.stringify(d))).forEach(c => {
     const div = document.createElement('div');
     div.className = 'credit-card';
     div.innerHTML = `
@@ -112,5 +111,6 @@
     grid.appendChild(div);
   });
 </script>
+<script>(function(){var g=document.getElementById("loanDeals")||document.getElementById("cardGrid");if(!g)return;var shown=Array.prototype.some.call(g.children,function(){return true});if(!shown){var d=document.querySelector(".disclosure");if(d)d.hidden=true;if(g.id==="cardGrid"){g.innerHTML="<p class=\"lede\">Verified credit card comparisons are on the way. Check back soon.</p>"}else g.hidden=true}})();</script>
 </body>
 </html>

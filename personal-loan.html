@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personal Loan — How it works & best deals | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/personal-loan.html">
-<meta name="description" content="How personal loans work: unsecured borrowing, tenure, rates, eligibility and fees — plus current best deals.">
-<meta property="og:type" content="website"><meta property="og:title" content="Personal Loan — How it works & best deals | All in One Place"><meta property="og:description" content="How personal loans work: unsecured borrowing, tenure, rates, eligibility and fees — plus current best deals."><meta property="og:url" content="https://allinoneplace.online/personal-loan.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Personal Loan — How it works & best deals | All in One Place"><meta name="twitter:description" content="How personal loans work: unsecured borrowing, tenure, rates, eligibility and fees — plus current best deals.">
+<title>Personal Loan — How it works | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/personal-loan.html">
+<meta name="description" content="How personal loans work: unsecured borrowing, tenure, rates, eligibility and fees.">
+<meta property="og:type" content="website"><meta property="og:title" content="Personal Loan — How it works | All in One Place"><meta property="og:description" content="How personal loans work: unsecured borrowing, tenure, rates, eligibility and fees."><meta property="og:url" content="https://allinoneplace.online/personal-loan.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Personal Loan — How it works | All in One Place"><meta name="twitter:description" content="How personal loans work: unsecured borrowing, tenure, rates, eligibility and fees.">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="ds-pages.css">
 <script src="tools-data.js" defer></script><script src="ds.js" defer></script>
@@ -62,8 +62,7 @@
       <li>Prepayment / foreclosure charges, sometimes with a lock-in period before early closure is allowed</li>
       <li>Check whether interest is calculated on a reducing balance (standard, cheaper) or flat rate (looks lower but usually costs more)</li>
     </ul>
-    <h2>Before you edit this page</h2>
-    <p>The loan cards above are placeholders — lender names, rates, and links are marked REPLACE and are not real. Fill each one in from your actual affiliate network or direct lender partnership with current, verified terms, and re-check them periodically since rates change often.</p>
+    
   </section>
 
   <div class="wrap"><div class="ad-slot ad-wide" data-ad="middle"></div></div>
@@ -83,7 +82,7 @@
     { name: 'REPLACE Lender Name', tag: 'Best for: REPLACE (e.g. fastest disbursal)', perks: ['REPLACE interest rate','REPLACE processing fee','REPLACE max tenure'], finePrint: 'REPLACE eligibility and any other required disclosure text from the lender.', link: 'REPLACE_YOUR_AFFILIATE_LINK' }
   ];
   const grid = document.getElementById('loanDeals');
-  loanDeals.forEach(c => {
+  loanDeals.filter(d => !/REPLACE/i.test(JSON.stringify(d))).forEach(c => {
     const div = document.createElement('div');
     div.className = 'credit-card';
     div.innerHTML = `
@@ -96,5 +95,6 @@
     grid.appendChild(div);
   });
 </script>
+<script>(function(){var g=document.getElementById("loanDeals")||document.getElementById("cardGrid");if(!g)return;var shown=Array.prototype.some.call(g.children,function(){return true});if(!shown){var d=document.querySelector(".disclosure");if(d)d.hidden=true;if(g.id==="cardGrid"){g.innerHTML="<p class=\"lede\">Verified credit card comparisons are on the way. Check back soon.</p>"}else g.hidden=true}})();</script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --max:1120px; --header-h:56px;
 }
-:root[data-theme="dark"]{
+:root:not([data-theme="light"]){
   --bg:#0f1c35; --bg-alt:#14274a; --surface:#1a2f57; --text:#eaf1fd; --text-2:#aebcd6; --text-3:#8396b8;
   --line:rgba(234,241,253,.14); --line-strong:rgba(234,241,253,.26);
   --accent:#4da3ff; --accent-hover:#6cb3ff; --accent-soft:rgba(77,163,255,.18); --on-accent:#fff;
@@ -57,7 +57,7 @@ body.ds{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
 
 /* Hero */
 .hero-ds{text-align:center;padding:64px 0 44px;position:relative;overflow:hidden;background:linear-gradient(180deg,#d3e4fb 0%,#e0dcf8 55%,var(--bg) 100%)}
-:root[data-theme="dark"] .hero-ds{background:linear-gradient(180deg,#16315c 0%,#1d2a5e 55%,var(--bg) 100%)}
+:root:not([data-theme="light"]) .hero-ds{background:linear-gradient(180deg,#16315c 0%,#1d2a5e 55%,var(--bg) 100%)}
 .hero-ds .wrap{position:relative;z-index:1}
 .hero-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
 .hero-bg .o1{width:420px;height:420px;background:#7cc0ff;left:-120px;top:-140px}
@@ -65,7 +65,7 @@ body.ds{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
 .hero-bg .o3{width:300px;height:300px;background:#9ee7d4;left:40%;bottom:-200px;opacity:.4}
 .hero-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 18px;padding:0}
 .hero-badges span{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 14px;font-size:13px;font-weight:600;color:var(--accent)}
-:root[data-theme="dark"] .hero-badges span{background:rgba(255,255,255,.08)}
+:root:not([data-theme="light"]) .hero-badges span{background:rgba(255,255,255,.08)}
 .quick{margin:18px 0 0;display:flex;gap:8px 14px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--text-2)}
 .quick a{color:var(--accent);font-weight:500}.quick a:hover{text-decoration:underline}
 .hero-ds h1{font-size:clamp(36px,6.4vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin:0 auto 16px;max-width:19ch}
@@ -218,7 +218,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .band h2{font-size:clamp(26px,3.6vw,36px);line-height:1.12;margin:0 0 12px;color:#fff}
 .band p{color:rgba(255,255,255,.88);margin:0 0 12px;max-width:50ch}.band .link-more{color:#fff;text-decoration:underline}
 .band-card{background:rgba(255,255,255,.95);color:var(--text);border-radius:var(--r-md);padding:24px;box-shadow:var(--shadow-md)}
-:root[data-theme="dark"] .band-card{background:rgba(15,28,53,.92)}
+:root:not([data-theme="light"]) .band-card{background:rgba(15,28,53,.92)}
 .band-card h3{font-size:20px;margin:0 0 8px;color:var(--text)}.band-card p{color:var(--text-2)}
 .band-card .btn-primary{box-shadow:none}
 .band-card .contact-line{margin:14px 0 0;font-size:14px}
@@ -231,7 +231,19 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .more-row .btn{min-width:240px}
 #browse[hidden]{display:none}
 .aop-brand span{white-space:nowrap}
-@media (max-width:560px){#popGrid .card:nth-child(n+5){display:none}.aop-brand{font-size:16px}}
+@media (max-width:560px){.aop-brand{font-size:16px}}
 .ds .btn-primary,.ds .btn-primary:hover{color:#fff}
 .ds .btn-secondary{color:var(--accent)}
 .band-card .btn-secondary{color:var(--accent)}
+
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:4px 16px}
+@media (max-width:700px){.plist{grid-template-columns:1fr}.plist .prow:nth-child(n+7){display:none}}
+.ds .prow{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);transition:background .2s}
+.plist .prow:nth-last-child(-n+2){border-bottom:0}
+@media (max-width:700px){.plist .prow:nth-last-child(2){border-bottom:1px solid var(--line)}.plist .prow:nth-child(6){border-bottom:0}}
+.prow:hover .pn{color:var(--accent)}
+.prow .ico{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.prow .ico svg{width:18px;height:18px}
+.prow .pn{font-weight:600;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow small{color:var(--text-3);font-size:13px;flex:none}
+.prow .ico{margin:0}

@@ -31,7 +31,7 @@ var ICON_MOON=svg('<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>'), ICON
 
 /* Theme */
 function applyTheme(t){if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')}
-function isDark(){var t=document.documentElement.getAttribute('data-theme');return t==='dark'}
+function isDark(){var t=document.documentElement.getAttribute('data-theme');return t!=='light'}
 applyTheme(store.get('aop-theme',null));
 
 /* Header / footer */
@@ -183,7 +183,7 @@ var expanded=false,LIMIT=12;
 function showBrowse(scroll){var b=$('#browse');if(!b)return;b.hidden=false;if(scroll)b.scrollIntoView({behavior:'smooth'})}
 function initHome(){
   if(!$('#browseGrid'))return;
-  $('#popGrid').innerHTML=TOOLS.filter(function(t){return t.pop}).slice(0,8).map(function(t){return card(t)}).join('');
+  $('#popGrid').innerHTML=TOOLS.filter(function(t){return t.pop}).slice(0,8).map(function(t){return '<a class="prow" href="'+esc(U(t.u))+'" data-id="'+t.id+'"><span class="ico">'+svg(P[t.c]||P.create)+'</span><span class="pn">'+esc(t.n)+'</span><small>'+esc(catName[t.c]||'')+'</small></a>'}).join('');
   $('#catGrid').innerHTML=CATS.map(function(c){
     var n=TOOLS.filter(function(t){return t.c===c.id}).length;
     return '<a class="tile" href="/?c='+c.id+'#browse" data-cat="'+c.id+'" style="--img:url(/assets/backgrounds/'+(CAT_IMG[c.id]||'home')+'.jpg)"><span class="tile-ico">'+svg(P[c.id])+'</span><span class="tile-txt"><strong>'+esc(c.name)+'</strong><small>'+n+' tools</small></span></a>';

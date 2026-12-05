@@ -162,9 +162,9 @@
 .ds .tbl td{padding:4px 8px 4px 0;vertical-align:middle}
 .ds .tbl input,.ds .tbl select{min-height:40px;padding:6px 10px}
 .ds .diff-add{color:#1a7f37}.ds .diff-del{color:#cf222e}.ds .diff-chg{color:#9a6700}
-:root[data-theme="dark"] .ds .diff-add{color:#3fb950}:root[data-theme="dark"] .ds .diff-del{color:#ff7b72}:root[data-theme="dark"] .ds .diff-chg{color:#e3b341}
+:root:not([data-theme="light"]) .ds .diff-add{color:#3fb950}:root:not([data-theme="light"]) .ds .diff-del{color:#ff7b72}:root:not([data-theme="light"]) .ds .diff-chg{color:#e3b341}
 .ds .err{color:#cf222e;font-size:14px;margin-top:8px}
-:root[data-theme="dark"] .ds .err{color:#ff7b72}
+:root:not([data-theme="light"]) .ds .err{color:#ff7b72}
 .ds textarea.mono,.ds input.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
 .ds .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 

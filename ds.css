@@ -1,9 +1,9 @@
 /* All in One Place — design system v1
    Tokens, base, and components. Light by default, dark via OS or toggle. */
 :root{
-  --bg:#fff; --bg-alt:#eef3fb; --surface:#fff; --text:#16294a; --text-2:#52627f; --text-3:#7584a0;
-  --line:rgba(22,41,74,.10); --line-strong:rgba(22,41,74,.20);
-  --accent:#0071e3; --accent-hover:#0077ed; --accent-soft:rgba(0,113,227,.1); --on-accent:#fff;
+  --bg:#eaf0f8; --bg-alt:#dde7f4; --surface:#f7f9fd; --text:#12233f; --text-2:#3d4d69; --text-3:#4f5f7b;
+  --line:rgba(18,35,63,.14); --line-strong:rgba(18,35,63,.26);
+  --accent:#0063c8; --accent-hover:#0057b0; --accent-soft:rgba(0,99,200,.12); --on-accent:#fff;
   --shadow-sm:0 1px 2px rgba(22,41,74,.05),0 2px 8px rgba(22,41,74,.06);
   --shadow-md:0 12px 36px rgba(22,41,74,.12);
   --grad:linear-gradient(135deg,#0a84ff 0%,#5e5ce6 100%);
@@ -56,7 +56,7 @@ body.ds{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
 .btn-secondary:hover{background:var(--accent-soft)}
 
 /* Hero */
-.hero-ds{text-align:center;padding:64px 0 44px;position:relative;overflow:hidden;background:linear-gradient(180deg,#e9f2ff 0%,#f4f0ff 55%,var(--bg) 100%)}
+.hero-ds{text-align:center;padding:64px 0 44px;position:relative;overflow:hidden;background:linear-gradient(180deg,#d3e4fb 0%,#e0dcf8 55%,var(--bg) 100%)}
 :root[data-theme="dark"] .hero-ds{background:linear-gradient(180deg,#16315c 0%,#1d2a5e 55%,var(--bg) 100%)}
 .hero-ds .wrap{position:relative;z-index:1}
 .hero-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
@@ -64,7 +64,7 @@ body.ds{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
 .hero-bg .o2{width:380px;height:380px;background:#c4b5ff;right:-100px;top:-60px}
 .hero-bg .o3{width:300px;height:300px;background:#9ee7d4;left:40%;bottom:-200px;opacity:.4}
 .hero-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 18px;padding:0}
-.hero-badges span{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 14px;font-size:13px;font-weight:600;color:var(--accent)}
+.hero-badges span{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 14px;font-size:13px;font-weight:600;color:var(--accent)}
 :root[data-theme="dark"] .hero-badges span{background:rgba(255,255,255,.08)}
 .quick{margin:18px 0 0;display:flex;gap:8px 14px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--text-2)}
 .quick a{color:var(--accent);font-weight:500}.quick a:hover{text-decoration:underline}
@@ -232,3 +232,6 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 #browse[hidden]{display:none}
 .aop-brand span{white-space:nowrap}
 @media (max-width:560px){#popGrid .card:nth-child(n+5){display:none}.aop-brand{font-size:16px}}
+.ds .btn-primary,.ds .btn-primary:hover{color:#fff}
+.ds .btn-secondary{color:var(--accent)}
+.band-card .btn-secondary{color:var(--accent)}

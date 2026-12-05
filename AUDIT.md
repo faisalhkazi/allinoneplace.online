@@ -79,3 +79,7 @@ Each phase is previewed at http://192.168.0.135:8765 on `staging` and only merge
 - Homepage simplified and recolored (2026-12-05): home cut from ~12 sections to hero, popular tools, category image tiles (existing themed backgrounds), on-demand full tool list and one combined mission/custom-solutions band (home height 3927px -> 2756px desktop); founder message moved to /hire-me/, full mission text to /about.html; palette changed from near-black to deep blue text, light blue tints, blue-violet gradient accents and a navy dark mode; light is now the default (dark only via the toggle); logo recolored.
 - Navy dark theme is the default again with a light option (2026-12-05): the toggle (moon/sun icon, remembered in the browser) switches to the lighter palette. Popular tools became a compact two-column list (about 245px instead of about 520px); homepage now about 2,520px tall.
 - All homepage tool lists (Pick up where you left off, Recommended, Popular, Find the right tool) now use the compact two-column list with a favorite star; Browse by category tiles unchanged (2026-12-05).
+
+## Canva visuals
+- 9 category tile illustrations (Canva, user-approved) exported 1920x1080, converted to 960x540 WebP in `assets/tiles/` (20-50 KB each); `ds.js` tiles now use them.
+- Social share image ("Free tools. Real value.") saved as `assets/og-share.jpg` (1200x630, 90 KB) and set as og:image/twitter:image on all pages and in `scripts/build_tools.py`. Old `assets/og-default.png` is unused.

@@ -191,7 +191,7 @@ function initHome(){
   $('#popGrid').innerHTML=TOOLS.filter(function(t){return t.pop}).slice(0,8).map(function(t){return row(t)}).join('');wireFavs($('#popGrid'));
   $('#catGrid').innerHTML=CATS.map(function(c){
     var n=TOOLS.filter(function(t){return t.c===c.id}).length;
-    return '<a class="tile" href="/?c='+c.id+'#browse" data-cat="'+c.id+'" style="--img:url(/assets/backgrounds/'+(CAT_IMG[c.id]||'home')+'.jpg)"><span class="tile-ico">'+svg(P[c.id])+'</span><span class="tile-txt"><strong>'+esc(c.name)+'</strong><small>'+n+' tools</small></span></a>';
+    return '<a class="tile" href="/?c='+c.id+'#browse" data-cat="'+c.id+'" style="--img:url(/assets/tiles/'+(CAT_IMG[c.id]||'calculators')+'.webp)"><span class="tile-ico">'+svg(P[c.id])+'</span><span class="tile-txt"><strong>'+esc(c.name)+'</strong><small>'+n+' tools</small></span></a>';
   }).join('');
   $('#chips').innerHTML='<button class="chip" type="button" data-c="all">All</button>'+CATS.map(function(c){return '<button class="chip" type="button" data-c="'+c.id+'">'+esc(c.name)+'</button>'}).join('');
   $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;activeCat=b.getAttribute('data-c');expanded=false;renderBrowse()});

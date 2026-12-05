@@ -20,7 +20,7 @@ TITLES = {'bmi-calculator.html': 'BMI Calculator: Metric and Imperial | All in O
           'emi-calculator.html': 'Loan EMI Calculator: Monthly Payment | All in One Place',
           'resume-builder.html': 'ATS Resume Builder: Free Resume Maker | All in One Place'}
 DESCS = {'break-even-calculator.html': 'Find the number of units and the revenue you need to sell to cover your fixed costs and break even. Free and instant.'}
-IMG = SITE + '/assets/og-default.png'
+IMG = SITE + '/assets/og-share.jpg'
 
 def clean_name(f, s):
     if f in reg: return reg[f][0]

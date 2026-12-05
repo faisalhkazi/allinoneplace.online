@@ -27,6 +27,10 @@
 .lg-steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
 .lg-steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-top:1px solid var(--line)}
 .lg-steps li:before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700}
+.lg-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:14px 0}@media(max-width:760px){.lg-dl{grid-template-columns:1fr}}
+.lg-b{display:block;margin:10px 0;padding:16px 18px;border-radius:14px;background:var(--grad);color:#fff;text-decoration:none}
+.lg-b b{display:block;font-size:17px}.lg-b span{display:block;font-size:14px;opacity:.95;margin-top:2px}
+.lg-b:hover{filter:brightness(1.07)}
 .lg-note{margin:18px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--text-2)}
 </style>
 </head>
@@ -54,21 +58,50 @@
 <h2>Using the games in class</h2>
 <p>On the free version here, each child plays on their own device and the score is shown only to them. A teacher can project a game on a screen and let children answer aloud, or give a chapter's games as practice for homework by sharing the link to that class.</p>
 
-<h2>Teacher app and student app (for tracking progress)</h2>
-<p>If you want to see how each child is doing, Frolikarsh also has two separate apps: one for the teacher and one for students. Here is how they work together.</p>
+<h2>Get the Frolikarsh apps (teacher and student)</h2>
+<p>The free games above need no install. If you want a teacher to run a class, give games, watch live and see results, use the two apps below. They are free. Install the <strong>teacher app first</strong>.</p>
+<div class="lg-dl">
+<div class="lg-dlcol"><h3>For teachers</h3>
+<a class="lg-b" href="https://github.com/faisalhkazi/allinoneplace.online/releases/latest/download/Frolikarsh-Teacher-Setup.exe" download><b>Teacher app for Windows</b><span>Version 1.3.2 &middot; 227 MB &middot; runs the class on the teacher's laptop</span></a>
+<a class="lg-b" href="/downloads/frolikarsh/Frolikarsh-Teacher-1.3.2.apk" download><b>Teacher app for Android</b><span>Version 1.3.2 &middot; 4 MB &middot; optional: push games and watch live from a phone or tablet</span></a></div>
+<div class="lg-dlcol"><h3>For students</h3>
+<a class="lg-b" href="/downloads/frolikarsh/Frolikarsh-1.3.2.apk" download><b>Student app for Android</b><span>Version 1.3.2 &middot; 4 MB &middot; phones and tablets</span></a>
+<a class="lg-b" href="https://github.com/faisalhkazi/allinoneplace.online/releases/latest/download/Frolikarsh-Setup.exe" download><b>Student app for Windows</b><span>Version 1.3.2 &middot; 108 MB &middot; Windows laptops</span></a>
+<p class="tt-note" style="margin:6px 0 0">Chromebooks need no app: open the class address in the browser.</p></div>
+</div>
+<p class="tt-note">Checksums to verify your download: <a href="/downloads/frolikarsh/SHA256SUMS.txt">SHA256SUMS.txt</a>. Code-signing certificate (only if your IT team wants to install it by hand): <a href="/downloads/frolikarsh/Frolikarsh-code-signing.cer" download>certificate</a>.</p>
+
+<h2>How the teacher and student apps work together</h2>
 <ol class="lg-steps">
-<li><strong>Teacher installs the teacher app</strong> on a computer and signs up with their details.</li>
-<li><strong>Teacher creates a class</strong> and adds students.</li>
-<li><strong>Teacher generates a code for each student</strong> inside the teacher app.</li>
-<li><strong>Teacher gives each student their code</strong> in person or in the class group.</li>
-<li><strong>Student downloads the student app</strong> on their phone or computer.</li>
-<li><strong>Student logs in with the code</strong> the teacher gave them, then plays the games set for their class.</li>
+<li><strong>Install the teacher app</strong> on the teacher's Windows laptop and open it.</li>
+<li><strong>Sign up as a teacher</strong> inside the teacher app. Choose a password and keep the recovery details safe.</li>
+<li><strong>Create a class</strong> and add your students.</li>
+<li><strong>Generate a code for each student</strong> in the teacher app.</li>
+<li><strong>Give each student their code</strong>, in person or in your class group.</li>
+<li><strong>Students install the student app</strong> (Android or Windows), or open the class address in a browser, and <strong>log in with their code</strong>.</li>
+<li><strong>Choose games for the class</strong> in the teacher app (500 are included, or create your own) and push them to one or several classes. Watch progress live and review results.</li>
 </ol>
-<p class="lg-note">The installers for the teacher app and student app are not on this website yet. If you are a school and would like them, please <a href="/contact.html">contact us</a> and we will share them with you directly.</p>
+
+<h2>How to install</h2>
+<h3>Windows (teacher or student)</h3>
+<ol>
+<li>Download the installer and double-click it.</li>
+<li>Windows may say <strong>"Windows protected your PC"</strong> or show an unknown publisher. This is because the app is signed with its own certificate and not yet by a large commercial authority. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>If your school computers block this, ask your IT team to install the certificate shown above first.</li>
+<li>Follow the steps and open Frolikarsh from the Start menu.</li>
+</ol>
+<h3>Android (teacher or student)</h3>
+<ol>
+<li>Download the APK on the phone or tablet and open it.</li>
+<li>Android asks you to <strong>allow installing apps from this source</strong> (your browser or Files app). Allow it for this install.</li>
+<li>Tap <strong>Install</strong>, then open Frolikarsh.</li>
+<li>You can turn the permission off again afterwards.</li>
+</ol>
+<p class="lg-note">Only download these apps from this page. These are version 1.3.2 test builds: if something does not work for your school, please <a href="/contact.html">tell us</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <details><summary><strong>Is it really free?</strong></summary><p>Yes. The 500 games on this page are free to play and need no account.</p></details>
-<details><summary><strong>Is my child's data collected?</strong></summary><p>No. The play-alone games run in the browser. No name, score or progress is saved or sent to a server.</p></details>
+<details><summary><strong>Is my child's data collected?</strong></summary><p>The play-alone games on this website save and send nothing. The teacher and student apps keep class data on the teacher's own laptop.</p></details>
 <details><summary><strong>Which classes and subjects are covered?</strong></summary><p>Class 1 to 10: Mathematics, English, Science, Social Studies and GK, Hindi and Marathi, following the ICSE syllabus.</p></details>
 <details><summary><strong>Does it work without internet?</strong></summary><p>You need internet to open the page the first time. After it has loaded, the games run in your browser.</p></details>
 <p style="color:var(--text-2);margin-top:22px">Games made by Faisal Kazi.</p>

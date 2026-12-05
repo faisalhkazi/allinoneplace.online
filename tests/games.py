@@ -18,6 +18,13 @@ with sync_playwright() as p:
     t = pg.inner_text('body')
     for k in ('Teacher app', 'student app', 'How to play', 'Class 10'):
         if k.lower() not in t.lower(): fails.append('info page missing ' + k)
+    hrefs = pg.evaluate("[].map.call(document.querySelectorAll('.lg-b'),a=>a.getAttribute('href'))")
+    if len(hrefs) != 4: fails.append('expected 4 download buttons, got %d' % len(hrefs))
+    for h in hrefs:
+        if '_installers' in h: fails.append('dev link left in page: ' + h)
+        if h.startswith('/'):
+            r = pg.request.head('http://127.0.0.1:8765' + h)
+            if r.status != 200: fails.append('missing file ' + h)
     b.close()
 if errs: fails.append('js errors: %s' % errs[:2])
 print('FAILS:', fails) if fails else print('done')

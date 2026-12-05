@@ -9,9 +9,9 @@ function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
 function banner(){
   var old=document.getElementById('aop-consent');if(old)old.remove();
   var d=document.createElement('div');d.id='aop-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label','Advertising choices');
-  d.innerHTML='<p>We show ads from Google to keep the tools free. They use cookies to show and measure ads. Your tool inputs are never shared. See our <a href="/privacy-policy.html">Privacy Policy</a>.</p><div><button type="button" class="secondary-btn" data-v="denied">Decline</button><button type="button" class="primary-btn" data-v="granted">Accept ads</button></div>';
+  d.innerHTML='<p>We show ads from Google to keep the tools free. They use cookies to show and measure ads. Your tool inputs are never shared. See our <a href="/privacy-policy.html">Privacy Policy</a>.</p><div><button type="button" class="btn btn-secondary" data-v="denied">Decline</button><button type="button" class="btn btn-primary" data-v="granted">Accept ads</button></div>';
   d.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;set(b.getAttribute('data-v'));d.remove();if(b.getAttribute('data-v')==='granted')enable();else if(window.__aopAdsOn)location.reload()});
-  document.body.appendChild(d);var f=d.querySelector('.primary-btn');if(f&&get()===null)f.focus({preventScroll:true});
+  document.body.appendChild(d);var f=d.querySelector('.btn-primary');if(f&&get()===null)f.focus({preventScroll:true});
 }
 function enable(){
   if(window.__aopAdsOn)return;window.__aopAdsOn=true;

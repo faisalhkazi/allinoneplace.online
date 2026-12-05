@@ -66,10 +66,10 @@ function renderFooter(){
   var yt=CFG.youtube?'<li><a href="'+esc(CFG.youtube)+'" rel="noopener" target="_blank">YouTube</a></li>':'';
   host.outerHTML='<footer class="aop-footer"><div class="wrap">'+
    '<div class="foot-cols">'+
-    '<div><h4>All in One Place</h4><p style="margin:0;max-width:30ch">Practical tools for work, business, creativity and everyday life.</p></div>'+
-    '<div><h4>Tools</h4><ul>'+catLinks+'</ul></div>'+
-    '<div><h4>More</h4><ul>'+more+'<li><a href="/templates.html">Templates</a></li><li><a href="/videos.html">Videos</a></li>'+yt+'</ul></div>'+
-    '<div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms &amp; Conditions</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="#" id="adChoices" hidden>Ad choices</a></li></ul></div>'+
+    '<div><div class="fh">All in One Place</div><p style="margin:0;max-width:30ch">Practical tools for work, business, creativity and everyday life.</p></div>'+
+    '<div><div class="fh">Tools</div><ul>'+catLinks+'</ul></div>'+
+    '<div><div class="fh">More</div><ul>'+more+'<li><a href="/templates.html">Templates</a></li><li><a href="/videos.html">Videos</a></li>'+yt+'</ul></div>'+
+    '<div><div class="fh">Company</div><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms &amp; Conditions</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="#" id="adChoices" hidden>Ad choices</a></li></ul></div>'+
    '</div>'+
    '<div class="foot-note"><span>© '+new Date().getFullYear()+' All in One Place. Results are for general information; verify financial, tax or legal decisions with a qualified professional.</span></div>'+
   '</div></footer>';

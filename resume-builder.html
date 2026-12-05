@@ -634,7 +634,7 @@ textarea {
       <div class="strength-head">
         <div class="strength-score-ring" id="strengthRing"><span id="strengthScoreNum">0</span></div>
         <div>
-          <h3>Resume Strength Score</h3>
+          <h2 class="h3s">Resume Strength Score</h2>
           <div class="strength-label" id="strengthLabel">Fill in the form to see your score</div>
         </div>
       </div>
@@ -645,7 +645,7 @@ textarea {
       <div>
         <div class="card">
           <div class="form-section">
-            <h3>Contact details</h3>
+            <h2 class="h3s">Contact details</h2>
             <div class="field"><label for="fName">Full name</label><input id="fName" value="Jordan Ellis"></div>
             <div class="field-row">
               <div class="field"><label for="fEmail">Email</label><input id="fEmail" value="jordan.ellis@email.com"></div>
@@ -658,26 +658,26 @@ textarea {
           </div>
 
           <div class="form-section">
-            <h3>Professional summary</h3>
+            <h2 class="h3s">Professional summary</h2>
             <div class="field">
-              <textarea id="fSummary" rows="3">Operations coordinator with 4+ years streamlining logistics and vendor workflows for mid-size retail teams. Reduced fulfillment turnaround by 22% through process redesign.</textarea>
+              <textarea id="fSummary" aria-label="Professional summary" rows="3">Operations coordinator with 4+ years streamlining logistics and vendor workflows for mid-size retail teams. Reduced fulfillment turnaround by 22% through process redesign.</textarea>
             </div>
           </div>
 
           <div class="form-section">
-            <h3>Work experience</h3>
+            <h2 class="h3s">Work experience</h2>
             <div id="expList"></div>
             <button class="add-btn" id="addExp" type="button">+ Add another role</button>
           </div>
 
           <div class="form-section">
-            <h3>Education</h3>
+            <h2 class="h3s">Education</h2>
             <div id="eduList"></div>
             <button class="add-btn" id="addEdu" type="button">+ Add another entry</button>
           </div>
 
           <div class="form-section">
-            <h3>Skills</h3>
+            <h2 class="h3s">Skills</h2>
             <div class="field">
               <label for="fSkills">Comma-separated</label>
               <input id="fSkills" value="Inventory management, Vendor negotiation, Excel/Sheets, SAP, Process improvement, Team leadership">
@@ -722,11 +722,11 @@ textarea {
     div.innerHTML = `
       <button type="button" class="remove-btn">Remove</button>
       <div class="field-row">
-        <div class="field"><label>Company</label><input class="exp-company" value="${company}"></div>
-        <div class="field"><label>Role</label><input class="exp-role" value="${role}"></div>
+        <div class="field"><label>Company</label><input class="exp-company" aria-label="Company" value="${company}"></div>
+        <div class="field"><label>Role</label><input class="exp-role" aria-label="Role" value="${role}"></div>
       </div>
-      <div class="field"><label>Dates</label><input class="exp-dates" value="${dates}"></div>
-      <div class="field"><label>Bullet points (one per line)</label><textarea class="exp-bullets" rows="3">${bullets}</textarea></div>
+      <div class="field"><label>Dates</label><input class="exp-dates" aria-label="Dates" value="${dates}"></div>
+      <div class="field"><label>Bullet points (one per line)</label><textarea class="exp-bullets" aria-label="Bullet points" rows="3">${bullets}</textarea></div>
     `;
     div.querySelector('.remove-btn').addEventListener('click', () => { div.remove(); render(); });
     div.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', render));
@@ -738,10 +738,10 @@ textarea {
     div.className = 'entry-block';
     div.innerHTML = `
       <button type="button" class="remove-btn">Remove</button>
-      <div class="field"><label>School</label><input class="edu-school" value="${school}"></div>
+      <div class="field"><label>School</label><input class="edu-school" aria-label="School" value="${school}"></div>
       <div class="field-row">
-        <div class="field"><label>Degree</label><input class="edu-degree" value="${degree}"></div>
-        <div class="field"><label>Dates</label><input class="edu-dates" value="${dates}"></div>
+        <div class="field"><label>Degree</label><input class="edu-degree" aria-label="Degree" value="${degree}"></div>
+        <div class="field"><label>Dates</label><input class="edu-dates" aria-label="Dates" value="${dates}"></div>
       </div>
     `;
     div.querySelector('.remove-btn').addEventListener('click', () => { div.remove(); render(); });

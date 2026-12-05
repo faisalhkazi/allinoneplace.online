@@ -325,7 +325,7 @@ function render(){
   $('stats').innerHTML=S(words.length.toLocaleString(),'words','s-words')+S(chars.toLocaleString(),'characters','s-chars')+S(noSp.toLocaleString(),'characters, no spaces','s-nosp')+S(sent,'sentences','s-sent')+S(paras,'paragraphs','s-para')+S(lines,'lines','s-lines')+S(words.length?mins(words.length/200):'0 min','reading time','s-read')+S(words.length?mins(words.length/130):'0 min','speaking time','s-speak');
   const f={};words.forEach(w=>{const k=w.toLowerCase().replace(/^['’-]+|['’-]+$/g,'');if(k.length>2&&!STOP.has(k)&&!/^\d+$/.test(k))f[k]=(f[k]||0)+1});
   const top=Object.keys(f).sort((a,b)=>f[b]-f[a]||a.localeCompare(b)).slice(0,8);
-  $('kw').innerHTML=top.length?'<h3 style="margin-top:22px">Most used words</h3><table class="tbl"><thead><tr><th>Word</th><th>Count</th><th>Density</th></tr></thead><tbody>'+top.map(k=>'<tr><td>'+esc(k)+'</td><td>'+f[k]+'</td><td>'+fmt(f[k]/words.length*100,1)+'%</td></tr>').join('')+'</tbody></table><p class="mini-note">Common filler words are left out.</p>':'';
+  $('kw').innerHTML=top.length?'<h2 class="h3s" style="margin-top:22px">Most used words</h3><table class="tbl"><thead><tr><th>Word</th><th>Count</th><th>Density</th></tr></thead><tbody>'+top.map(k=>'<tr><td>'+esc(k)+'</td><td>'+f[k]+'</td><td>'+fmt(f[k]/words.length*100,1)+'%</td></tr>').join('')+'</tbody></table><p class="mini-note">Common filler words are left out.</p>':'';
 }
 $('txt').addEventListener('input',render);$('clr').onclick=()=>{$('txt').value='';render();$('txt').focus()};render();
 ''',
@@ -428,9 +428,9 @@ Content-Type: application/json</textarea></div>
 <div class="field"><label for="tok">Bearer token <small>optional, placeholder is fine</small></label><input id="tok" type="text" class="mono" placeholder="YOUR_TOKEN" spellcheck="false" autocomplete="off"></div>
 <div class="field"><label for="body">Body <small>for POST, PUT and PATCH</small></label><textarea id="body" class="mono" spellcheck="false">{"name":"Ada"}</textarea></div>
 <div class="err" id="err" role="alert"></div>
-<h3 style="margin-top:22px">cURL</h3><div class="copy-row"><code id="o-curl" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-curl">Copy</button></div>
-<h3 style="margin-top:22px">JavaScript fetch</h3><div class="copy-row"><code id="o-fetch" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-fetch">Copy</button></div>
-<h3 style="margin-top:22px">Python requests</h3><div class="copy-row"><code id="o-py" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-py">Copy</button></div>
+<h2 class="h3s" style="margin-top:22px">cURL</h2><div class="copy-row"><code id="o-curl" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-curl">Copy</button></div>
+<h2 class="h3s" style="margin-top:22px">JavaScript fetch</h2><div class="copy-row"><code id="o-fetch" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-fetch">Copy</button></div>
+<h2 class="h3s" style="margin-top:22px">Python requests</h2><div class="copy-row"><code id="o-py" style="white-space:pre-wrap"></code><button type="button" class="secondary-btn" data-copy="o-py">Copy</button></div>
 <p class="mini-note">This tool only writes code. It never sends the request. Use placeholders instead of real secrets when sharing code.</p>''',
     js=r'''
 const sq=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";

@@ -69,7 +69,7 @@ const OPS=['=','!=','<','>','<=','>=','LIKE','IN','BETWEEN','IS NULL','IS NOT NU
 let nw=0;
 function addWhere(c,o,v,j){
   const d=document.createElement('div');d.className='field-row';d.style.alignItems='end';
-  d.innerHTML='<div class="field" style="max-width:90px"><label>Join</label><select class="wj"><option>AND</option><option>OR</option></select></div><div class="field"><label>Column</label><input class="wc" autocomplete="off"></div><div class="field"><label>Operator</label><select class="wo">'+OPS.map(x=>'<option>'+x+'</option>').join('')+'</select></div><div class="field"><label>Value</label><input class="wv" autocomplete="off" placeholder="IN: a, b, c · BETWEEN: 1, 10"></div><button type="button" class="secondary-btn rm" aria-label="Remove condition">×</button>';
+  d.innerHTML='<div class="field" style="max-width:90px"><label>Join</label><select class="wj" aria-label="Join"><option>AND</option><option>OR</option></select></div><div class="field"><label>Column</label><input class="wc" aria-label="Condition column" autocomplete="off"></div><div class="field"><label>Operator</label><select class="wo" aria-label="Operator">'+OPS.map(x=>'<option>'+x+'</option>').join('')+'</select></div><div class="field"><label>Value</label><input class="wv" aria-label="Condition value" autocomplete="off" placeholder="IN: a, b, c · BETWEEN: 1, 10"></div><button type="button" class="secondary-btn rm" aria-label="Remove condition">×</button>';
   if(c)d.querySelector('.wc').value=c;if(o)d.querySelector('.wo').value=o;if(v)d.querySelector('.wv').value=v;if(j)d.querySelector('.wj').value=j;
   d.querySelector('.rm').onclick=()=>{d.remove();gen()};d.addEventListener('input',gen);$('wh').appendChild(d);nw++;
 }

@@ -67,7 +67,7 @@ function render(){
   $('stats').innerHTML=S(words.length.toLocaleString(),'words','s-words')+S(chars.toLocaleString(),'characters','s-chars')+S(noSp.toLocaleString(),'characters, no spaces','s-nosp')+S(sent,'sentences','s-sent')+S(paras,'paragraphs','s-para')+S(lines,'lines','s-lines')+S(words.length?mins(words.length/200):'0 min','reading time','s-read')+S(words.length?mins(words.length/130):'0 min','speaking time','s-speak');
   const f={};words.forEach(w=>{const k=w.toLowerCase().replace(/^['’-]+|['’-]+$/g,'');if(k.length>2&&!STOP.has(k)&&!/^\d+$/.test(k))f[k]=(f[k]||0)+1});
   const top=Object.keys(f).sort((a,b)=>f[b]-f[a]||a.localeCompare(b)).slice(0,8);
-  $('kw').innerHTML=top.length?'<h3 style="margin-top:22px">Most used words</h3><table class="tbl"><thead><tr><th>Word</th><th>Count</th><th>Density</th></tr></thead><tbody>'+top.map(k=>'<tr><td>'+esc(k)+'</td><td>'+f[k]+'</td><td>'+fmt(f[k]/words.length*100,1)+'%</td></tr>').join('')+'</tbody></table><p class="mini-note">Common filler words are left out.</p>':'';
+  $('kw').innerHTML=top.length?'<h2 class="h3s" style="margin-top:22px">Most used words</h3><table class="tbl"><thead><tr><th>Word</th><th>Count</th><th>Density</th></tr></thead><tbody>'+top.map(k=>'<tr><td>'+esc(k)+'</td><td>'+f[k]+'</td><td>'+fmt(f[k]/words.length*100,1)+'%</td></tr>').join('')+'</tbody></table><p class="mini-note">Common filler words are left out.</p>':'';
 }
 $('txt').addEventListener('input',render);$('clr').onclick=()=>{$('txt').value='';render();$('txt').focus()};render();
 

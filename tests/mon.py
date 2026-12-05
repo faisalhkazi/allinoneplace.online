@@ -6,20 +6,20 @@ def check(n,c,i=''):
 H='http://127.0.0.1:8765/'
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox'])
-    # 1 default: no ads config
+    # 1 default: ads configured but no consent yet
     pg=b.new_page(); errs=[]; ext=[]
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('request',lambda r: ext.append(r.url) if 'google' in r.url else None)
     pg.goto(H+'website-tools.html'); pg.wait_for_timeout(500)
-    check('default no banner',pg.locator('#aop-consent').count()==0)
+    check('default: banner shown, nothing accepted yet',pg.locator('#aop-consent').is_visible())
     check('default ad-slot hidden',all(not e.is_visible() for e in pg.locator('.ad-slot').all()))
-    check('default ad choices hidden',not pg.locator('#adChoices').is_visible())
-    check('default no google requests',not ext,ext)
+    check('default ad choices link visible',pg.locator('#adChoices').is_visible())
+    check('default no google requests before consent',not ext,ext)
     pg.goto(H+'ai-tools-advice.html'); pg.wait_for_timeout(400)
     check('no dead affiliate buttons',pg.locator('text=not added yet').count()==0 and pg.locator('text=Affiliate setup').count()==0)
     # 2 configured
     def cfg(ctx):
         def r(route):
-            resp=route.fetch(); body=resp.text().replace("adsenseClient: ''","adsenseClient: 'ca-pub-1234567890123456'").replace("adSlots: {}","adSlots: {middle:'1111111111'}")
+            resp=route.fetch(); body=resp.text().replace("ca-pub-4992792502210826","ca-pub-1234567890123456").replace("adSlots: {}","adSlots: {middle:'1111111111'}")
             route.fulfill(response=resp,body=body)
         ctx.route('**/tools-data.js',r)
         ctx.route('https://pagead2.googlesyndication.com/**',lambda rt: rt.fulfill(status=200,content_type='application/javascript',body='window.__gotAds=1;'))

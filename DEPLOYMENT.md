@@ -56,7 +56,7 @@ git checkout main && git revert -m 1 <merge-commit> && git push origin main     
 
 ## Settings you control (no code changes elsewhere)
 All in `tools-data.js`, block `AOP_CONFIG`:
-- `adsenseClient` / `adSlots`: leave empty until AdSense approves the site and you have confirmed the publisher ID (also update `ads.txt` and the `google-adsense-account` meta tag in `scripts/build_tools.py` and the pages if the ID differs).
+- `adsenseClient` (set to `ca-pub-4992792502210826`, matching `ads.txt`) / `adSlots`: set to empty to switch ads off; confirm the publisher ID (also update `ads.txt` and the `google-adsense-account` meta tag in `scripts/build_tools.py` and the pages if the ID differs).
 - `newsletterAction`: your email provider's form endpoint; the newsletter section stays hidden while empty.
 - Affiliate links: `window.AI_AFFILIATE_LINKS` in `site.js`; a "Try this tool" button only appears for links you fill in.
 

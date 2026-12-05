@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Student ID Card Maker: Make ID Cards for the Whole Class | All in One Place</title>
+<meta name="description" content="Make student ID cards for the whole class. Add your school logo, upload students from Excel or CSV, add photos, pick a design and print A4 sheets or download separate PDFs. Free, and student data stays on your device.">
+<link rel="canonical" href="https://allinoneplace.online/tools/student-id-card-maker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Student ID Card Maker | All in One Place">
+<meta property="og:description" content="ID cards for the whole class from one spreadsheet. Logo, photos, designs, colours. Print sheets or separate PDFs.">
+<meta property="og:url" content="https://allinoneplace.online/tools/student-id-card-maker/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/vendor/qrcode.min.js" defer></script><script src="/idc-engine.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Student ID Card Maker","url":"https://allinoneplace.online/tools/student-id-card-maker/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free student ID card generator for teachers and schools."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Student ID Card Maker","item":"https://allinoneplace.online/tools/student-id-card-maker/"}]}</script>
+<style>
+.sc-step{margin-top:34px;padding-top:6px;border-top:1px solid var(--line)}
+.sc-step>h2{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.6vw,28px)}
+.sc-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:16px;flex:none}
+.sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.sc-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+@media(max-width:760px){.sc-grid,.sc-grid3{grid-template-columns:minmax(0,1fr)}}
+.sc-f{display:block;margin:12px 0 0}
+.sc-f>span{display:block;font-size:13px;color:var(--text-2);margin-bottom:4px}
+.sc-f input,.sc-f textarea,.sc-f select,.sc-in{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px}
+.sc-f input[type=color]{padding:2px;height:42px}
+.sc-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.sc-btn{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font:inherit;font-size:15px}
+.sc-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ds .sc-btn.pri{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.sc-btn[disabled]{opacity:.5;cursor:not-allowed}
+.sc-link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:14px;padding:4px 0}
+.sc-note{font-size:14px;color:var(--text-2)}
+.sc-logo{display:flex;align-items:center;gap:14px;margin-top:12px}
+.sc-logo img{width:72px;height:72px;object-fit:contain;border:1px dashed var(--line);border-radius:10px;background:#fff}
+.sc-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin-top:10px}
+.sc-col{display:flex;align-items:center;gap:8px}
+.sc-col input[type=text],.sc-col input[type=number]{flex:1;min-width:0}
+.sc-tablewrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.sc-t{border-collapse:collapse;width:100%;font-size:14px}
+.sc-t th{position:sticky;top:0;background:var(--bg-alt);text-align:left;padding:8px;white-space:nowrap;z-index:1;font-weight:600}
+.sc-t td{padding:2px;border-top:1px solid var(--line)}
+.sc-t td input{width:100%;min-width:76px;padding:7px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text);font:inherit;font-size:14px}
+.sc-t td input:focus{border-color:var(--accent);background:var(--surface)}
+.sc-t td input.bad{border-color:#e5484d;background:rgba(229,72,77,.14)}
+.sc-t td input.warn{border-color:#d9a400}
+.sc-t td.n{color:var(--text-2);padding:0 8px}
+.sc-issues{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.sc-issues ul{margin:6px 0 0;padding-left:18px}.sc-err{color:#ff6b6f}.sc-ok{color:#4ade80}.sc-wr{color:#e0b341}
+:root[data-theme="light"] .sc-err{color:#b3261e}:root[data-theme="light"] .sc-ok{color:#157a45}:root[data-theme="light"] .sc-wr{color:#8a6500}
+.sc-map td,.sc-map th{padding:6px 8px;text-align:left;border-top:1px solid var(--line);font-size:14px}
+.sc-lay{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:12px}
+.sc-lay button{background:none;border:0;padding:0;cursor:pointer;color:var(--text);text-align:left;font:inherit}
+.sc-th{position:relative;width:100%;aspect-ratio:794/1123;overflow:hidden;border-radius:6px;box-shadow:0 5px 16px rgba(0,0,0,.35);background:#fff;border:3px solid transparent}
+.sc-th .rc{position:absolute;left:0;top:0;transform-origin:top left;pointer-events:none}
+.sc-lay button[aria-pressed=true] .sc-th{border-color:var(--accent)}
+.sc-lay span{display:block;margin-top:6px;font-size:14px}
+.sc-sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.sc-sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sc-sw button[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 2px var(--bg)}
+.sc-chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+.sc-prev{width:100%;overflow:hidden;border-radius:6px;box-shadow:0 10px 36px rgba(0,0,0,.35);background:#fff;margin-top:10px}
+.sc-prev>.rc{transform-origin:top left}
+.sc-prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0;max-width:420px}.sc-prog i{display:block;height:100%;width:0;background:var(--grad)}
+.sc-msg{min-height:22px;font-size:14px;color:var(--text-2)}
+.sc-th.l{aspect-ratio:324/204}.sc-th.p{aspect-ratio:204/324}.sc-th .idc{position:absolute;left:0;top:0;transform-origin:top left;pointer-events:none;border-radius:0}
+.sc-lay2{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:12px}
+.sc-lay2 button{background:none;border:0;padding:0;cursor:pointer;color:var(--text);text-align:left;font:inherit}
+.sc-lay2 button[aria-pressed=true] .sc-th{border-color:var(--accent)}.sc-lay2 button>span{display:block;margin-top:6px;font-size:14px}
+.idc-pv{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px;align-items:flex-start}
+.idc-pv .idc{box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.sc-ph{width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle}
+</style>
+</head>
+<body class="ds" data-page="student-id-card-maker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Student ID Card Maker</li></ol>
+<h1>Student ID Card Maker</h1>
+<p class="lede">ID cards for the whole class from one spreadsheet. Add your logo and student photos, choose a design, then print A4 sheets or download a PDF for each student. Free, and your students' data and photos never leave your device.</p>
+
+<section class="sc-step" aria-labelledby="s1"><h2 id="s1"><span class="sc-num">1</span>Your school</h2>
+  <div class="sc-grid">
+    <label class="sc-f"><span>School name</span><input id="sName" autocomplete="off"></label>
+    <label class="sc-f"><span>Academic session</span><input id="sSession" placeholder="2026-27" autocomplete="off"></label>
+    <label class="sc-f"><span>Address (printed on the back)</span><input id="sAddr" autocomplete="off"></label>
+    <label class="sc-f"><span>School phone</span><input id="sPhone" autocomplete="off"></label>
+    <label class="sc-f"><span>Website (optional)</span><input id="sWeb" autocomplete="off"></label>
+    <label class="sc-f"><span>Valid until (optional)</span><input id="sValid" placeholder="March 2027" autocomplete="off"></label>
+    <label class="sc-f"><span>Note on the back</span><input id="sNote" autocomplete="off"></label>
+    <label class="sc-f"><span>Signature label</span><input id="sSignL" autocomplete="off"></label>
+  </div>
+  <div class="sc-logo"><img id="logoImg" alt="School logo preview" hidden><div><button class="sc-btn" id="logoBtn" type="button">Upload school logo</button> <button class="sc-link" id="logoRm" type="button" hidden>Remove logo</button><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div></div>
+  <div class="sc-logo"><img id="signImg" alt="Signature preview" hidden><div><button class="sc-btn" id="signBtn" type="button">Upload signature image (optional)</button> <button class="sc-link" id="signRm" type="button" hidden>Remove signature</button><input id="signFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><div class="sc-note">A scan of the principal's signature on white paper works best.</div></div></div>
+</section>
+
+<section class="sc-step" aria-labelledby="s2"><h2 id="s2"><span class="sc-num">2</span>Choose the details</h2>
+  <p class="sc-note">Tick what should appear on each card. The names become the column headings of your spreadsheet.</p>
+  <div class="sc-cols" id="fieldList"></div>
+  <p><button class="sc-link" id="addField" type="button">+ Add another detail (for example House or Bus No)</button></p>
+  <div class="sc-btns"><button class="sc-btn pri" id="dlSheet" type="button">Download blank spreadsheet (CSV)</button><span class="sc-note">Fill in one row per student. In the "Photo File Name" column, type each student's photo file name if you have photos.</span></div>
+</section>
+
+<section class="sc-step" aria-labelledby="s3"><h2 id="s3"><span class="sc-num">3</span>Add your students</h2>
+  <p class="sc-note">Upload your spreadsheet (CSV or Excel .xlsx), paste rows from Excel, or add students one by one.</p>
+  <div class="sc-btns"><button class="sc-btn pri" id="upBtn" type="button">Upload spreadsheet</button><input id="upFile" type="file" accept=".csv,.xlsx,.txt,text/csv" hidden><button class="sc-btn" id="pasteBtn" type="button">Paste from Excel</button><button class="sc-btn" id="addStu" type="button">Add a student</button><button class="sc-btn" id="loadDemo" type="button">Try with sample students</button></div>
+  <div id="pasteBox" hidden><label class="sc-f"><span>Paste here (include the heading row)</span><textarea id="pasteTa" rows="5" class="sc-in"></textarea></label><div class="sc-btns"><button class="sc-btn pri" id="pasteGo" type="button">Read pasted rows</button></div></div>
+  <div id="mapBox" hidden></div>
+  <p class="sc-msg" id="impMsg" role="status"></p>
+  <div class="sc-btns"><button class="sc-btn" id="photosBtn" type="button">Add student photos</button><input id="photosFile" type="file" accept="image/*" multiple hidden><span class="sc-note">Select many photos at once. They are matched by file name to the photo column, admission number, roll number or student name. Photos are used on this page only and are not saved on the device.</span></div>
+  <div class="sc-issues" id="issues" hidden></div>
+  <div class="sc-tablewrap" id="gridWrap"><table class="sc-t" id="grid"></table></div>
+  <input id="onePhoto" type="file" accept="image/*" hidden>
+  <div class="sc-btns"><button class="sc-btn" id="expCsv" type="button">Download these students (CSV)</button><button class="sc-btn" id="clearStu" type="button">Remove all students</button><span class="sc-note" id="stuCount"></span></div>
+</section>
+
+<section class="sc-step" aria-labelledby="s4"><h2 id="s4"><span class="sc-num">4</span>Pick the design</h2>
+  <div class="sc-lay2" id="layouts"></div>
+  <div class="sc-grid" style="margin-top:8px">
+    <div><span class="sc-note">Colour</span><div class="sc-sw" id="swatches"></div></div>
+    <label class="sc-f"><span>Font</span><select id="fontSel"></select></label>
+  </div>
+  <label class="sc-chk" style="margin-top:12px"><input type="checkbox" id="optQr"> Add a QR code with the student's ID details</label>
+  <label class="sc-chk"><input type="checkbox" id="optBack"> Print a back side (school address, return note and signature)</label>
+</section>
+
+<section class="sc-step" aria-labelledby="s5"><h2 id="s5"><span class="sc-num">5</span>Preview and download</h2>
+  <label class="sc-f" style="max-width:360px"><span>Preview student</span><select id="prevSel"></select></label>
+  <div class="idc-pv" id="prevBox"></div>
+  <div class="sc-btns">
+    <button class="sc-btn pri" id="dlAll" type="button">Print or save A4 sheets (PDF)</button>
+    <button class="sc-btn pri" id="dlZip" type="button">Download ZIP of separate PDFs</button>
+  </div>
+  <div class="sc-prog" id="prog" hidden><i></i></div>
+  <p class="sc-msg" id="genMsg" role="status"></p>
+  <p class="sc-note"><strong>A4 sheets:</strong> 10 landscape or 9 portrait cards per page with cut guides, in real card size (85.6 x 54 mm). In the print window choose "Save as PDF" or your printer, and set scale to 100% (Actual size). If you print a back side, the back pages follow the front pages with the columns mirrored so they line up when you print double-sided.<br><strong>ZIP:</strong> one card-sized PDF per student (front and back), named by admission or roll number and name.</p>
+</section>
+
+<section class="tool-section" style="margin-top:40px"><h2>How it works</h2>
+<ol><li>Enter your school details and upload the logo.</li><li>Choose the details for the cards and download the blank spreadsheet.</li><li>Fill it in, upload it, then add the photos. The tool checks for missing names and repeated admission numbers.</li><li>Pick a design and print the cards.</li></ol></section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Are the students' photos uploaded anywhere?</summary><p>No. Photos stay in your browser for the time this page is open and are not saved on the device. Names and other details are saved on this device only so you can come back, and you can remove them with "Remove all students".</p></details>
+<details><summary>What size are the cards?</summary><p>Standard ID card size, 85.6 x 54 mm. Landscape and portrait designs are available.</p></details>
+<details><summary>How are photos matched to students?</summary><p>By file name. Name each photo with the student's admission number, roll number or full name, or use the file name from your spreadsheet's photo column.</p></details>
+<details><summary>Does the QR code work?</summary><p>Yes. It contains the school name, the student's admission or roll number and the student's name. Any phone camera can read it.</p></details>
+</section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var S=window.AOPSchool,ID=window.AOPIdCard,$=S.$,esc=S.esc,KEY='aop-idc-v1';
+var st=document.createElement('style');st.textContent=ID.css;document.head.appendChild(st);
+var cfg=ID.defaults(),students=[];
+var sv=S.store.get(KEY,null);if(sv&&sv.cfg){cfg=sv.cfg;students=sv.students||[]}
+function save(){var copy=students.map(function(s){var c=Object.assign({},s);delete c.photo;return c});S.store.set(KEY,{cfg:cfg,students:copy})}
+function msg(id,t,keep){$(id).textContent=t||'';if(t&&!keep)setTimeout(function(){if($(id).textContent===t)$(id).textContent=''},5000)}
+var lt;function later(){clearTimeout(lt);lt=setTimeout(function(){layoutsUI();prevUI()},250)}
+
+/* step 1 */
+var SM={sName:['school','name'],sSession:['school','session'],sAddr:['school','address'],sPhone:['school','phone'],sWeb:['school','website'],sSignL:['school','signLabel'],sValid:['opts','validText'],sNote:['opts','backNote']};
+Object.keys(SM).forEach(function(id){var p=SM[id];$(id).value=cfg[p[0]][p[1]]||'';$(id).addEventListener('input',function(){cfg[p[0]][p[1]]=this.value;save();later()})});
+function imgUI(key,img,btn,rm,file){
+  function paint(){$(img).hidden=!cfg.school[key];$(rm).hidden=!cfg.school[key];if(cfg.school[key])$(img).src=cfg.school[key]}
+  $(btn).addEventListener('click',function(){$(file).click()});
+  $(file).addEventListener('change',function(){var f=this.files[0];if(!f)return;S.resizeImage(f,key==='logo'?400:500,300,'image/png').then(function(d){cfg.school[key]=d;save();paint();later()},function(e){alert(e.message)});this.value=''});
+  $(rm).addEventListener('click',function(){cfg.school[key]='';save();paint();later()});paint();
+}
+imgUI('logo','logoImg','logoBtn','logoRm','logoFile');imgUI('sign','signImg','signBtn','signRm','signFile');
+
+/* step 2 */
+function fieldsUI(){$('fieldList').innerHTML=cfg.fields.map(function(f,i){return '<div class="sc-col"><input type="checkbox" data-fon="'+i+'" '+(f.on?'checked':'')+(f.req?' disabled':'')+' aria-label="Show '+esc(f.label)+'"><input type="text" class="sc-in" data-flab="'+i+'" value="'+esc(f.label)+'" aria-label="Heading">'+(f.custom?'<button class="sc-link" data-frm="'+i+'" type="button">Remove</button>':'')+'</div>'}).join('')}
+$('fieldList').addEventListener('input',function(e){var t=e.target;if(t.hasAttribute('data-flab'))cfg.fields[+t.getAttribute('data-flab')].label=t.value;if(t.hasAttribute('data-fon'))cfg.fields[+t.getAttribute('data-fon')].on=t.checked;save();gridUI();later()});
+$('fieldList').addEventListener('click',function(e){var i=e.target.getAttribute('data-frm');if(i==null)return;var k=cfg.fields[+i].key;cfg.fields.splice(+i,1);students.forEach(function(s){delete s[k]});fieldsUI();gridUI();save();later()});
+$('addField').addEventListener('click',function(){var n=prompt('Name of the new detail (for example House):');if(!n||!n.trim())return;var key='x'+Date.now();cfg.fields.push({key:key,label:n.trim(),on:true,custom:true});students.forEach(function(s){s[key]=''});fieldsUI();gridUI();save();later()});
+$('dlSheet').addEventListener('click',function(){S.download(new Blob([S.csvStringify(ID.blankSheet(cfg))],{type:'text/csv'}),'student-id-sheet.csv')});
+
+/* step 3 */
+var vres={errors:[],warnings:[]};
+function onFields(){return cfg.fields.filter(function(f){return f.on})}
+function gridUI(){
+  var F=onFields();
+  var h='<thead><tr><th>#</th><th>Photo</th>'+F.map(function(f){return '<th>'+esc(f.label)+'</th>'}).join('')+'<th></th></tr></thead><tbody>';
+  vres=ID.validate(students,cfg);var bad={};vres.errors.forEach(function(e){bad[e.row+'|'+e.field]=1});
+  students.forEach(function(s,i){h+='<tr><td class="n">'+(i+1)+'</td><td>'+(s.photo?'<img class="sc-ph" src="'+s.photo+'" alt="">':'')+' <button class="sc-link" data-ph="'+i+'" type="button">'+(s.photo?'Change':'Add')+'</button></td>'+
+    F.map(function(f){return '<td><input data-r="'+i+'" data-k="'+f.key+'" value="'+esc(s[f.key])+'" class="'+(bad[i+'|'+f.key]?'bad':'')+'" aria-label="'+esc(f.label)+' row '+(i+1)+'"></td>'}).join('')+'<td><button class="sc-link" data-del="'+i+'" type="button">Remove</button></td></tr>'});
+  $('grid').innerHTML=h+'</tbody>';$('gridWrap').hidden=!students.length;$('stuCount').textContent=students.length?students.length+' student'+(students.length>1?'s':''):'No students yet.';
+  issuesUI();prevSelUI();
+}
+function issuesUI(){
+  var el=$('issues');if(!students.length){el.hidden=true;return}
+  var e=vres.errors,w=vres.warnings,h='';
+  if(!e.length&&!w.length)h='<span class="sc-ok">\u2713 All '+students.length+' students look correct.</span>';
+  else{if(e.length)h+='<strong class="sc-err">'+e.length+' problem'+(e.length>1?'s':'')+' to fix before you can download:</strong><ul>'+e.slice(0,10).map(function(x){return '<li class="sc-err">'+esc(x.msg)+'</li>'}).join('')+'</ul>';
+    var np=w.filter(function(x){return x.field==='photo'}).length;if(np)h+='<p style="margin:8px 0 0"><strong class="sc-wr">'+np+' student'+(np>1?'s have':' has')+' no photo.</strong> A placeholder with initials will be printed.</p>';
+    var oth=w.filter(function(x){return x.field!=='photo'});if(oth.length)h+='<p style="margin:6px 0 0" class="sc-wr">'+esc(oth[0].msg)+'</p>'}
+  el.innerHTML=h;el.hidden=false;var ok=students.length&&!e.length;$('dlAll').disabled=!ok;$('dlZip').disabled=!ok;
+}
+var gt;
+$('grid').addEventListener('input',function(e){var t=e.target,r=t.getAttribute('data-r');if(r==null)return;students[+r][t.getAttribute('data-k')]=t.value;save();clearTimeout(gt);gt=setTimeout(function(){vres=ID.validate(students,cfg);var bad={};vres.errors.forEach(function(x){bad[x.row+'|'+x.field]=1});[].forEach.call($('grid').querySelectorAll('input[data-r]'),function(inp){inp.className=bad[inp.getAttribute('data-r')+'|'+inp.getAttribute('data-k')]?'bad':''});issuesUI();later()},300)});
+var photoRow=null;
+$('grid').addEventListener('click',function(e){var d=e.target.getAttribute('data-del'),p=e.target.getAttribute('data-ph');
+  if(d!=null){students.splice(+d,1);save();gridUI();later()}
+  if(p!=null){photoRow=+p;$('onePhoto').click()}});
+$('onePhoto').addEventListener('change',function(){var f=this.files[0];if(!f||photoRow==null)return;var r=photoRow;S.resizeImage(f,360,360,'image/jpeg',.85).then(function(d){students[r].photo=d;gridUI();later()},function(e){alert(e.message)});this.value=''});
+$('addStu').addEventListener('click',function(){students.push(ID.blankStudent(cfg));save();gridUI();later()});
+$('clearStu').addEventListener('click',function(){if(students.length&&!confirm('Remove all '+students.length+' students from this device?'))return;students=[];save();gridUI();later()});
+$('expCsv').addEventListener('click',function(){var F=onFields(),rows=[F.map(function(f){return f.label})];students.forEach(function(s){rows.push(F.map(function(f){return s[f.key]}))});S.download(new Blob([S.csvStringify(rows)],{type:'text/csv'}),'students.csv')});
+$('loadDemo').addEventListener('click',function(){
+  if(students.length&&!confirm('Replace the current students with sample students?'))return;
+  var names=['Aarav Sharma','Diya Patel','Rohan Mehta','Ananya Iyer','Kabir Khan','Meera Nair'];
+  students=names.map(function(n,i){var s=ID.blankStudent(cfg);s.name=n;s.cls='8';s.sec='A';s.roll=String(i+1);s.adm='A-10'+(10+i);s.dob='1'+(i+2)+'-0'+(i+1)+'-2012';s.blood=['B+','O+','A+','AB+','O-','B-'][i];s.father='Parent '+(i+1);s.phone='98765432'+(10+i);s.address='12 Park Road, Pune';return s});
+  save();gridUI();later()});
+/* photos */
+$('photosBtn').addEventListener('click',function(){$('photosFile').click()});
+$('photosFile').addEventListener('change',function(){
+  var fl=[].slice.call(this.files);this.value='';if(!fl.length)return;if(!students.length){msg('impMsg','Add students first, then add photos.',true);return}
+  msg('impMsg','Reading '+fl.length+' photos...',true);
+  Promise.all(fl.map(function(f){return S.resizeImage(f,360,360,'image/jpeg',.85).then(function(d){return {name:f.name,dataUrl:d}},function(){return null})})).then(function(list){
+    list=list.filter(Boolean);var r=ID.matchPhotos(students,list);gridUI();later();
+    msg('impMsg','Matched '+r.matched+' of '+list.length+' photos.'+(r.unmatched.length?' Not matched: '+r.unmatched.slice(0,6).join(', ')+(r.unmatched.length>6?'...':'')+'. Rename them to the admission number, roll number or student name, or use the Add button on a row.':''),true)});
+});
+/* import */
+var pending=null;
+$('upBtn').addEventListener('click',function(){$('upFile').click()});
+$('upFile').addEventListener('change',function(){var f=this.files[0];this.value='';if(!f)return;S.readTable(f).then(function(rows){if(rows.length<2)throw new Error('That file has no student rows. The first row must be the headings.');showMap(rows)}).catch(function(e){msg('impMsg',e.message,true)})});
+$('pasteBtn').addEventListener('click',function(){$('pasteBox').hidden=!$('pasteBox').hidden});
+$('pasteGo').addEventListener('click',function(){var r=S.csvParse($('pasteTa').value);if(r.length<2){msg('impMsg','Paste the heading row and at least one student row.',true);return}$('pasteBox').hidden=true;showMap(r)});
+function showMap(rows){
+  var head=rows[0].map(function(x){return String(x==null?'':x).trim()}),body=rows.slice(1),guess=ID.guessMapping(head,cfg);pending={head:head,body:body};
+  var opts=function(g){return '<option value="i">Ignore this column</option><optgroup label="Student detail">'+cfg.fields.map(function(f){return '<option value="f:'+f.key+'"'+(g.type==='field'&&g.key===f.key?' selected':'')+'>'+esc(f.label)+'</option>'}).join('')+'</optgroup><option value="p"'+(g.type==='photo'?' selected':'')+'>Photo file name</option>'};
+  var h='<div class="sc-issues"><strong>Check how your columns were matched</strong><p class="sc-note" style="margin:4px 0 8px">Found '+body.length+' student row'+(body.length>1?'s':'')+'. Change any column that was matched wrongly.</p><div class="sc-tablewrap" style="max-height:300px"><table class="sc-t sc-map"><thead><tr><th>Your column</th><th>Example</th><th>Use it as</th></tr></thead><tbody>';
+  head.forEach(function(hd,i){h+='<tr><td>'+esc(hd||'(blank)')+'</td><td>'+esc(String(body[0][i]==null?'':body[0][i]).slice(0,24))+'</td><td><select class="sc-in" data-mi="'+i+'" aria-label="Use column '+esc(hd)+' as">'+opts(guess[i])+'</select></td></tr>'});
+  h+='</tbody></table></div><div class="sc-btns"><button class="sc-btn pri" id="impGo" type="button">Import '+body.length+' student'+(body.length>1?'s':'')+'</button>'+(students.length?'<label class="sc-chk"><input type="checkbox" id="impAppend"> Add to the current list instead of replacing it</label>':'')+'<button class="sc-btn" id="impNo" type="button">Cancel</button></div></div>';
+  $('mapBox').innerHTML=h;$('mapBox').hidden=false;
+}
+$('mapBox').addEventListener('click',function(e){
+  if(e.target.id==='impNo'){$('mapBox').hidden=true;return}
+  if(e.target.id!=='impGo'||!pending)return;
+  var map=[],seen={};
+  [].forEach.call($('mapBox').querySelectorAll('select[data-mi]'),function(sel){var v=sel.value;
+    if(v==='p')map.push({type:'photo'});else if(v.indexOf('f:')===0){var k=v.slice(2);if(seen[k])map.push({type:'ignore'});else{seen[k]=1;map.push({type:'field',key:k});var f=cfg.fields.filter(function(x){return x.key===k})[0];if(f)f.on=true}}else map.push({type:'ignore'})});
+  if(!map.some(function(m){return m.type==='field'&&m.key==='name'})){alert('Please choose which column holds the student name.');return}
+  var add=ID.mapRows(pending.body,map,cfg),append=$('impAppend')&&$('impAppend').checked;
+  students=append?students.concat(add):add;$('mapBox').hidden=true;pending=null;fieldsUI();save();gridUI();later();msg('impMsg','Imported '+add.length+' student'+(add.length>1?'s':'')+'. Now add photos if you have them.');
+});
+
+/* step 4 */
+function sampleStudent(){if(students.length)return students[0];var s=ID.blankStudent(cfg);s.name='Student Name';s.cls='8';s.sec='A';s.roll='1';s.adm='A-1001';s.dob='14-03-2012';s.blood='B+';s.father='Parent Name';s.phone='9876543210';s.address='12 Park Road';return s}
+function scaleBox(b){var c=b.querySelector('.idc');if(c){var w=c.classList.contains('l')?324:204;c.style.transform='scale('+(b.clientWidth/w)+')'}}
+function layoutsUI(){
+  var s=sampleStudent();
+  $('layouts').innerHTML=ID.LAYOUTS.map(function(l){var c2=JSON.parse(JSON.stringify(cfg));c2.tpl.layout=l.id;return '<button type="button" data-lay="'+l.id+'" aria-pressed="'+(cfg.tpl.layout===l.id)+'" aria-label="Design '+l.name+'"><div class="sc-th '+l.orient+'">'+ID.render(s,c2,'front')+'</div><span>'+l.name+' ('+(l.orient==='l'?'landscape':'portrait')+')</span></button>'}).join('');
+  [].forEach.call($('layouts').querySelectorAll('.sc-th'),scaleBox);
+}
+$('layouts').addEventListener('click',function(e){var b=e.target.closest('[data-lay]');if(!b)return;cfg.tpl.layout=b.getAttribute('data-lay');save();layoutsUI();prevUI()});
+function swUI(){$('swatches').innerHTML=S.COLORS.map(function(c){return '<button type="button" data-c="'+c[1]+'" style="background:'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(cfg.tpl.color===c[1])+'"></button>'}).join('')+'<input type="color" id="colCustom" value="'+cfg.tpl.color+'" aria-label="Custom colour" style="width:36px;height:34px;padding:0;border:0;background:none">'}
+$('swatches').addEventListener('click',function(e){var c=e.target.getAttribute('data-c');if(!c)return;cfg.tpl.color=c;save();swUI();layoutsUI();prevUI()});
+$('swatches').addEventListener('input',function(e){if(e.target.id==='colCustom'){cfg.tpl.color=e.target.value;save();later()}});
+$('fontSel').innerHTML=S.FONTS.map(function(f){return '<option>'+f.n+'</option>'}).join('');$('fontSel').value=cfg.tpl.font;
+$('fontSel').addEventListener('change',function(){cfg.tpl.font=this.value;save();layoutsUI();prevUI()});
+$('optQr').checked=!!cfg.opts.qr;$('optBack').checked=!!cfg.opts.back;
+$('optQr').addEventListener('change',function(){cfg.opts.qr=this.checked;save();later()});$('optBack').addEventListener('change',function(){cfg.opts.back=this.checked;save();later()});
+
+/* step 5 */
+function prevSelUI(){var cur=$('prevSel').value;$('prevSel').innerHTML=students.length?students.map(function(s,i){return '<option value="'+i+'">'+esc((s.roll?s.roll+'. ':'')+(s.name||'Row '+(i+1)))+'</option>'}).join(''):'<option value="">Sample student</option>';if(cur&&$('prevSel').querySelector('option[value="'+cur+'"]'))$('prevSel').value=cur}
+function prevUI(){var i=Number($('prevSel').value),s=students.length?(students[i]||students[0]):sampleStudent();$('prevBox').innerHTML=ID.render(s,cfg,'front')+(cfg.opts.back?ID.render(s,cfg,'back'):'')}
+$('prevSel').addEventListener('change',prevUI);
+window.addEventListener('resize',function(){[].forEach.call($('layouts').querySelectorAll('.sc-th'),scaleBox)});
+function orient(){return (ID.LAYOUTS.filter(function(l){return l.id===cfg.tpl.layout})[0]||ID.LAYOUTS[0]).orient}
+function mirror(cards,o){var per=o==='l'?10:9,cols=o==='l'?2:3,out=[];for(var p=0;p<cards.length;p+=per){var pg=cards.slice(p,p+per);for(var r=0;r<pg.length;r+=cols){out=out.concat(pg.slice(r,r+cols).reverse())}}return out}
+$('dlAll').addEventListener('click',function(){
+  if(!students.length||vres.errors.length)return;var o=orient(),front=students.map(function(s){return ID.render(s,cfg,'front')}),html=ID.sheets(front,o);
+  if(cfg.opts.back){var back=students.map(function(s){return ID.render(s,cfg,'back')});html+=ID.sheets(mirror(back,o),o)}
+  S.printHtml((cfg.school.name||'School')+' ID cards',ID.css+'.idc-sheet{margin:0}',html,'size:A4;margin:0');
+  msg('genMsg','In the print window, set scale to 100% and choose "Save as PDF" or your printer.');
+});
+var busy=false;
+$('dlZip').addEventListener('click',function(){
+  if(!students.length||vres.errors.length||busy)return;busy=true;$('dlZip').disabled=true;
+  var o=orient(),d=ID.DIM[o],files=[],used={},i=0,p=$('prog'),pw=o==='l'?242.65:153.07,ph=o==='l'?153.07:242.65;p.hidden=false;
+  function jpg(html){return S.htmlToJpeg(html,ID.css,d.w,d.h,4)}
+  function next(){
+    if(i>=students.length){S.download(S.zip(files,'application/zip'),S.slug(cfg.school.name||'id-cards')+'-id-cards.zip');p.hidden=true;busy=false;$('dlZip').disabled=false;msg('genMsg','Done. '+students.length+' PDFs saved in one ZIP file.');return}
+    var s=students[i];msg('genMsg','Making card '+(i+1)+' of '+students.length+'...',true);p.firstChild.style.width=(i/students.length*100)+'%';
+    var pages=[];
+    jpg(ID.render(s,cfg,'front')).then(function(a){pages.push({jpeg:a,w:d.w*4,h:d.h*4});return cfg.opts.back?jpg(ID.render(s,cfg,'back')):null}).then(function(b){
+      if(b)pages.push({jpeg:b,w:d.w*4,h:d.h*4});return S.pdfFromJpegs(pages,pw,ph).arrayBuffer()}).then(function(buf){
+      var base=S.slug((s.adm||s.roll?(s.adm||s.roll)+'-':'')+(s.name||'student')),n=base;while(used[n])n=base+'-'+(used[n]+1);used[base]=(used[base]||0)+1;used[n]=used[n]||1;
+      files.push({name:n+'.pdf',data:new Uint8Array(buf)});i++;setTimeout(next,0)}).catch(function(e){p.hidden=true;busy=false;$('dlZip').disabled=false;msg('genMsg','Could not make the ZIP: '+e.message+' Try the A4 sheets instead.',true)});
+  }
+  next();
+});
+fieldsUI();swUI();gridUI();layoutsUI();prevUI();
+});
+</script>
+</body>
+</html>

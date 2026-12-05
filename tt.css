@@ -1,0 +1,42 @@
+/* Teacher Toolkit shared styles */
+.tt-wrap h2{margin-top:30px}
+.tt-card{margin:16px 0;padding:16px 0;border-top:1px solid var(--line)}
+.tt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.tt-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+@media(max-width:760px){.tt-grid,.tt-grid3{grid-template-columns:minmax(0,1fr)}}
+.tt-f{display:block;margin:12px 0 0}
+.tt-f>span{display:block;font-size:13px;color:var(--text-2);margin-bottom:4px}
+.tt-f input,.tt-f textarea,.tt-f select,.tt-in{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px}
+.tt-f textarea{min-height:110px;resize:vertical}
+.tt-f input[type=color]{padding:2px;height:42px}
+.tt-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tt-btn{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font:inherit;font-size:15px}
+.tt-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ds .tt-btn.pri{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.tt-btn[disabled]{opacity:.5;cursor:not-allowed}
+.tt-note{font-size:14px;color:var(--text-2)}
+.tt-tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.tt-t{border-collapse:collapse;width:100%;font-size:14px}
+.tt-t th{position:sticky;top:0;background:var(--bg-alt);text-align:left;padding:8px;white-space:nowrap;z-index:1;font-weight:600}
+.tt-t td{padding:2px 6px;border-top:1px solid var(--line)}
+.tt-t td input,.tt-t td select{width:100%;min-width:64px;padding:7px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text);font:inherit;font-size:14px}
+.tt-t td input:focus,.tt-t td select:focus{border-color:var(--accent);background:var(--surface)}
+.tt-t td select option{background:var(--surface);color:var(--text)}
+.tt-ok{color:#4ade80}.tt-err{color:#ff6b6f}.tt-wr{color:#e0b341}
+:root[data-theme="light"] .tt-ok{color:#157a45}:root[data-theme="light"] .tt-err{color:#b3261e}:root[data-theme="light"] .tt-wr{color:#8a6500}
+.tt-chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.tt-chk input{width:auto}
+.tt-stats{display:flex;flex-wrap:wrap;gap:22px;margin:12px 0}
+.tt-stats div{min-width:110px}.tt-stats b{display:block;font-size:26px}.tt-stats span{font-size:13px;color:var(--text-2)}
+.tt-sheet{background:#fff;color:#111;border-radius:6px;padding:18px;overflow:auto}
+.tt-sheet *{color:inherit}
+.tt-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.tt-seg button{border:0;background:transparent;color:var(--text);padding:8px 16px;cursor:pointer;font:inherit;font-size:14px}
+.tt-seg button.on{background:var(--accent);color:var(--on-accent);font-weight:600}
+.tt-roster{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
+.tt-roster textarea{min-height:130px}
+.tt-faq{margin-top:34px}
+.tt-faq details{border-top:1px solid var(--line);padding:10px 0}
+.tt-faq summary{cursor:pointer;font-weight:600}
+.tt-priv{margin:26px 0 10px;padding:14px 0;border-top:1px solid var(--line);color:var(--text-2);font-size:14px}
+@media print{.tt-noprint{display:none!important}}

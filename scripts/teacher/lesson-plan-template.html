@@ -1,0 +1,43 @@
+<h2>1. Lesson details</h2>
+<div class="tt-grid3">
+<label class="tt-f"><span>School</span><input id="sch"></label>
+<label class="tt-f"><span>Teacher</span><input id="tch"></label>
+<label class="tt-f"><span>Date</span><input type="date" id="dt"></label>
+<label class="tt-f"><span>Class</span><input id="cls"></label>
+<label class="tt-f"><span>Subject</span><input id="sub"></label>
+<label class="tt-f"><span>Topic or chapter</span><input id="top"></label>
+</div>
+<h2>2. Plan</h2>
+<label class="tt-f"><span>Learning objectives (one per line). By the end of the lesson students will be able to...</span><textarea id="obj"></textarea></label>
+<label class="tt-f"><span>Materials and resources (one per line)</span><textarea id="mat"></textarea></label>
+<label class="tt-f"><span>Prior knowledge or revision</span><textarea id="pri" style="min-height:70px"></textarea></label>
+<h3>Activities</h3>
+<div class="tt-tw"><table class="tt-t" id="act"></table></div>
+<div class="tt-btns"><button class="tt-btn" id="addA">Add activity</button><strong id="tot"></strong></div>
+<label class="tt-f"><span>Assessment (how will you check learning?)</span><textarea id="ass" style="min-height:80px"></textarea></label>
+<label class="tt-f"><span>Homework</span><textarea id="hw" style="min-height:70px"></textarea></label>
+<label class="tt-f"><span>Notes and reflection (after the lesson)</span><textarea id="ref" style="min-height:70px"></textarea></label>
+<div class="tt-btns"><button class="tt-btn pri" id="doc">Download Word file</button><button class="tt-btn" id="prt">Print</button><button class="tt-btn" id="clr">Start a new plan</button></div>
+<!--SCRIPT-->
+var KEY='aop-lp-v1',F=['sch','tch','dt','cls','sub','top','obj','mat','pri','ass','hw','ref'],st=TT.load(KEY,null)||{acts:[{n:'Introduction and warm-up',m:'5',d:''},{n:'Teaching the new concept',m:'20',d:''},{n:'Practice',m:'10',d:''},{n:'Recap',m:'5',d:''}]};
+F.forEach(function(i){$(i).value=st[i]||''});if(!$('dt').value)$('dt').value=TT.todayISO();
+function save(){F.forEach(function(i){st[i]=$(i).value});TT.save(KEY,st)}
+function acts(){$('act').innerHTML='<tr><th>Activity</th><th style="width:90px">Minutes</th><th>What the teacher and students do</th><th></th></tr>'+st.acts.map(function(a,i){return '<tr><td><input data-k="n" data-i="'+i+'" value="'+esc(a.n)+'" aria-label="Activity"></td><td><input data-k="m" data-i="'+i+'" value="'+esc(a.m)+'" inputmode="numeric" aria-label="Minutes"></td><td><textarea data-k="d" data-i="'+i+'" rows="2" style="width:100%;min-width:200px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px" aria-label="Description">'+esc(a.d)+'</textarea></td><td><button type="button" class="tt-btn" data-d="'+i+'" style="min-height:30px;padding:0 10px" aria-label="Remove">x</button></td></tr>'}).join('');tot()}
+function tot(){var t=st.acts.reduce(function(s,a){return s+(parseInt(a.m,10)||0)},0);$('tot').textContent='Total time: '+t+' minutes'}
+$('act').oninput=function(e){var t=e.target;if(t.dataset.i==null)return;st.acts[+t.dataset.i][t.dataset.k]=t.value;save();tot()};
+$('act').onclick=function(e){var d=e.target.dataset.d;if(d==null)return;st.acts.splice(+d,1);save();acts()};
+$('addA').onclick=function(){st.acts.push({n:'',m:'',d:''});save();acts()};
+F.forEach(function(i){$(i).oninput=save});
+$('clr').onclick=function(){if(!confirm('Clear this plan and start a new one?'))return;TT.save(KEY,null);st={acts:[{n:'Introduction and warm-up',m:'5',d:''},{n:'Teaching the new concept',m:'20',d:''},{n:'Practice',m:'10',d:''},{n:'Recap',m:'5',d:''}]};F.forEach(function(i){$(i).value=''});$('dt').value=TT.todayISO();acts()};
+function lines(t){return String(t||'').split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean)}
+function blocks(){var b=[{h:'Lesson Plan',sz:36},{table:[['School',$('sch').value,'Teacher',$('tch').value],['Class',$('cls').value,'Subject',$('sub').value],['Topic',$('top').value,'Date',TT.fmtDate($('dt').value)]]}];
+  b.push({h:'Learning objectives'});lines($('obj').value).forEach(function(l){b.push({li:l})});if(!lines($('obj').value).length)b.push({p:''});
+  b.push({h:'Materials and resources'});lines($('mat').value).forEach(function(l){b.push({li:l})});
+  if($('pri').value.trim()){b.push({h:'Prior knowledge'});b.push({p:$('pri').value})}
+  b.push({h:'Activities ('+st.acts.reduce(function(s,a){return s+(parseInt(a.m,10)||0)},0)+' minutes)'});b.push({table:[['Activity','Minutes','Description']].concat(st.acts.map(function(a){return [a.n,a.m,a.d]})),head:true});
+  b.push({h:'Assessment'});b.push({p:$('ass').value});b.push({h:'Homework'});b.push({p:$('hw').value});b.push({h:'Notes and reflection'});b.push({p:$('ref').value});return b}
+$('doc').onclick=function(){S.download(TT.docx(blocks()),'lesson-plan-'+S.slug($('top').value||'plan')+'.docx')};
+$('prt').onclick=function(){var l=function(t){return lines(t).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')},h='<div style="font:14px Arial;padding:18px"><h1 style="margin:0 0 8px">Lesson Plan</h1><table style="border-collapse:collapse;width:100%">'+[['School',$('sch').value,'Teacher',$('tch').value],['Class',$('cls').value,'Subject',$('sub').value],['Topic',$('top').value,'Date',TT.fmtDate($('dt').value)]].map(function(r){return '<tr>'+r.map(function(c,i){return '<td style="border:1px solid #444;padding:5px;'+(i%2?'':'background:#eee;font-weight:700;width:12%')+'">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
+  '<h3>Learning objectives</h3><ul>'+l($('obj').value)+'</ul><h3>Materials and resources</h3><ul>'+l($('mat').value)+'</ul>'+($('pri').value.trim()?'<h3>Prior knowledge</h3><p>'+esc($('pri').value)+'</p>':'')+'<h3>Activities</h3><table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #444;padding:5px;text-align:left">Activity</th><th style="border:1px solid #444;padding:5px">Min</th><th style="border:1px solid #444;padding:5px;text-align:left">Description</th></tr>'+st.acts.map(function(a){return '<tr><td style="border:1px solid #444;padding:5px">'+esc(a.n)+'</td><td style="border:1px solid #444;padding:5px;text-align:center">'+esc(a.m)+'</td><td style="border:1px solid #444;padding:5px">'+esc(a.d)+'</td></tr>'}).join('')+'</table>'+
+  '<h3>Assessment</h3><p>'+esc($('ass').value)+'</p><h3>Homework</h3><p>'+esc($('hw').value)+'</p><h3>Notes and reflection</h3><p>'+esc($('ref').value)+'</p></div>';TT.print('Lesson plan','',h,'size:A4;margin:12mm')};
+acts();

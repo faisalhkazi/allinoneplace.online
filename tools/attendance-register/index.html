@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Attendance Register: Monthly Sheet for Teachers | All in One Place</title>
+<meta name="description" content="Mark daily attendance for your class, see present and absent totals and percentages, and download or print a monthly attendance register. Free, no sign-up.">
+<link rel="canonical" href="https://allinoneplace.online/tools/attendance-register/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Attendance Register: Monthly Sheet for Teachers | All in One Place">
+<meta property="og:description" content="Mark daily attendance for your class, see present and absent totals and percentages, and download or print a monthly attendance register. Free, no sign-up.">
+<meta property="og:url" content="https://allinoneplace.online/tools/attendance-register/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/tt.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Attendance Register", "url": "https://allinoneplace.online/tools/attendance-register/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my attendance saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on this device only, for each month. Use the CSV download as your backup."}}, {"@type": "Question", "name": "How is the percentage worked out?", "acceptedAnswer": {"@type": "Answer", "text": "Present days divided by working days, where working days are days marked P, A or L. Holidays (H) are not counted."}}, {"@type": "Question", "name": "Can I use it on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The register scrolls sideways so you can mark each day."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Attendance Register","item":"https://allinoneplace.online/tools/attendance-register/"}]}</script>
+</head>
+<body class="ds" data-page="attendance-register">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Attendance Register</li></ol>
+<h1>Attendance Register</h1>
+<p>Take attendance for the whole class in a few taps, then print or download the monthly register with totals and percentages for every student.</p>
+<h2>How to use it</h2>
+<ol><li>Add your class list (type it, or import from Excel or CSV).</li><li>Pick the month and mark each day: P present, A absent, L leave, H holiday.</li><li>Press the small P under a date to mark everyone present, then change only the absentees.</li><li>Check the totals and percentages, then print the register or download it as CSV.</li></ol>
+<h2>1. Your class</h2>
+<div id="ros"></div>
+<h2>2. Mark attendance</h2>
+<div class="tt-grid3">
+<label class="tt-f"><span>Month</span><input type="month" id="mon"></label>
+<label class="tt-f"><span>School name (for the printout)</span><input id="sch" placeholder="Your school"></label>
+<label class="tt-f"><span>Class and section</span><input id="cls" placeholder="e.g. 5 B"></label>
+</div>
+<p class="tt-note">Tap a box to change it: <b>P</b> present, <b>A</b> absent, <b>L</b> leave, <b>H</b> holiday. Use the small P under a date to mark everyone present on that day.</p>
+<div class="tt-tw"><table class="tt-t" id="tbl"></table></div>
+<div class="tt-btns"><button class="tt-btn" id="allH">Mark Sundays as holiday</button><button class="tt-btn pri" id="prt">Print register</button><button class="tt-btn" id="csv">Download CSV</button><button class="tt-btn" id="clr">Clear this month</button></div>
+
+<p class="tt-priv"><strong>Privacy:</strong> everything runs in your browser. Student names and marks are never uploaded. They are saved only on this device, so download or print your work before clearing your browser data.</p>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>Is my attendance saved?</summary><p>Yes, on this device only, for each month. Use the CSV download as your backup.</p></details><details><summary>How is the percentage worked out?</summary><p>Present days divided by working days, where working days are days marked P, A or L. Holidays (H) are not counted.</p></details><details><summary>Can I use it on a phone?</summary><p>Yes. The register scrolls sideways so you can mark each day.</p></details></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var S=window.AOPSchool,TT=window.TT,$=TT.$,esc=TT.esc;
+
+var KEY='aop-att-v1',D=TT.load(KEY,{}),names=[],CODES=['','P','A','L','H'];
+var d0=new Date();$('mon').value=d0.getFullYear()+'-'+TT.pad(d0.getMonth()+1);
+var meta=TT.load('aop-att-meta',{});$('sch').value=meta.sch||'';$('cls').value=meta.cls||'';
+function save(){TT.save(KEY,D);TT.save('aop-att-meta',{sch:$('sch').value,cls:$('cls').value})}
+function dim(){var p=$('mon').value.split('-');return new Date(+p[0],+p[1],0).getDate()}
+function month(){var m=$('mon').value;if(!D[m])D[m]={};return D[m]}
+function stats(n,days){var r=month()[n]||{},p=0,a=0,l=0,h=0;for(var i=1;i<=days;i++){var c=r[i];if(c==='P')p++;else if(c==='A')a++;else if(c==='L')l++;else if(c==='H')h++}var w=p+a+l;return{p:p,a:a,l:l,h:h,pc:w?Math.round(p*1000/w)/10:null}}
+function render(){
+  var days=dim(),m=month(),h='<tr><th>#</th><th>Student</th>';
+  for(var i=1;i<=days;i++)h+='<th style="text-align:center">'+i+'<br><button type="button" class="tt-btn" style="min-height:24px;padding:0 6px;font-size:12px" data-all="'+i+'" aria-label="Mark all present on day '+i+'">P</button></th>';
+  h+='<th>P</th><th>A</th><th>L</th><th>%</th></tr>';
+  names.forEach(function(n,k){var r=m[n]||{},s=stats(n,days);h+='<tr><td>'+(k+1)+'</td><td style="white-space:nowrap">'+esc(n)+'</td>';
+    for(var i=1;i<=days;i++){var c=r[i]||'';h+='<td style="text-align:center"><button type="button" class="tt-btn" style="min-height:30px;min-width:30px;padding:0;border-radius:6px'+(c==='A'?';color:#ff6b6f':c==='P'?';color:#4ade80':'')+'" data-n="'+k+'" data-d="'+i+'" aria-label="'+esc(n)+', day '+i+': '+(c||'not marked')+'">'+(c||'&middot;')+'</button></td>'}
+    h+='<td>'+s.p+'</td><td>'+s.a+'</td><td>'+s.l+'</td><td>'+(s.pc==null?'-':s.pc+'%')+'</td></tr>'});
+  if(!names.length)h+='<tr><td colspan="'+(days+6)+'" class="tt-note" style="padding:14px">Add your class list above to start.</td></tr>';
+  $('tbl').innerHTML=h;
+}
+$('tbl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var m=month();
+  if(b.dataset.all){var d=+b.dataset.all;names.forEach(function(n){(m[n]=m[n]||{})[d]='P'})}
+  else if(b.dataset.n!=null){var n=names[+b.dataset.n],r=(m[n]=m[n]||{}),i=(CODES.indexOf(r[b.dataset.d]||'')+1)%CODES.length;if(CODES[i])r[b.dataset.d]=CODES[i];else delete r[b.dataset.d]}
+  else return;save();render()};
+$('mon').onchange=render;$('sch').oninput=$('cls').oninput=save;
+$('allH').onclick=function(){var p=$('mon').value.split('-'),m=month();for(var d=1;d<=dim();d++)if(new Date(+p[0],+p[1]-1,d).getDay()===0)names.forEach(function(n){(m[n]=m[n]||{})[d]='H'});save();render()};
+$('clr').onclick=function(){if(confirm('Clear all attendance marks for this month?')){D[$('mon').value]={};save();render()}};
+$('csv').onclick=function(){var days=dim(),m=month(),rows=[['Student'].concat(Array.from({length:days},function(_,i){return String(i+1)}),['Present','Absent','Leave','Percent'])];
+  names.forEach(function(n){var r=m[n]||{},s=stats(n,days),row=[n];for(var i=1;i<=days;i++)row.push(r[i]||'');row.push(s.p,s.a,s.l,s.pc==null?'':s.pc);rows.push(row)});TT.csv(rows,'attendance-'+$('mon').value+'.csv')};
+$('prt').onclick=function(){var days=dim(),m=month(),h='<div style="font:12px Arial;padding:14px"><h2 style="margin:0">'+esc($('sch').value||'Attendance Register')+'</h2><p style="margin:2px 0 8px">Class '+esc($('cls').value)+' &middot; '+esc($('mon').value)+'</p><table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #333;padding:2px">#</th><th style="border:1px solid #333;text-align:left;padding:2px">Student</th>';
+  for(var i=1;i<=days;i++)h+='<th style="border:1px solid #333;padding:2px">'+i+'</th>';h+='<th style="border:1px solid #333">P</th><th style="border:1px solid #333">A</th><th style="border:1px solid #333">%</th></tr>';
+  names.forEach(function(n,k){var r=m[n]||{},s=stats(n,days);h+='<tr><td style="border:1px solid #333;padding:2px">'+(k+1)+'</td><td style="border:1px solid #333;padding:2px;white-space:nowrap">'+esc(n)+'</td>';for(var i=1;i<=days;i++)h+='<td style="border:1px solid #333;text-align:center">'+(r[i]||'')+'</td>';h+='<td style="border:1px solid #333;text-align:center">'+s.p+'</td><td style="border:1px solid #333;text-align:center">'+s.a+'</td><td style="border:1px solid #333;text-align:center">'+(s.pc==null?'-':s.pc)+'</td></tr>'});
+  TT.print('Attendance '+$('mon').value,'',h+'</table><p style="margin-top:8px">P present, A absent, L leave, H holiday. Percentage = present / (present + absent + leave).</p></div>','size:A4 landscape;margin:8mm')};
+TT.rosterBox('ros',function(n){names=n;render()});
+
+});</script>
+</body>
+</html>

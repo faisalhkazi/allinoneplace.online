@@ -1,0 +1,46 @@
+<h2>1. Your class</h2>
+<div id="ros"></div>
+<h2>2. Subjects and grading</h2>
+<div class="tt-grid">
+<label class="tt-f"><span>Subjects (comma separated)</span><input id="subs" value="English, Mathematics, Science, Social Studies, Hindi"></label>
+<label class="tt-f"><span>Maximum marks for each subject</span><input type="number" id="max" value="100" min="1"></label>
+<label class="tt-f"><span>Pass mark (% in each subject)</span><input type="number" id="pass" value="35" min="0" max="100"></label>
+</div>
+<label class="tt-f"><span>Grade bands: minimum percentage and grade, one per line (highest first)</span><textarea id="bands">90 A1
+80 A2
+70 B1
+60 B2
+50 C1
+40 C2
+35 D
+0 E</textarea></label>
+<h2>3. Enter marks</h2>
+<p class="tt-note">Type marks in each box. Leave empty or type AB if the student was absent. You can also paste a block of marks copied from Excel into the first box.</p>
+<div class="tt-tw"><table class="tt-t" id="tbl"></table></div>
+<div class="tt-stats" id="sum"></div>
+<div class="tt-btns"><button class="tt-btn pri" id="csv">Download results CSV</button><button class="tt-btn" id="prt">Print results</button><button class="tt-btn" id="clr">Clear marks</button></div>
+<!--SCRIPT-->
+var KEY='aop-marks-v1',st=TT.load(KEY,{marks:{}}),names=[];
+function cfg(){var subs=$('subs').value.split(',').map(function(s){return s.trim()}).filter(Boolean),mx=TT.num($('max').value)||100,ps=TT.num($('pass').value);if(ps==null)ps=35;
+  var bands=$('bands').value.split(/\r?\n/).map(function(l){var m=/^\s*([\d.]+)\s+(.+?)\s*$/.exec(l);return m?[parseFloat(m[1]),m[2]]:null}).filter(Boolean).sort(function(a,b){return b[0]-a[0]});return{subs:subs,mx:mx,ps:ps,bands:bands}}
+function grade(p,c){for(var i=0;i<c.bands.length;i++)if(p>=c.bands[i][0])return c.bands[i][1];return '-'}
+function calc(){var c=cfg(),rows=names.map(function(n){var m=st.marks[n]||{},tot=0,cnt=0,fail=0,missing=0;
+  c.subs.forEach(function(s){var v=m[s];if(v==null||v===''||/^ab/i.test(v)){missing++;return}var x=TT.num(v);if(x==null){missing++;return}tot+=x;cnt++;if(x*100/c.mx<c.ps)fail++});
+  var pct=cnt?tot*100/(cnt*c.mx):null;return{n:n,tot:tot,cnt:cnt,pct:pct,fail:fail,missing:missing,res:!cnt?'-':missing?'Incomplete':fail?'Fail':'Pass'}});
+  var done=rows.filter(function(r){return r.cnt&&!r.missing}).sort(function(a,b){return b.tot-a.tot});
+  rows.forEach(function(r){r.rank=(r.cnt&&!r.missing)?1+done.filter(function(x){return x.tot>r.tot}).length:null;r.g=r.pct==null?'-':grade(r.pct,c)});return{c:c,rows:rows}}
+function render(){var c=cfg(),h='<tr><th>#</th><th>Student</th>'+c.subs.map(function(s){return '<th>'+esc(s)+' /'+c.mx+'</th>'}).join('')+'<th>Total</th><th>%</th><th>Grade</th><th>Result</th><th>Rank</th></tr>';
+  names.forEach(function(n,k){var m=st.marks[n]||{};h+='<tr data-r="'+k+'"><td>'+(k+1)+'</td><td style="white-space:nowrap">'+esc(n)+'</td>'+c.subs.map(function(s,j){var v=m[s]==null?'':m[s],x=TT.num(v),bad=x!=null&&(x<0||x>c.mx);return '<td><input data-n="'+k+'" data-s="'+j+'" value="'+esc(v)+'" inputmode="decimal" aria-label="'+esc(n+' '+s)+'"'+(bad?' style="border-color:#e5484d"':'')+'></td>'}).join('')+'<td class="o"></td><td class="o"></td><td class="o"></td><td class="o"></td><td class="o"></td></tr>'});
+  if(!names.length)h+='<tr><td colspan="'+(c.subs.length+7)+'" class="tt-note" style="padding:14px">Add your class list above to start.</td></tr>';$('tbl').innerHTML=h;out()}
+function out(){var R=calc(),trs=$('tbl').querySelectorAll('tr[data-r]');R.rows.forEach(function(r,k){var o=trs[k].querySelectorAll('.o');o[0].textContent=r.cnt?r.tot:'-';o[1].textContent=r.pct==null?'-':r.pct.toFixed(1);o[2].textContent=r.g;o[3].textContent=r.res;o[3].className='o '+(r.res==='Pass'?'tt-ok':r.res==='Fail'?'tt-err':r.res==='Incomplete'?'tt-wr':'');o[4].textContent=r.rank==null?'-':r.rank});
+  var full=R.rows.filter(function(r){return r.res==='Pass'||r.res==='Fail'}),pass=full.filter(function(r){return r.res==='Pass'}).length,avg=R.rows.filter(function(r){return r.pct!=null});
+  $('sum').innerHTML='<div><b>'+names.length+'</b><span>Students</span></div><div><b>'+pass+'</b><span>Pass</span></div><div><b>'+(full.length-pass)+'</b><span>Fail</span></div><div><b>'+(avg.length?(avg.reduce(function(a,r){return a+r.pct},0)/avg.length).toFixed(1)+'%':'-')+'</b><span>Class average</span></div>'}
+$('tbl').oninput=function(e){var t=e.target;if(t.dataset.n==null)return;var n=names[+t.dataset.n],s=cfg().subs[+t.dataset.s];(st.marks[n]=st.marks[n]||{})[s]=t.value;TT.save(KEY,st);var x=TT.num(t.value);t.style.borderColor=(x!=null&&(x<0||x>cfg().mx))?'#e5484d':'';out()};
+$('tbl').onpaste=function(e){var t=e.target;if(t.dataset.n==null)return;var txt=(e.clipboardData||window.clipboardData).getData('text');if(!/[\t\n]/.test(txt))return;e.preventDefault();
+  var c=cfg(),r0=+t.dataset.n,c0=+t.dataset.s;txt.replace(/\r/g,'').replace(/\n$/,'').split('\n').forEach(function(l,i){var n=names[r0+i];if(!n)return;l.split('\t').forEach(function(v,j){var s=c.subs[c0+j];if(s)(st.marks[n]=st.marks[n]||{})[s]=v.trim()})});TT.save(KEY,st);render()};
+['subs','max','pass','bands'].forEach(function(i){$(i).oninput=render});
+$('clr').onclick=function(){if(confirm('Clear all marks?')){st.marks={};TT.save(KEY,st);render()}};
+function table(){var R=calc(),rows=[['Rank','Student'].concat(R.c.subs,['Total','Percent','Grade','Result'])];R.rows.forEach(function(r){var m=st.marks[r.n]||{};rows.push([r.rank==null?'':r.rank,r.n].concat(R.c.subs.map(function(s){return m[s]==null?'':m[s]}),[r.cnt?r.tot:'',r.pct==null?'':r.pct.toFixed(1),r.g,r.res]))});return rows}
+$('csv').onclick=function(){TT.csv(table(),'marks-results.csv')};
+$('prt').onclick=function(){var t=table(),h='<div style="font:13px Arial;padding:14px"><h2>Results</h2><table style="border-collapse:collapse;width:100%">'+t.map(function(r,i){return '<tr>'+r.map(function(c){return '<'+(i?'td':'th')+' style="border:1px solid #444;padding:4px;text-align:left">'+esc(c)+'</'+(i?'td':'th')+'>'}).join('')+'</tr>'}).join('')+'</table></div>';TT.print('Results','',h,'size:A4 landscape;margin:8mm')};
+TT.rosterBox('ros',function(n){names=n;render()});

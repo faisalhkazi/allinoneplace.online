@@ -1,0 +1,34 @@
+<h2>1. Set up</h2>
+<div class="tt-grid3">
+<label class="tt-f"><span>School name</span><input id="sch" placeholder="Your school"></label>
+<label class="tt-f"><span>Class (or teacher name)</span><input id="cls" placeholder="e.g. Class 6 A"></label>
+<label class="tt-f"><span>Days</span><select id="days"><option value="5">Monday to Friday</option><option value="6" selected>Monday to Saturday</option><option value="7">Monday to Sunday</option></select></label>
+<label class="tt-f"><span>Number of periods</span><input type="number" id="np" min="1" max="12" value="8"></label>
+<label class="tt-f"><span>First period starts</span><input type="time" id="t0" value="08:00"></label>
+<label class="tt-f"><span>Minutes per period</span><input type="number" id="len" min="10" max="120" value="40"></label>
+</div>
+<h2>2. Fill the timetable</h2>
+<p class="tt-note">Type a subject in each box. Tick "Break" under a period to make it a break for every day, and name it.</p>
+<div class="tt-tw"><table class="tt-t" id="tbl"></table></div>
+<div class="tt-btns"><button class="tt-btn pri" id="prt">Print timetable</button><button class="tt-btn" id="csv">Download CSV</button><button class="tt-btn" id="clr">Clear subjects</button></div>
+<!--SCRIPT-->
+var KEY='aop-tt-v1',DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],st=TT.load(KEY,{cells:{},brk:{}});
+['sch','cls','days','np','t0','len'].forEach(function(i){if(st[i]!=null)$(i).value=st[i]});
+function cfg(){var np=Math.min(12,Math.max(1,parseInt($('np').value,10)||1)),len=Math.min(120,Math.max(10,parseInt($('len').value,10)||40));return{np:np,len:len,nd:+$('days').value}}
+function times(c){var p=($('t0').value||'08:00').split(':'),m=(+p[0])*60+(+p[1]),o=[];for(var i=0;i<c.np;i++){var a=m,b=m+(st.brk[i]&&st.brk[i].min?st.brk[i].min:c.len);o.push([a,b]);m=b}return o}
+function hm(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,s=h>=12?'PM':'AM';h=h%12||12;return h+':'+TT.pad(mm)+' '+s}
+function colour(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return 'hsl('+h+',65%,88%)'}
+function save(){['sch','cls','days','np','t0','len'].forEach(function(i){st[i]=$(i).value});TT.save(KEY,st)}
+function render(){var c=cfg(),T=times(c),h='<tr><th>Day</th>';
+  for(var i=0;i<c.np;i++){var b=st.brk[i]||{};h+='<th style="min-width:110px">'+(b.on?esc(b.name||'Break'):'Period '+(i+1))+'<br><span class="tt-note">'+hm(T[i][0])+' - '+hm(T[i][1])+'</span><br><label class="tt-note" style="font-weight:400"><input type="checkbox" data-b="'+i+'"'+(b.on?' checked':'')+'> Break</label>'+(b.on?'<input data-bn="'+i+'" value="'+esc(b.name||'Break')+'" style="width:100%" aria-label="Break name"><input data-bm="'+i+'" type="number" min="5" max="120" value="'+(b.min||20)+'" style="width:100%" aria-label="Break minutes">':'')+'</th>'}
+  h+='</tr>';for(var d=0;d<c.nd;d++){h+='<tr><th>'+DAYS[d]+'</th>';for(var i=0;i<c.np;i++){var b=st.brk[i]||{};if(b.on){h+='<td style="background:rgba(128,128,128,.15);text-align:center" class="tt-note">'+esc(b.name||'Break')+'</td>';continue}var v=(st.cells[d+'_'+i])||'';h+='<td><input data-c="'+d+'_'+i+'" value="'+esc(v)+'" aria-label="'+DAYS[d]+' period '+(i+1)+'"></td>'}h+='</tr>'}
+  $('tbl').innerHTML=h}
+$('tbl').oninput=function(e){var t=e.target;if(t.dataset.c){st.cells[t.dataset.c]=t.value}else if(t.dataset.bn!=null){(st.brk[t.dataset.bn]=st.brk[t.dataset.bn]||{}).name=t.value}else if(t.dataset.bm!=null){(st.brk[t.dataset.bm]=st.brk[t.dataset.bm]||{}).min=Math.max(5,parseInt(t.value,10)||20);}save()};
+$('tbl').onchange=function(e){var t=e.target;if(t.dataset.b!=null){var b=(st.brk[t.dataset.b]=st.brk[t.dataset.b]||{});b.on=t.checked;if(t.checked&&!b.name){b.name='Break';b.min=20}save();render()}else if(t.dataset.bm!=null)render()};
+['sch','cls','days','np','t0','len'].forEach(function(i){$(i).oninput=$(i).onchange=function(){save();render()}});
+$('clr').onclick=function(){if(confirm('Clear all subjects?')){st.cells={};save();render()}};
+function grid(){var c=cfg(),T=times(c),rows=[['Day'].concat(T.map(function(t,i){var b=st.brk[i];return (b&&b.on?(b.name||'Break'):'Period '+(i+1))+' ('+hm(t[0])+' - '+hm(t[1])+')'}))];for(var d=0;d<c.nd;d++){var r=[DAYS[d]];for(var i=0;i<c.np;i++){var b=st.brk[i];r.push(b&&b.on?(b.name||'Break'):(st.cells[d+'_'+i]||''))}rows.push(r)}return rows}
+$('csv').onclick=function(){TT.csv(grid(),'timetable.csv')};
+$('prt').onclick=function(){var g=grid(),h='<div style="font:14px Arial;padding:16px"><h1 style="margin:0">'+esc($('sch').value||'Timetable')+'</h1><p style="margin:2px 0 10px;font-size:16px">'+esc($('cls').value)+'</p><table style="border-collapse:collapse;width:100%">';
+  g.forEach(function(r,i){h+='<tr>'+r.map(function(c,j){var s=i&&j&&!/^(Break|Lunch)/i.test(c)&&c?'background:'+colour(c.toLowerCase()):(i&&j&&!c?'':'');var brk=i&&j&&st.brk[j-1]&&st.brk[j-1].on;return '<'+(i&&j?'td':'th')+' style="border:1px solid #333;padding:'+(i?'12px 6px':'6px')+';text-align:center;'+(brk?'background:#ddd;':s)+'">'+esc(c)+'</'+(i&&j?'td':'th')+'>'}).join('')+'</tr>'});TT.print('Timetable','',h+'</table></div>','size:A4 landscape;margin:8mm')};
+render();

@@ -1,0 +1,29 @@
+<h2>1. Your class</h2>
+<div id="ros"></div>
+<div class="tt-seg" role="tablist" id="mode"><button class="on" data-m="pick">Pick a student</button><button data-m="team">Make teams</button></div>
+<div id="pickBox">
+<div class="tt-sheet" style="text-align:center;margin-top:14px;padding:30px 10px"><div id="who" style="font-size:clamp(30px,7vw,64px);font-weight:800;min-height:1.3em" aria-live="polite">Ready</div><div id="left" class="tt-note"></div></div>
+<div class="tt-btns"><button class="tt-btn pri" id="go">Pick a student</button><button class="tt-btn" id="rs">Start a new round</button></div>
+<h3>Who is here? Untick absent students</h3><div id="here" class="tt-note"></div>
+<h3>Picked so far</h3><p id="done" class="tt-note">Nobody yet.</p>
+</div>
+<div id="teamBox" hidden>
+<div class="tt-grid3"><label class="tt-f"><span>Number of teams</span><input type="number" id="nt" min="2" max="20" value="4"></label></div>
+<div class="tt-btns"><button class="tt-btn pri" id="mk">Make teams</button><button class="tt-btn" id="tcsv">Download teams CSV</button></div>
+<div id="teams" class="tt-grid3"></div>
+</div>
+<!--SCRIPT-->
+var names=[],absent=TT.load('aop-pick-absent',{}),pickedL=[],teams=[];
+function pool(){return names.filter(function(n){return !absent[n]})}
+function draw(){var p=pool(),left=p.filter(function(n){return pickedL.indexOf(n)<0});$('left').textContent=left.length+' of '+p.length+' still to be picked this round';
+  $('here').innerHTML=names.map(function(n,i){return '<label class="tt-chk" style="display:inline-flex;margin:4px 14px 4px 0"><input type="checkbox" data-a="'+i+'"'+(absent[n]?'':' checked')+'> '+esc(n)+'</label>'}).join('')||'Add your class list above.';
+  $('done').textContent=pickedL.length?pickedL.join(', '):'Nobody yet.'}
+$('here').onchange=function(e){var n=names[+e.target.dataset.a];if(e.target.checked)delete absent[n];else absent[n]=1;TT.save('aop-pick-absent',absent);draw()};
+$('go').onclick=function(){var p=pool();if(!p.length){$('who').textContent='Add students first';return}var left=p.filter(function(n){return pickedL.indexOf(n)<0});if(!left.length){pickedL=[];left=p}
+  var pick=left[Math.floor(Math.random()*left.length)],i=0,b=$('go');b.disabled=true;var t=setInterval(function(){$('who').textContent=left[Math.floor(Math.random()*left.length)];if(++i>12){clearInterval(t);$('who').textContent=pick;pickedL.push(pick);b.disabled=false;draw()}},70)};
+$('rs').onclick=function(){pickedL=[];$('who').textContent='Ready';draw()};
+$('mode').onclick=function(e){var m=e.target.dataset.m;if(!m)return;[].forEach.call($('mode').children,function(b){b.className=b.dataset.m===m?'on':''});$('pickBox').hidden=m!=='pick';$('teamBox').hidden=m!=='team'};
+$('mk').onclick=function(){var p=TT.shuffle(pool()),k=Math.min(20,Math.max(2,parseInt($('nt').value,10)||2));teams=[];for(var i=0;i<k;i++)teams.push([]);p.forEach(function(n,i){teams[i%k].push(n)});
+  $('teams').innerHTML=teams.map(function(t,i){return '<div class="tt-card"><strong>Team '+(i+1)+'</strong> <span class="tt-note">('+t.length+')</span><ol style="margin:6px 0 0;padding-left:20px">'+t.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ol></div>'}).join('')||'<p class="tt-note">Add students first.</p>'};
+$('tcsv').onclick=function(){if(!teams.length)return;var rows=[['Team','Student']];teams.forEach(function(t,i){t.forEach(function(n){rows.push(['Team '+(i+1),n])})});TT.csv(rows,'teams.csv')};
+TT.rosterBox('ros',function(n){names=n;pickedL=[];draw()});

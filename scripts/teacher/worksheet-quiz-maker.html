@@ -1,0 +1,47 @@
+<h2>1. Paper details</h2>
+<div class="tt-grid3">
+<label class="tt-f"><span>School</span><input id="sch"></label>
+<label class="tt-f"><span>Title</span><input id="ttl" placeholder="e.g. Unit Test 1"></label>
+<label class="tt-f"><span>Class</span><input id="cls"></label>
+<label class="tt-f"><span>Subject</span><input id="sub"></label>
+<label class="tt-f"><span>Topic</span><input id="top"></label>
+<label class="tt-f"><span>Time allowed</span><input id="tim" placeholder="e.g. 40 minutes"></label>
+</div>
+<h2>2. Questions</h2>
+<div class="tt-btns"><button class="tt-btn pri" data-add="mcq">+ Multiple choice</button><button class="tt-btn" data-add="tf">+ True or false</button><button class="tt-btn" data-add="fib">+ Fill in the blank</button><button class="tt-btn" data-add="short">+ Short answer</button></div>
+<div id="qs"></div>
+<div class="tt-stats" id="sum"></div>
+<div class="tt-btns"><button class="tt-btn" id="shuf">Shuffle question order</button><button class="tt-btn pri" id="prt">Print worksheet</button><button class="tt-btn" id="prtk">Print answer key</button><button class="tt-btn" id="doc">Download Word file (answer key at the end)</button><button class="tt-btn" id="clr">Start a new paper</button></div>
+<!--SCRIPT-->
+var KEY='aop-ws-v1',F=['sch','ttl','cls','sub','top','tim'],st=TT.load(KEY,null)||{qs:[]};F.forEach(function(i){$(i).value=st[i]||''});
+var LN='ABCD';
+function save(){F.forEach(function(i){st[i]=$(i).value});TT.save(KEY,st)}
+function mk(t){return t==='mcq'?{t:t,q:'',o:['','','',''],a:0,m:1}:t==='tf'?{t:t,q:'',a:1,m:1}:{t:t,q:'',a:'',m:t==='short'?2:1}}
+var NAMES={mcq:'Multiple choice',tf:'True or false',fib:'Fill in the blank',short:'Short answer'};
+function render(){$('qs').innerHTML=st.qs.map(function(q,i){var h='<div class="tt-card" data-i="'+i+'"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><strong>Q'+(i+1)+'. '+NAMES[q.t]+'</strong><span><label class="tt-note">Marks <input data-k="m" value="'+esc(q.m)+'" inputmode="decimal" style="width:60px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text)"></label> <button type="button" class="tt-btn" data-up style="min-height:30px;padding:0 10px" aria-label="Move up">&uarr;</button> <button type="button" class="tt-btn" data-del style="min-height:30px;padding:0 10px" aria-label="Delete question">Delete</button></span></div>'+
+   '<label class="tt-f"><span>'+(q.t==='fib'?'Question (type ____ where the blank goes)':'Question')+'</span><textarea data-k="q" style="min-height:60px">'+esc(q.q)+'</textarea></label>';
+  if(q.t==='mcq')h+='<div class="tt-grid">'+q.o.map(function(o,j){return '<label class="tt-f"><span>Option '+LN[j]+'</span><input data-o="'+j+'" value="'+esc(o)+'"></label>'}).join('')+'</div><label class="tt-f" style="max-width:240px"><span>Correct answer</span><select data-k="a">'+TT.opts(LN.split('').map(function(l,j){return [j,l]}),q.a)+'</select></label>';
+  else if(q.t==='tf')h+='<label class="tt-f" style="max-width:240px"><span>Correct answer</span><select data-k="a">'+TT.opts([[1,'True'],[0,'False']],q.a)+'</select></label>';
+  else h+='<label class="tt-f"><span>Answer (for your answer key)</span>'+(q.t==='short'?'<textarea data-k="a" style="min-height:60px">'+esc(q.a)+'</textarea>':'<input data-k="a" value="'+esc(q.a)+'">')+'</label>';
+  return h+'</div>'}).join('')||'<p class="tt-note">No questions yet. Add one with the buttons above.</p>';sum()}
+function sum(){var m=st.qs.reduce(function(s,q){return s+(TT.num(q.m)||0)},0);$('sum').innerHTML='<div><b>'+st.qs.length+'</b><span>Questions</span></div><div><b>'+m+'</b><span>Total marks</span></div>'}
+document.querySelector('[data-add]').parentNode.onclick=function(e){var t=e.target.dataset.add;if(!t)return;st.qs.push(mk(t));save();render()};
+$('qs').oninput=function(e){var t=e.target,card=t.closest('[data-i]');if(!card)return;var q=st.qs[+card.dataset.i];if(t.dataset.k)q[t.dataset.k]=t.dataset.k==='a'&&(q.t==='mcq'||q.t==='tf')?+t.value:t.value;else if(t.dataset.o!=null)q.o[+t.dataset.o]=t.value;save();if(t.dataset.k==='m')sum()};
+$('qs').onchange=function(e){var t=e.target,card=t.closest('[data-i]');if(card&&t.tagName==='SELECT'){st.qs[+card.dataset.i].a=+t.value;save()}};
+$('qs').onclick=function(e){var card=e.target.closest('[data-i]');if(!card)return;var i=+card.dataset.i;if(e.target.hasAttribute('data-del')){st.qs.splice(i,1)}else if(e.target.hasAttribute('data-up')&&i>0){var x=st.qs[i];st.qs[i]=st.qs[i-1];st.qs[i-1]=x}else return;save();render()};
+F.forEach(function(i){$(i).oninput=save});
+$('shuf').onclick=function(){st.qs=TT.shuffle(st.qs);save();render()};
+$('clr').onclick=function(){if(confirm('Delete all questions and start a new paper?')){st.qs=[];F.forEach(function(i){$(i).value='';st[i]=''});save();render()}};
+function head(){var m=st.qs.reduce(function(s,q){return s+(TT.num(q.m)||0)},0);return '<div style="text-align:center;border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:10px"><div style="font-size:22px;font-weight:700">'+esc($('sch').value)+'</div><div style="font-size:17px">'+esc($('ttl').value||'Worksheet')+'</div></div><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px"><span>Class: '+esc($('cls').value)+'</span><span>Subject: '+esc($('sub').value)+(($('top').value)?' ('+esc($('top').value)+')':'')+'</span><span>Time: '+esc($('tim').value)+'</span><span>Marks: '+m+'</span></div>'+(arguments[0]?'':'<div style="margin-bottom:12px">Name: ______________________ &nbsp; Roll no.: ________ &nbsp; Date: __________</div>')}
+function paper(key){return '<div style="font:15px/1.5 Arial,sans-serif;padding:16px;color:#111">'+head(key)+(key?'<div style="font-weight:700;margin-bottom:8px">ANSWER KEY</div>':'')+st.qs.map(function(q,i){var h='<div style="margin:0 0 14px;page-break-inside:avoid"><div><b>'+(i+1)+'.</b> '+esc(q.q).replace(/_{2,}/g,'__________')+' <span style="float:right">['+esc(q.m)+']</span></div>';
+  if(q.t==='mcq')h+=q.o.map(function(o,j){return '<div style="margin-left:22px'+(key&&q.a===j?';font-weight:700':'')+'">('+LN[j].toLowerCase()+') '+esc(o)+'</div>'}).join('');
+  if(q.t==='tf'&&!key)h+='<div style="margin-left:22px">True / False</div>';
+  if(q.t==='short'&&!key)h+='<div style="margin:6px 0 0 22px;border-bottom:1px solid #888;height:22px"></div><div style="margin:6px 0 0 22px;border-bottom:1px solid #888;height:22px"></div>';
+  if(key)h+='<div style="margin-left:22px;color:#0a6b2d"><b>Answer:</b> '+esc(q.t==='mcq'?LN[q.a]+') '+q.o[q.a]:q.t==='tf'?(q.a?'True':'False'):q.a)+'</div>';return h+'</div>'}).join('')+'</div>'}
+function need(){if(!st.qs.length){alert('Add at least one question first.');return false}return true}
+$('prt').onclick=function(){if(need())TT.print('Worksheet','',paper(false),'size:A4;margin:12mm')};
+$('prtk').onclick=function(){if(need())TT.print('Answer key','',paper(true),'size:A4;margin:12mm')};
+$('doc').onclick=function(){if(!need())return;var b=[{h:$('sch').value||'Worksheet',sz:32},{p:($('ttl').value||'')+'   Class: '+$('cls').value+'   Subject: '+$('sub').value+'   Time: '+$('tim').value}];
+  st.qs.forEach(function(q,i){b.push({p:(i+1)+'. '+q.q+'  ['+q.m+']',b:true});if(q.t==='mcq')q.o.forEach(function(o,j){b.push({p:'     ('+LN[j].toLowerCase()+') '+o})});if(q.t==='tf')b.push({p:'     True / False'});if(q.t==='short')b.push({p:'     ______________________________________________'})});
+  b.push({h:'Answer key'});st.qs.forEach(function(q,i){b.push({p:(i+1)+'. '+(q.t==='mcq'?LN[q.a]+') '+q.o[q.a]:q.t==='tf'?(q.a?'True':'False'):q.a)})});S.download(TT.docx(b),'worksheet-'+S.slug($('top').value||$('ttl').value||'paper')+'.docx')};
+render();

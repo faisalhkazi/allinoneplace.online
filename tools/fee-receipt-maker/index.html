@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fee Receipt Maker: Printable School Fee Receipts | All in One Place</title>
+<meta name="description" content="Make professional school fee receipts with receipt numbers, fee heads, amounts, payment mode and amount in words. Print or save as PDF. Free.">
+<link rel="canonical" href="https://allinoneplace.online/tools/fee-receipt-maker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Fee Receipt Maker: Printable School Fee Receipts | All in One Place">
+<meta property="og:description" content="Make professional school fee receipts with receipt numbers, fee heads, amounts, payment mode and amount in words. Print or save as PDF. Free.">
+<meta property="og:url" content="https://allinoneplace.online/tools/fee-receipt-maker/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/tt.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fee Receipt Maker", "url": "https://allinoneplace.online/tools/fee-receipt-maker/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the receipt number automatic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It continues from your last receipt on this device. You can change it at any time."}}, {"@type": "Question", "name": "Does it write the amount in words?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in Indian numbering (lakh and crore), for example \"Rupees Twelve Thousand Five Hundred Only\"."}}, {"@type": "Question", "name": "Is this a legal receipt?", "acceptedAnswer": {"@type": "Answer", "text": "It is a printable template. Check with your school or trust about any stamp, signature or registration number you must include."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Fee Receipt Maker","item":"https://allinoneplace.online/tools/fee-receipt-maker/"}]}</script>
+</head>
+<body class="ds" data-page="fee-receipt-maker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Fee Receipt Maker</li></ol>
+<h1>Fee Receipt Maker</h1>
+<p>Create a clean fee receipt in seconds: receipt number, student, fee heads, payment mode, total and amount in words. Print it or save it as PDF.</p>
+<h2>How to use it</h2>
+<ol><li>Enter the school name and upload your logo.</li><li>Add the student name, class and the date.</li><li>Add fee heads and amounts, for example Tuition, Exam and Transport.</li><li>Choose the payment mode.</li><li>Print the receipt. The receipt number goes up by one each time you save.</li></ol>
+<h2>1. School</h2>
+<div class="tt-grid">
+<label class="tt-f"><span>School name</span><input id="sch" placeholder="Your school"></label>
+<label class="tt-f"><span>Address and phone (shown under the name)</span><input id="adr" placeholder="Address, phone"></label>
+</div>
+<div id="logo"></div>
+<h2>2. Receipt details</h2>
+<div class="tt-grid3">
+<label class="tt-f"><span>Receipt number</span><input id="no" value="1" inputmode="numeric"></label>
+<label class="tt-f"><span>Date</span><input type="date" id="dt"></label>
+<label class="tt-f"><span>Payment mode</span><select id="mode"><option>Cash</option><option>UPI</option><option>Cheque</option><option>Bank transfer</option><option>Card</option><option>Online</option></select></label>
+<label class="tt-f"><span>Student name</span><input id="stu"></label>
+<label class="tt-f"><span>Class and section</span><input id="cls"></label>
+<label class="tt-f"><span>Admission or roll number</span><input id="adm"></label>
+<label class="tt-f"><span>Parent or guardian</span><input id="par"></label>
+<label class="tt-f"><span>Period or term</span><input id="per" placeholder="e.g. April to June 2026"></label>
+<label class="tt-f"><span>Reference (cheque or transaction no.)</span><input id="ref"></label>
+</div>
+<h2>3. Fee heads</h2>
+<div class="tt-tw"><table class="tt-t" id="tbl"></table></div>
+<div class="tt-btns"><button class="tt-btn" id="add">Add fee head</button><span style="flex:1"></span><strong id="tot">Total: 0</strong></div>
+<div class="tt-btns"><button class="tt-btn pri" id="prt">Print receipt (2 copies)</button><button class="tt-btn" id="nxt">Save and start next receipt</button><span class="tt-note" id="msg" role="status"></span></div>
+<h3>Preview</h3><div class="tt-sheet"><div id="pv"></div></div>
+
+<p class="tt-priv"><strong>Privacy:</strong> everything runs in your browser. Student names and marks are never uploaded. They are saved only on this device, so download or print your work before clearing your browser data.</p>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>Is the receipt number automatic?</summary><p>Yes. It continues from your last receipt on this device. You can change it at any time.</p></details><details><summary>Does it write the amount in words?</summary><p>Yes, in Indian numbering (lakh and crore), for example "Rupees Twelve Thousand Five Hundred Only".</p></details><details><summary>Is this a legal receipt?</summary><p>It is a printable template. Check with your school or trust about any stamp, signature or registration number you must include.</p></details></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var S=window.AOPSchool,TT=window.TT,$=TT.$,esc=TT.esc;
+
+var meta=TT.load('aop-fee-meta',{}),heads=TT.load('aop-fee-heads',[{n:'Tuition fee',a:''},{n:'Exam fee',a:''}]),logo='';
+['sch','adr','no','mode'].forEach(function(i){if(meta[i])$(i).value=meta[i]});$('dt').value=TT.todayISO();
+function saveMeta(){TT.save('aop-fee-meta',{sch:$('sch').value,adr:$('adr').value,no:$('no').value,mode:$('mode').value});TT.save('aop-fee-heads',heads)}
+function inr(n){var s=(Math.round(n*100)/100).toFixed(2).split('.'),x=s[0],l=x.slice(-3),r=x.slice(0,-3);if(r)l=r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+l;return l+(s[1]==='00'?'':'.'+s[1])}
+function words(n){n=Math.floor(n);if(!n)return 'Zero';var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}function three(x){return (x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'')}
+  var o=[],cr=Math.floor(n/1e7);n%=1e7;var lk=Math.floor(n/1e5);n%=1e5;var th=Math.floor(n/1e3);n%=1e3;
+  if(cr)o.push(three(cr)+' Crore');if(lk)o.push(two(lk)+' Lakh');if(th)o.push(two(th)+' Thousand');if(n)o.push(three(n));return o.join(' ')}
+function amtWords(t){var r=Math.floor(t),p=Math.round((t-r)*100);return 'Rupees '+words(r)+(p?' and '+words(p)+' Paise':'')+' Only'}
+function total(){return heads.reduce(function(s,h){return s+(TT.num(h.a)||0)},0)}
+function rows(){return heads.filter(function(h){return h.n||h.a})}
+function rec(copy){var t=total(),fld=function(l,v){return '<td style="padding:3px 6px"><b>'+l+':</b> '+esc(v||'')+'</td>'};
+  return '<div style="width:720px;margin:0 auto 20px;border:2px solid #222;padding:16px;font:14px Arial,sans-serif;color:#111;background:#fff;box-sizing:border-box">'+
+  '<div style="display:flex;gap:14px;align-items:center;border-bottom:2px solid #222;padding-bottom:10px">'+(logo?'<img src="'+logo+'" style="height:64px;max-width:120px;object-fit:contain">':'')+'<div style="flex:1;text-align:center"><div style="font-size:22px;font-weight:700">'+esc($('sch').value||'School Name')+'</div><div style="font-size:12px">'+esc($('adr').value)+'</div></div></div>'+
+  '<div style="display:flex;justify-content:space-between;margin:8px 0;font-weight:700"><span>FEE RECEIPT'+(copy?' ('+copy+')':'')+'</span><span>No. '+esc($('no').value)+'</span><span>Date: '+esc(TT.fmtDate($('dt').value))+'</span></div>'+
+  '<table style="width:100%;border-collapse:collapse"><tr>'+fld('Student',$('stu').value)+fld('Class',$('cls').value)+'</tr><tr>'+fld('Admission no.',$('adm').value)+fld('Parent',$('par').value)+'</tr><tr>'+fld('Period',$('per').value)+fld('Mode',$('mode').value+($('ref').value?' ('+$('ref').value+')':''))+'</tr></table>'+
+  '<table style="width:100%;border-collapse:collapse;margin-top:8px"><tr><th style="border:1px solid #222;padding:5px;text-align:left">Particulars</th><th style="border:1px solid #222;padding:5px;text-align:right;width:140px">Amount (Rs.)</th></tr>'+
+  rows().map(function(h){return '<tr><td style="border:1px solid #222;padding:5px">'+esc(h.n)+'</td><td style="border:1px solid #222;padding:5px;text-align:right">'+(TT.num(h.a)==null?'':inr(TT.num(h.a)))+'</td></tr>'}).join('')+
+  '<tr><td style="border:1px solid #222;padding:5px;text-align:right"><b>Total</b></td><td style="border:1px solid #222;padding:5px;text-align:right"><b>'+inr(t)+'</b></td></tr></table>'+
+  '<div style="margin-top:8px"><b>Amount in words:</b> '+esc(amtWords(t))+'</div>'+
+  '<div style="display:flex;justify-content:space-between;margin-top:34px"><span>Parent signature</span><span>Received by / Accountant</span></div></div>'}
+function tbl(){$('tbl').innerHTML='<tr><th>Fee head</th><th style="width:160px">Amount</th><th></th></tr>'+heads.map(function(h,i){return '<tr><td><input data-k="n" data-i="'+i+'" value="'+esc(h.n)+'" aria-label="Fee head"></td><td><input data-k="a" data-i="'+i+'" value="'+esc(h.a)+'" inputmode="decimal" aria-label="Amount"></td><td><button type="button" class="tt-btn" data-d="'+i+'" style="min-height:30px;padding:0 10px" aria-label="Remove">x</button></td></tr>'}).join('')}
+function pv(){var t=total();$('tot').textContent='Total: Rs. '+inr(t);$('pv').innerHTML=rec('')}
+$('tbl').oninput=function(e){var t=e.target;if(t.dataset.i==null)return;heads[+t.dataset.i][t.dataset.k]=t.value;saveMeta();pv()};
+$('tbl').onclick=function(e){var d=e.target.dataset.d;if(d==null)return;heads.splice(+d,1);saveMeta();tbl();pv()};
+$('add').onclick=function(){heads.push({n:'',a:''});tbl();pv()};
+['sch','adr','no','dt','mode','stu','cls','adm','par','per','ref'].forEach(function(i){$(i).oninput=$(i).onchange=function(){saveMeta();pv()}});
+$('prt').onclick=function(){if(!(total()>0)){$('msg').textContent='Enter at least one amount first.';return}TT.print('Fee receipt '+$('no').value,'',rec('Parent copy')+rec('School copy'),'size:A4;margin:10mm');$('msg').textContent=''};
+$('nxt').onclick=function(){var n=parseInt($('no').value,10);$('no').value=isNaN(n)?1:n+1;['stu','cls','adm','par','ref'].forEach(function(i){$(i).value=''});heads.forEach(function(h){h.a=''});saveMeta();tbl();pv();$('msg').textContent='Ready for receipt '+$('no').value+'.'};
+TT.logoBox('logo',function(u){logo=u;pv()});tbl();pv();
+
+});</script>
+</body>
+</html>

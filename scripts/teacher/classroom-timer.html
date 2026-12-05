@@ -1,0 +1,26 @@
+<div class="tt-seg" id="mode"><button class="on" data-m="down">Countdown</button><button data-m="up">Stopwatch</button></div>
+<div id="stage" class="tt-sheet" style="margin-top:14px;text-align:center;padding:36px 10px;background:#0b1530;color:#fff">
+<div id="disp" style="font-size:clamp(56px,16vw,180px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1" role="timer" aria-live="off">05:00</div>
+<div id="state" style="min-height:1.5em;font-size:20px"></div></div>
+<div id="presets" class="tt-btns"></div>
+<div class="tt-grid3" id="custom"><label class="tt-f"><span>Minutes</span><input type="number" id="mm" min="0" max="600" value="5"></label><label class="tt-f"><span>Seconds</span><input type="number" id="ss" min="0" max="59" value="0"></label></div>
+<div class="tt-btns"><button class="tt-btn pri" id="go">Start</button><button class="tt-btn" id="rs">Reset</button><button class="tt-btn" id="fs">Full screen</button><label class="tt-chk" style="margin:0"><input type="checkbox" id="snd" checked> Sound at the end</label><button class="tt-btn" id="tst">Test sound</button></div>
+<!--SCRIPT-->
+var mode='down',total=300000,end=0,left=300000,run=false,t0=0,acc=0,timer=null,fin=false;
+var P=[1,2,5,10,15,30,45];$('presets').innerHTML=P.map(function(m){return '<button class="tt-btn" data-p="'+m+'">'+m+' min</button>'}).join('');
+function fmt(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+TT.pad(m):TT.pad(m+h*0))+':'+TT.pad(x)}
+function showUp(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+TT.pad(m):TT.pad(m))+':'+TT.pad(s%60)}
+function draw(){$('disp').textContent=mode==='down'?fmt(left):showUp(acc+(run?Date.now()-t0:0))}
+function beep(){try{var C=window.AudioContext||window.webkitAudioContext,a=new C(),n=0;(function b(){if(n++>=3)return;var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(a.destination);o.start();setTimeout(function(){o.stop();setTimeout(b,200)},350)})()}catch(e){}}
+function tick(){if(mode==='down'){left=end-Date.now();if(left<=0){left=0;stop();fin=true;$('state').textContent='Time is up!';$('stage').style.background='#8a1c1c';if($('snd').checked)beep()}}draw()}
+function start(){if(run)return;if(mode==='down'){if(left<=0)setTime();end=Date.now()+left}t0=Date.now();run=true;fin=false;$('stage').style.background='#0b1530';$('state').textContent='Running';$('go').textContent='Pause';timer=setInterval(tick,200)}
+function stop(){if(!run)return;run=false;clearInterval(timer);if(mode==='up')acc+=Date.now()-t0;$('go').textContent='Start';if(!fin)$('state').textContent='Paused'}
+function setTime(){total=((+$('mm').value||0)*60+(+$('ss').value||0))*1000;left=total}
+$('go').onclick=function(){run?stop():start()};
+$('rs').onclick=function(){stop();acc=0;fin=false;$('stage').style.background='#0b1530';$('state').textContent='';if(mode==='down')setTime();draw()};
+$('presets').onclick=function(e){var m=e.target.dataset.p;if(!m)return;stop();$('mm').value=m;$('ss').value=0;fin=false;$('stage').style.background='#0b1530';$('state').textContent='';setTime();draw()};
+$('mm').oninput=$('ss').oninput=function(){if(!run&&mode==='down'){setTime();draw()}};
+$('mode').onclick=function(e){var m=e.target.dataset.m;if(!m||m===mode)return;stop();mode=m;acc=0;fin=false;$('stage').style.background='#0b1530';$('state').textContent='';[].forEach.call($('mode').children,function(b){b.className=b.dataset.m===m?'on':''});$('presets').hidden=$('custom').hidden=m==='up';if(m==='down')setTime();draw()};
+$('fs').onclick=function(){var s=$('stage');(s.requestFullscreen||s.webkitRequestFullscreen||function(){}).call(s)};
+$('tst').onclick=beep;
+setTime();draw();

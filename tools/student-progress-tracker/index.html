@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Student Progress Tracker: Record Marks Across Tests | All in One Place</title>
+<meta name="description" content="Record test marks for every student across the year, see averages, improvement and who needs help, and download or print a progress sheet. Free.">
+<link rel="canonical" href="https://allinoneplace.online/tools/student-progress-tracker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Student Progress Tracker: Record Marks Across Tests | All in One Place">
+<meta property="og:description" content="Record test marks for every student across the year, see averages, improvement and who needs help, and download or print a progress sheet. Free.">
+<meta property="og:url" content="https://allinoneplace.online/tools/student-progress-tracker/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/tt.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Student Progress Tracker", "url": "https://allinoneplace.online/tools/student-progress-tracker/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is the data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only on this device. Download the CSV regularly as your backup."}}, {"@type": "Question", "name": "How is \"needs help\" decided?", "acceptedAnswer": {"@type": "Answer", "text": "A student is flagged when their latest percentage is below the cut-off you set, or when it dropped by 10 points or more."}}, {"@type": "Question", "name": "Can I print one student for a parent meeting?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose the student and press Print student sheet."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Student Progress Tracker","item":"https://allinoneplace.online/tools/student-progress-tracker/"}]}</script>
+</head>
+<body class="ds" data-page="student-progress-tracker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Student Progress Tracker</li></ol>
+<h1>Student Progress Tracker</h1>
+<p>Record each test for each student and see averages, trends and who needs extra help. Useful for parent meetings and report planning.</p>
+<h2>How to use it</h2>
+<ol><li>Add your class list.</li><li>Add a test with a name and maximum marks.</li><li>Enter each student's marks for that test.</li><li>See average, best and latest percentage, and the change since the last test.</li><li>Download the tracker as CSV or print a single student's progress sheet.</li></ol>
+<h2>1. Your class</h2>
+<div id="ros"></div>
+<h2>2. Tests</h2>
+<div class="tt-grid3">
+<label class="tt-f"><span>Test name</span><input id="tn" placeholder="e.g. Unit Test 1"></label>
+<label class="tt-f"><span>Maximum marks</span><input type="number" id="tm" value="25" min="1"></label>
+<label class="tt-f"><span>Subject (optional)</span><input id="ts"></label>
+</div>
+<div class="tt-btns"><button class="tt-btn pri" id="addT">Add test</button><label class="tt-f" style="margin:0"><span style="display:inline;margin-right:8px">Needs help below</span><input type="number" id="cut" value="40" min="0" max="100" style="width:80px;display:inline-block"> %</label></div>
+<h2>3. Marks and progress</h2>
+<p class="tt-note">Type marks in each test column. Leave empty if the student did not write the test. The last columns show the average, the latest score and the change since the previous test.</p>
+<div class="tt-tw"><table class="tt-t" id="tbl"></table></div>
+<div class="tt-stats" id="sum"></div>
+<div class="tt-btns"><button class="tt-btn pri" id="csv">Download CSV</button><button class="tt-btn" id="prt">Print class sheet</button></div>
+<h3>One student's progress sheet</h3>
+<div class="tt-btns"><label class="tt-f" style="margin:0;min-width:240px"><span>Student</span><select id="one"></select></label><button class="tt-btn" id="prt1">Print student sheet</button></div>
+
+<p class="tt-priv"><strong>Privacy:</strong> everything runs in your browser. Student names and marks are never uploaded. They are saved only on this device, so download or print your work before clearing your browser data.</p>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>Where is the data stored?</summary><p>Only on this device. Download the CSV regularly as your backup.</p></details><details><summary>How is "needs help" decided?</summary><p>A student is flagged when their latest percentage is below the cut-off you set, or when it dropped by 10 points or more.</p></details><details><summary>Can I print one student for a parent meeting?</summary><p>Yes. Choose the student and press Print student sheet.</p></details></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var S=window.AOPSchool,TT=window.TT,$=TT.$,esc=TT.esc;
+
+var KEY='aop-prog-v1',st=TT.load(KEY,{tests:[],marks:{}}),names=[];$('cut').value=st.cut==null?40:st.cut;
+function save(){st.cut=$('cut').value;TT.save(KEY,st)}
+function pct(n,t){var v=TT.num((st.marks[n]||{})[t.id]);return v==null?null:v*100/t.max}
+function info(n){var ps=st.tests.map(function(t){return pct(n,t)}).filter(function(x){return x!=null}),avg=ps.length?ps.reduce(function(a,b){return a+b},0)/ps.length:null,last=ps.length?ps[ps.length-1]:null,chg=ps.length>1?ps[ps.length-1]-ps[ps.length-2]:null,cut=TT.num($('cut').value);if(cut==null)cut=40;
+  return{avg:avg,last:last,chg:chg,help:last!=null&&(last<cut||(chg!=null&&chg<=-10))}}
+function render(){var h='<tr><th>#</th><th>Student</th>'+st.tests.map(function(t,i){return '<th>'+esc(t.n)+(t.s?' ('+esc(t.s)+')':'')+'<br><span class="tt-note">/ '+t.max+'</span> <button type="button" class="tt-btn" data-x="'+i+'" style="min-height:22px;padding:0 8px;font-size:12px" aria-label="Remove test '+esc(t.n)+'">remove</button></th>'}).join('')+'<th>Average</th><th>Latest</th><th>Change</th><th>Status</th></tr>';
+  names.forEach(function(n,k){var m=st.marks[n]||{};h+='<tr><td>'+(k+1)+'</td><td style="white-space:nowrap">'+esc(n)+'</td>'+st.tests.map(function(t){var v=m[t.id]==null?'':m[t.id],x=TT.num(v);return '<td><input data-n="'+k+'" data-t="'+t.id+'" value="'+esc(v)+'" inputmode="decimal" aria-label="'+esc(n+' '+t.n)+'"'+(x!=null&&(x<0||x>t.max)?' style="border-color:#e5484d"':'')+'></td>'}).join('')+'<td class="o"></td><td class="o"></td><td class="o"></td><td class="o"></td></tr>'});
+  if(!names.length)h+='<tr><td colspan="'+(st.tests.length+6)+'" class="tt-note" style="padding:14px">Add your class list above to start.</td></tr>';$('tbl').innerHTML=h;
+  $('one').innerHTML=TT.opts(names.map(function(n,i){return [i,n]}));out()}
+function out(){var trs=$('tbl').querySelectorAll('tr'),help=0,avgs=[];names.forEach(function(n,k){var r=trs[k+1];if(!r)return;var o=r.querySelectorAll('.o'),i=info(n);o[0].textContent=i.avg==null?'-':i.avg.toFixed(1)+'%';o[1].textContent=i.last==null?'-':i.last.toFixed(1)+'%';o[2].textContent=i.chg==null?'-':(i.chg>0?'+':'')+i.chg.toFixed(1);o[2].className='o '+(i.chg>0?'tt-ok':i.chg<0?'tt-err':'');o[3].textContent=i.last==null?'-':i.help?'Needs help':'On track';o[3].className='o '+(i.help?'tt-err':'tt-ok');if(i.help)help++;if(i.avg!=null)avgs.push(i.avg)});
+  $('sum').innerHTML='<div><b>'+names.length+'</b><span>Students</span></div><div><b>'+st.tests.length+'</b><span>Tests</span></div><div><b>'+(avgs.length?(avgs.reduce(function(a,b){return a+b},0)/avgs.length).toFixed(1)+'%':'-')+'</b><span>Class average</span></div><div><b>'+help+'</b><span>Need help</span></div>'}
+$('tbl').oninput=function(e){var t=e.target;if(t.dataset.n==null)return;var n=names[+t.dataset.n];(st.marks[n]=st.marks[n]||{})[t.dataset.t]=t.value;var x=TT.num(t.value),tt=st.tests.filter(function(a){return a.id===t.dataset.t})[0];t.style.borderColor=x!=null&&(x<0||x>tt.max)?'#e5484d':'';save();out()};
+$('tbl').onclick=function(e){var x=e.target.dataset.x;if(x==null)return;if(!confirm('Remove this test and its marks?'))return;var t=st.tests.splice(+x,1)[0];Object.keys(st.marks).forEach(function(n){delete st.marks[n][t.id]});save();render()};
+$('addT').onclick=function(){var n=$('tn').value.trim(),m=TT.num($('tm').value);if(!n||!m||m<=0){alert('Give the test a name and a maximum mark.');return}st.tests.push({id:TT.uid(),n:n,max:m,s:$('ts').value.trim()});$('tn').value='';save();render()};
+$('cut').oninput=function(){save();out()};
+function grid(){var g=[['Student'].concat(st.tests.map(function(t){return t.n+(t.s?' ('+t.s+')':'')+' /'+t.max}),['Average %','Latest %','Change','Status'])];names.forEach(function(n){var m=st.marks[n]||{},i=info(n);g.push([n].concat(st.tests.map(function(t){return m[t.id]==null?'':m[t.id]}),[i.avg==null?'':i.avg.toFixed(1),i.last==null?'':i.last.toFixed(1),i.chg==null?'':i.chg.toFixed(1),i.last==null?'':i.help?'Needs help':'On track']))});return g}
+function tableHtml(g){return '<table style="border-collapse:collapse;width:100%">'+g.map(function(r,i){return '<tr>'+r.map(function(c){return '<'+(i?'td':'th')+' style="border:1px solid #444;padding:4px;text-align:left">'+esc(c)+'</'+(i?'td':'th')+'>'}).join('')+'</tr>'}).join('')+'</table>'}
+$('csv').onclick=function(){TT.csv(grid(),'progress-tracker.csv')};
+$('prt').onclick=function(){TT.print('Class progress','','<div style="font:13px Arial;padding:14px"><h2>Class progress</h2>'+tableHtml(grid())+'</div>','size:A4 landscape;margin:8mm')};
+$('prt1').onclick=function(){var n=names[+$('one').value];if(!n)return;var m=st.marks[n]||{},i=info(n),rows=[['Test','Marks','Out of','Percent']];st.tests.forEach(function(t){var p=pct(n,t);rows.push([t.n+(t.s?' ('+t.s+')':''),m[t.id]==null?'-':m[t.id],t.max,p==null?'-':p.toFixed(1)+'%'])});
+  var bars=st.tests.map(function(t){var p=pct(n,t);return '<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><div style="width:150px">'+esc(t.n)+'</div><div style="flex:1;background:#eee;height:16px;border-radius:8px"><div style="width:'+(p==null?0:Math.min(100,p))+'%;background:#2f6fe0;height:16px;border-radius:8px"></div></div><div style="width:50px;text-align:right">'+(p==null?'-':p.toFixed(0)+'%')+'</div></div>'}).join('');
+  TT.print('Progress '+n,'','<div style="font:14px Arial;padding:20px"><h2 style="margin:0">Progress sheet: '+esc(n)+'</h2><p>Average: <b>'+(i.avg==null?'-':i.avg.toFixed(1)+'%')+'</b> &nbsp; Latest: <b>'+(i.last==null?'-':i.last.toFixed(1)+'%')+'</b>'+(i.chg==null?'':' &nbsp; Change: <b>'+(i.chg>0?'+':'')+i.chg.toFixed(1)+' points</b>')+'</p>'+tableHtml(rows)+'<h3>Progress by test</h3>'+bars+'<p style="margin-top:30px">Teacher comment: ______________________________________________</p></div>','size:A4;margin:12mm')};
+TT.rosterBox('ros',function(n){names=n;render()});
+
+});</script>
+</body>
+</html>

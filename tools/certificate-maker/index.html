@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Certificate Maker: Certificates for the Whole Class | All in One Place</title>
+<meta name="description" content="Make certificates of achievement, participation or merit for one student or the whole class. Add your school logo, pick a design and print or download PDFs. Free.">
+<link rel="canonical" href="https://allinoneplace.online/tools/certificate-maker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Certificate Maker: Certificates for the Whole Class | All in One Place">
+<meta property="og:description" content="Make certificates of achievement, participation or merit for one student or the whole class. Add your school logo, pick a design and print or download PDFs. Free.">
+<meta property="og:url" content="https://allinoneplace.online/tools/certificate-maker/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/tt.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Certificate Maker", "url": "https://allinoneplace.online/tools/certificate-maker/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I put my school logo on it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Upload it from your computer. It is used only in your browser."}}, {"@type": "Question", "name": "Can each student have a different achievement?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fill the Achievement column for each student, or leave it empty to use the common wording."}}, {"@type": "Question", "name": "What paper size?", "acceptedAnswer": {"@type": "Answer", "text": "A4 landscape."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Certificate Maker","item":"https://allinoneplace.online/tools/certificate-maker/"}]}</script>
+</head>
+<body class="ds" data-page="certificate-maker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Certificate Maker</li></ol>
+<h1>Certificate Maker</h1>
+<p>Create certificates for a whole class at once. Add your logo and school name, write the wording, choose a design and print or save separate PDFs.</p>
+<h2>How to use it</h2>
+<ol><li>Add the school name and upload your logo.</li><li>Choose the certificate type and edit the wording if you like.</li><li>Add your class list. Add a reason or position for each student if needed.</li><li>Pick a design and colour.</li><li>Print all certificates, or download one PDF per student in a ZIP.</li></ol>
+<h2>1. School and wording</h2>
+<div class="tt-grid">
+<label class="tt-f"><span>School name</span><input id="sch" placeholder="Your school"></label>
+<label class="tt-f"><span>Certificate type</span><select id="typ"><option>Certificate of Achievement</option><option>Certificate of Participation</option><option>Certificate of Merit</option><option>Certificate of Excellence</option><option>Certificate of Appreciation</option><option>Certificate of Completion</option><option>Best Attendance Award</option></select></label>
+<label class="tt-f"><span>Opening line</span><input id="pre" value="This certificate is proudly presented to"></label>
+<label class="tt-f"><span>Wording under the name</span><input id="txt" value="for outstanding effort and dedication during the academic year"></label>
+<label class="tt-f"><span>Date</span><input type="date" id="dt"></label>
+<label class="tt-f"><span>Signature labels (two, separated by a comma)</span><input id="sig" value="Class Teacher, Principal"></label>
+</div>
+<div id="logo"></div>
+<h2>2. Students</h2>
+<div id="ros"></div>
+<p class="tt-note">Optional: add a line for a particular student, such as "First position in Science". It replaces the common wording for that student.</p>
+<div class="tt-tw"><table class="tt-t" id="tbl"></table></div>
+<h2>3. Design</h2>
+<div class="tt-grid3">
+<label class="tt-f"><span>Style</span><select id="sty"><option value="classic">Classic border</option><option value="modern">Modern band</option><option value="royal">Royal double border</option></select></label>
+<label class="tt-f"><span>Colour</span><select id="col"></select></label>
+<label class="tt-f"><span>Font</span><select id="fnt"></select></label>
+</div>
+<div class="tt-sheet" style="margin-top:14px"><div id="pv"></div></div>
+<div class="tt-btns"><button class="tt-btn pri" id="prt">Print all certificates</button><button class="tt-btn" id="zip">Download PDFs (ZIP)</button><span class="tt-note" id="msg" role="status"></span></div>
+
+<p class="tt-priv"><strong>Privacy:</strong> everything runs in your browser. Student names and marks are never uploaded. They are saved only on this device, so download or print your work before clearing your browser data.</p>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>Can I put my school logo on it?</summary><p>Yes. Upload it from your computer. It is used only in your browser.</p></details><details><summary>Can each student have a different achievement?</summary><p>Yes. Fill the Achievement column for each student, or leave it empty to use the common wording.</p></details><details><summary>What paper size?</summary><p>A4 landscape.</p></details></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var S=window.AOPSchool,TT=window.TT,$=TT.$,esc=TT.esc;
+
+var names=[],extra=TT.load('aop-cert-extra',{}),logo='';
+$('col').innerHTML=TT.opts(S.COLORS.map(function(c){return [c[1],c[0]]}));$('fnt').innerHTML=TT.opts(S.FONTS.map(function(f){return [f.css,f.n]}));
+$('dt').value=TT.todayISO();
+var meta=TT.load('aop-cert-meta',{});['sch','typ','pre','txt','sig','sty','col','fnt'].forEach(function(i){if(meta[i])$(i).value=meta[i]});
+function saveMeta(){var m={};['sch','typ','pre','txt','sig','sty','col','fnt'].forEach(function(i){m[i]=$(i).value});TT.save('aop-cert-meta',m)}
+function cert(name,line){var c=$('col').value,f=$('fnt').value,sg=$('sig').value.split(',').map(function(s){return s.trim()}),sty=$('sty').value,W=1123,H=794;
+  var bd=sty==='classic'?'border:10px solid '+c+';outline:2px solid '+c+';outline-offset:-22px':sty==='royal'?'border:6px double '+c+';box-shadow:inset 0 0 0 14px #fff,inset 0 0 0 18px '+c:'border:0;border-left:70px solid '+c;
+  var logoH=logo?'<img src="'+logo+'" style="height:90px;max-width:220px;object-fit:contain;display:block;margin:0 auto 8px">':'';
+  var sigH=sg.slice(0,2).map(function(s){return '<div style="width:260px;text-align:center"><div style="border-top:2px solid #333;padding-top:6px;font-size:18px">'+esc(s)+'</div></div>'}).join('');
+  return '<div class="cert" style="width:'+W+'px;height:'+H+'px;box-sizing:border-box;background:#fff;color:#222;font-family:'+f+';position:relative;'+bd+';padding:'+(sty==='modern'?'44px 60px 40px 50px':'52px 70px')+';text-align:center;display:flex;flex-direction:column;justify-content:space-between">'+
+   '<div>'+logoH+'<div style="font-size:26px;letter-spacing:2px;text-transform:uppercase;color:'+c+';font-weight:700">'+esc($('sch').value||'Your School')+'</div></div>'+
+   '<div><div style="font-size:50px;font-weight:700;color:'+c+';line-height:1.1">'+esc($('typ').value)+'</div><div style="font-size:21px;margin-top:20px;color:#555">'+esc($('pre').value)+'</div>'+
+   '<div style="font-size:52px;margin:12px auto 8px;display:inline-block;padding:0 40px 6px;border-bottom:3px solid '+c+';font-style:italic">'+esc(name)+'</div>'+
+   '<div style="font-size:23px;max-width:760px;margin:12px auto 0;line-height:1.4">'+esc(line||$('txt').value)+'</div></div>'+
+   '<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="width:260px;font-size:17px;text-align:left">Date: '+esc(TT.fmtDate($('dt').value))+'</div>'+sigH+'</div></div>'}
+function render(){var n=names[0]||'Student Name';$('pv').innerHTML='<div style="zoom:.62;overflow:hidden">'+cert(n,extra[names[0]])+'</div>';
+  $('tbl').innerHTML='<tr><th>#</th><th>Student</th><th>Achievement line (optional)</th></tr>'+names.map(function(n,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(n)+'</td><td><input data-n="'+i+'" value="'+esc(extra[n]||'')+'" aria-label="Achievement for '+esc(n)+'"></td></tr>'}).join('')}
+$('tbl').oninput=function(e){var i=e.target.dataset.n;if(i==null)return;if(e.target.value)extra[names[+i]]=e.target.value;else delete extra[names[+i]];TT.save('aop-cert-extra',extra);if(+i===0)render2()};
+function render2(){$('pv').innerHTML='<div style="zoom:.62;overflow:hidden">'+cert(names[0]||'Student Name',extra[names[0]])+'</div>'}
+['sch','typ','pre','txt','dt','sig','sty','col','fnt'].forEach(function(i){$(i).oninput=$(i).onchange=function(){saveMeta();render2()}});
+var css='*{box-sizing:border-box}.cert{page-break-after:always}';
+$('prt').onclick=function(){if(!names.length){$('msg').textContent='Add at least one student.';return}TT.print('Certificates',css,names.map(function(n){return cert(n,extra[n])}).join(''),'size:A4 landscape;margin:0');$('msg').textContent='In the print window choose "Save as PDF" or your printer. Set margins to None and scale to 100%.'};
+var busy=false;
+$('zip').onclick=function(){if(!names.length){$('msg').textContent='Add at least one student.';return}if(busy)return;busy=true;var files=[],i=0,used={};
+  (function next(){if(i>=names.length){S.download(S.zip(files,'application/zip'),'certificates.zip');busy=false;$('msg').textContent='Done. '+names.length+' PDFs saved in one ZIP.';return}
+    var n=names[i];$('msg').textContent='Making certificate '+(i+1)+' of '+names.length+'...';
+    S.htmlToJpeg(cert(n,extra[n]),css,1123,794,2).then(function(b){return S.pdfFromJpegs([{jpeg:b,w:2246,h:1588}],841.89,595.28).arrayBuffer()}).then(function(buf){var base=S.slug(n),k=base,c=1;while(used[k])k=base+'-'+(++c);used[k]=1;files.push({name:k+'.pdf',data:new Uint8Array(buf)});i++;setTimeout(next,0)}).catch(function(e){busy=false;$('msg').textContent='Could not make the ZIP: '+e.message+' Use Print instead.'})})()};
+TT.logoBox('logo',function(u){logo=u;render2()});
+TT.rosterBox('ros',function(n){names=n;render()});
+
+});</script>
+</body>
+</html>

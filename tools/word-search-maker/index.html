@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Word Search and Crossword Maker: Printable Puzzles | All in One Place</title>
+<meta name="description" content="Make a word search or crossword puzzle from your own words and clues. Print the puzzle with an answer key. Free, no sign-up.">
+<link rel="canonical" href="https://allinoneplace.online/tools/word-search-maker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Word Search and Crossword Maker: Printable Puzzles | All in One Place">
+<meta property="og:description" content="Make a word search or crossword puzzle from your own words and clues. Print the puzzle with an answer key. Free, no sign-up.">
+<meta property="og:url" content="https://allinoneplace.online/tools/word-search-maker/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/tt.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Search and Crossword Maker", "url": "https://allinoneplace.online/tools/word-search-maker/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many words fit?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the grid size. The tool tells you if a word could not be placed, and you can enlarge the grid."}}, {"@type": "Question", "name": "Can I use Hindi or other languages?", "acceptedAnswer": {"@type": "Answer", "text": "Letters from any language work, but the puzzle looks best with English capitals."}}, {"@type": "Question", "name": "Is there an answer key?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The answer key shows the grid with the hidden words highlighted."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Word Search and Crossword Maker","item":"https://allinoneplace.online/tools/word-search-maker/"}]}</script>
+</head>
+<body class="ds" data-page="word-search-maker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Word Search and Crossword Maker</li></ol>
+<h1>Word Search and Crossword Maker</h1>
+<p>Type a list of words, or words with clues, and get a printable word search or crossword with an answer key. Good for vocabulary, spelling and revision.</p>
+<h2>How to use it</h2>
+<ol><li>Type or paste your words, one per line.</li><li>Choose the grid size and whether words may run backwards or diagonally.</li><li>Press Make puzzle. Press it again for a new layout.</li><li>Print the puzzle, then print the answer key separately.</li></ol>
+<div class="tt-seg" id="mode" style="margin-top:10px"><button class="on" data-m="ws">Word search</button><button data-m="cw">Crossword</button></div>
+<h2>1. Your words</h2>
+<label class="tt-f"><span id="wl">Words, one per line</span><textarea id="words" style="min-height:150px" placeholder="PLANET&#10;ORBIT&#10;GRAVITY"></textarea></label>
+<div class="tt-grid3">
+<label class="tt-f"><span>Puzzle title</span><input id="ttl" placeholder="e.g. Space words"></label>
+<label class="tt-f" id="szw"><span>Grid size</span><select id="sz"><option>10</option><option selected>12</option><option>15</option><option>18</option><option>20</option></select></label>
+<label class="tt-f" id="dirw"><span>Directions</span><select id="dir"><option value="1">Across and down only (easy)</option><option value="2" selected>Also diagonal</option><option value="3">Diagonal and backwards (hard)</option></select></label>
+</div>
+<div class="tt-btns"><button class="tt-btn pri" id="mk">Make puzzle</button><button class="tt-btn" id="prt">Print puzzle</button><button class="tt-btn" id="prtk">Print answer key</button><span class="tt-note" id="msg" role="status"></span></div>
+<div class="tt-sheet"><div id="pv" style="font-family:Arial,sans-serif"></div></div>
+
+<p class="tt-priv"><strong>Privacy:</strong> everything runs in your browser. Student names and marks are never uploaded. They are saved only on this device, so download or print your work before clearing your browser data.</p>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>How many words fit?</summary><p>It depends on the grid size. The tool tells you if a word could not be placed, and you can enlarge the grid.</p></details><details><summary>Can I use Hindi or other languages?</summary><p>Letters from any language work, but the puzzle looks best with English capitals.</p></details><details><summary>Is there an answer key?</summary><p>Yes. The answer key shows the grid with the hidden words highlighted.</p></details></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var S=window.AOPSchool,TT=window.TT,$=TT.$,esc=TT.esc;
+
+var mode='ws',P=null,words0=TT.load('aop-wsw-words','');$('words').value=words0;
+function clean(w){return w.toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function listWS(){var seen={},o=[];$('words').value.split(/\r?\n/).forEach(function(l){var w=clean(l);if(w.length>=2&&!seen[w]){seen[w]=1;o.push(w)}});return o}
+function listCW(){var seen={},o=[];$('words').value.split(/\r?\n/).forEach(function(l){var m=/^\s*([^-:=\t]+?)\s*[-:=\t]+\s*(.+)$/.exec(l);if(!m)return;var w=clean(m[1]);if(w.length>=2&&!seen[w]){seen[w]=1;o.push({w:w,c:m[2].trim()})}});return o}
+function makeWS(){var N=+$('sz').value,L=listWS(),lvl=+$('dir').value,D=[[0,1],[1,0]];if(lvl>=2)D.push([1,1],[-1,1]);if(lvl>=3)D.push([0,-1],[-1,0],[-1,-1],[1,-1]);
+  L.sort(function(a,b){return b.length-a.length});var g=[],i,j,placed=[],fail=[];for(i=0;i<N;i++){g.push([]);for(j=0;j<N;j++)g[i].push('')}
+  L.forEach(function(w){var ok=false;for(var t=0;t<400&&!ok;t++){var d=D[Math.floor(Math.random()*D.length)],r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N),er=r+d[0]*(w.length-1),ec=c+d[1]*(w.length-1);if(er<0||er>=N||ec<0||ec>=N)continue;var fits=true;for(var k=0;k<w.length;k++){var x=g[r+d[0]*k][c+d[1]*k];if(x&&x!==w[k]){fits=false;break}}if(!fits)continue;
+    var cells=[];for(k=0;k<w.length;k++){g[r+d[0]*k][c+d[1]*k]=w[k];cells.push([r+d[0]*k,c+d[1]*k])}placed.push({w:w,cells:cells});ok=true}if(!ok)fail.push(w)});
+  var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',key=g.map(function(r){return r.map(function(x){return !!x})});for(i=0;i<N;i++)for(j=0;j<N;j++)if(!g[i][j])g[i][j]=A[Math.floor(Math.random()*26)];
+  return{t:'ws',N:N,g:g,key:key,words:L.filter(function(w){return fail.indexOf(w)<0}).sort(),fail:fail}}
+function makeCW(){var all=listCW(),best=null;for(var t=0;t<40;t++){var o=genCW(t?TT.shuffle(all):all.slice().sort(function(a,b){return b.w.length-a.w.length}));if(!best||o.fail.length<best.fail.length||(o.fail.length===best.fail.length&&o.list.length&&best.R*best.C>o.R*o.C))best=o;if(!best.fail.length&&t>8)break}return best}
+function genCW(L){var S0=40,g={},list=[],fail=[];
+  function at(r,c){return g[r+','+c]}
+  function can(w,r,c,h){var touched=false;if(at(r-(h?0:1),c-(h?1:0)))return false;if(at(r+(h?0:w.length),c+(h?w.length:0)))return false;
+    for(var k=0;k<w.length;k++){var rr=r+(h?0:k),cc=c+(h?k:0),x=at(rr,cc);if(x){if(x!==w[k])return false;touched=true}else{if(at(rr+(h?-1:0),cc+(h?0:-1))||at(rr+(h?1:0),cc+(h?0:1)))return false}}return touched}
+  function put(e,r,c,h){for(var k=0;k<e.w.length;k++)g[(r+(h?0:k))+','+(c+(h?k:0))]=e.w[k];list.push({w:e.w,c:e.c,r:r,col:c,h:h})}
+  L.forEach(function(e,idx){if(!idx){put(e,S0,S0,true);return}var best=null;for(var p=0;p<list.length&&!best;p++){var q=list[p];for(var a=0;a<e.w.length&&!best;a++)for(var b=0;b<q.w.length&&!best;b++){if(e.w[a]!==q.w[b])continue;var h=!q.h,r=h?q.r+b*0+(q.h?0:b):q.r+0,c;
+      if(q.h){r=q.r-a;c=q.col+b}else{r=q.r+b;c=q.col-a}if(can(e.w,r,c,h)){best={r:r,c:c,h:h}}}}
+    if(best)put(e,best.r,best.c,best.h);else fail.push(e.w)});
+  if(!list.length)return{t:'cw',list:[],fail:fail};var r0=1e9,c0=1e9,r1=-1e9,c1=-1e9;list.forEach(function(x){r0=Math.min(r0,x.r);c0=Math.min(c0,x.col);r1=Math.max(r1,x.r+(x.h?0:x.w.length-1));c1=Math.max(c1,x.col+(x.h?x.w.length-1:0))});
+  list.forEach(function(x){x.r-=r0;x.col-=c0});list.sort(function(a,b){return a.r-b.r||a.col-b.col});var n=0,num={};list.forEach(function(x){var k=x.r+','+x.col;if(!num[k])num[k]=++n;x.n=num[k]});
+  return{t:'cw',R:r1-r0+1,C:c1-c0+1,list:list,fail:fail}}
+function drawWS(p,ans){var cs=Math.min(34,Math.floor(640/p.N)),h='<table style="border-collapse:collapse;margin:0 auto">';for(var i=0;i<p.N;i++){h+='<tr>';for(var j=0;j<p.N;j++)h+='<td style="width:'+cs+'px;height:'+cs+'px;text-align:center;font:600 '+Math.round(cs*.55)+'px Arial;border:1px solid #ccc;color:#111;'+(ans&&p.key[i][j]?'background:#ffe680;':'')+'">'+p.g[i][j]+'</td>';h+='</tr>'}return h+'</table>'+(ans?'':'<p style="text-align:center;margin-top:12px"><b>Find these words:</b><br>'+p.words.map(esc).join(' &nbsp;&middot;&nbsp; ')+'</p>')}
+function drawCW(p,ans){var cell={},H='',V='';p.list.forEach(function(x){for(var k=0;k<x.w.length;k++){var key=(x.r+(x.h?0:k))+','+(x.col+(x.h?k:0));cell[key]=cell[key]||{l:x.w[k]};if(!k)cell[key].n=x.n}(x.h?(H+='<li value="'+x.n+'">'+esc(x.c)+' <small>('+x.w.length+')</small></li>'):(V+='<li value="'+x.n+'">'+esc(x.c)+' <small>('+x.w.length+')</small></li>'))});
+  var cs=Math.min(36,Math.floor(640/Math.max(p.R,p.C))),h='<table style="border-collapse:collapse;margin:0 auto">';for(var i=0;i<p.R;i++){h+='<tr>';for(var j=0;j<p.C;j++){var c=cell[i+','+j];h+=c?'<td style="width:'+cs+'px;height:'+cs+'px;border:1px solid #111;background:#fff;position:relative;text-align:center;font:600 '+Math.round(cs*.55)+'px Arial;color:#111">'+(c.n?'<span style="position:absolute;left:2px;top:0;font:9px Arial">'+c.n+'</span>':'')+(ans?c.l:'')+'</td>':'<td style="width:'+cs+'px;height:'+cs+'px;background:#222"></td>'}h+='</tr>'}
+  h+='</table>';if(ans)return h;var ord=function(l){return l};return h+'<div style="display:flex;gap:30px;margin-top:14px;font-size:14px;color:#111"><div style="flex:1"><b>Across</b><ol style="padding-left:22px;margin:4px 0">'+H+'</ol></div><div style="flex:1"><b>Down</b><ol style="padding-left:22px;margin:4px 0">'+V+'</ol></div></div>'}
+function view(ans){if(!P)return '';var t='<h2 style="text-align:center;margin:0 0 12px;color:#111">'+esc($('ttl').value||(mode==='ws'?'Word Search':'Crossword'))+(ans?' (answer key)':'')+'</h2>';return t+(P.t==='ws'?drawWS(P,ans):drawCW(P,ans))}
+function build(){TT.save('aop-wsw-words',$('words').value);P=mode==='ws'?makeWS():makeCW();
+  var n=(P.t==='ws'?P.words.length:P.list.length);$('msg').textContent=!n?'Add some words first.':(P.fail.length?'Could not fit: '+P.fail.join(', ')+'. '+(mode==='ws'?'Try a larger grid or press Make puzzle again.':'Try pressing Make puzzle again, or add words that share letters.'):n+' words placed.');
+  $('pv').innerHTML=n?view(false):''}
+$('mk').onclick=build;
+$('mode').onclick=function(e){var m=e.target.dataset.m;if(!m)return;mode=m;P=null;$('pv').innerHTML='';$('msg').textContent='';[].forEach.call($('mode').children,function(b){b.className=b.dataset.m===m?'on':''});$('szw').hidden=$('dirw').hidden=m==='cw';$('wl').textContent=m==='ws'?'Words, one per line':'One word and clue per line, like: PLANET - A body that orbits a star';$('words').placeholder=m==='ws'?'PLANET\nORBIT\nGRAVITY':'PLANET - A body that orbits a star\nORBIT - Path around the sun'};
+function pr(a){if(!P||!(P.words||P.list).length){$('msg').textContent='Press Make puzzle first.';return}TT.print('Puzzle','',  '<div style="padding:20px">'+view(a)+'</div>','size:A4;margin:10mm')}
+$('prt').onclick=function(){pr(false)};$('prtk').onclick=function(){pr(true)};
+
+});</script>
+</body>
+</html>

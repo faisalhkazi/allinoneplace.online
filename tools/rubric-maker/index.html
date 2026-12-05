@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Rubric Maker: Create Grading Rubrics for Assignments | All in One Place</title>
+<meta name="description" content="Build a grading rubric with your own criteria, levels and points, score a student, and print or download it. Free, no sign-up.">
+<link rel="canonical" href="https://allinoneplace.online/tools/rubric-maker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Rubric Maker: Create Grading Rubrics for Assignments | All in One Place">
+<meta property="og:description" content="Build a grading rubric with your own criteria, levels and points, score a student, and print or download it. Free, no sign-up.">
+<meta property="og:url" content="https://allinoneplace.online/tools/rubric-maker/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/tt.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rubric Maker", "url": "https://allinoneplace.online/tools/rubric-maker/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I add more criteria?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add as many rows as you need."}}, {"@type": "Question", "name": "Can I use it blank?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Print it without scoring and hand it to students before the task."}}, {"@type": "Question", "name": "Does it add up the score?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It shows the total and percentage when you click levels."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Rubric Maker","item":"https://allinoneplace.online/tools/rubric-maker/"}]}</script>
+</head>
+<body class="ds" data-page="rubric-maker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Rubric Maker</li></ol>
+<h1>Rubric Maker</h1>
+<p>Build a rubric with your own criteria and performance levels, then score a student and see the total. Print it for the class or keep it as a marking guide.</p>
+<h2>How to use it</h2>
+<ol><li>Name the assignment.</li><li>Edit the performance levels and their points (for example Excellent 4, Good 3).</li><li>Add criteria rows and describe each level.</li><li>Click a level to score the student for that criterion.</li><li>Print the rubric or download it as CSV.</li></ol>
+<h2>1. Assignment and levels</h2>
+<div class="tt-grid3">
+<label class="tt-f"><span>Assignment name</span><input id="ttl" placeholder="e.g. Science project"></label>
+<label class="tt-f"><span>Student name (optional)</span><input id="stu"></label>
+<label class="tt-f"><span>Class</span><input id="cls"></label>
+</div>
+<p class="tt-note">Levels run from best to weakest. Edit the name and points of each level.</p>
+<div class="tt-tw"><table class="tt-t" id="lv"></table></div>
+<div class="tt-btns"><button class="tt-btn" id="addL">Add level</button><button class="tt-btn" id="delL">Remove last level</button></div>
+<h2>2. Criteria</h2>
+<p class="tt-note">Write what each level looks like for each criterion. Click a level to score the student.</p>
+<div class="tt-tw"><table class="tt-t" id="tbl"></table></div>
+<div class="tt-btns"><button class="tt-btn" id="addC">Add criterion</button><button class="tt-btn" id="delC">Remove last criterion</button></div>
+<div class="tt-stats" id="sum"></div>
+<div class="tt-btns"><button class="tt-btn pri" id="prt">Print rubric</button><button class="tt-btn" id="csv">Download CSV</button><button class="tt-btn" id="clr">Clear scores</button></div>
+
+<p class="tt-priv"><strong>Privacy:</strong> everything runs in your browser. Student names and marks are never uploaded. They are saved only on this device, so download or print your work before clearing your browser data.</p>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>Can I add more criteria?</summary><p>Yes. Add as many rows as you need.</p></details><details><summary>Can I use it blank?</summary><p>Yes. Print it without scoring and hand it to students before the task.</p></details><details><summary>Does it add up the score?</summary><p>Yes. It shows the total and percentage when you click levels.</p></details></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var S=window.AOPSchool,TT=window.TT,$=TT.$,esc=TT.esc;
+
+var KEY='aop-rubric-v1',st=TT.load(KEY,null)||{levels:[{n:'Excellent',p:4},{n:'Good',p:3},{n:'Fair',p:2},{n:'Needs work',p:1}],crit:[{n:'Content',d:['','','','']},{n:'Organisation',d:['','','','']},{n:'Presentation',d:['','','','']}],pick:{}};
+['ttl','stu','cls'].forEach(function(i){$(i).value=st[i]||''});
+function save(){['ttl','stu','cls'].forEach(function(i){st[i]=$(i).value});TT.save(KEY,st)}
+function sync(){st.crit.forEach(function(c){while(c.d.length<st.levels.length)c.d.push('');c.d.length=st.levels.length})}
+function render(){sync();$('lv').innerHTML='<tr><th>Level name</th>'+st.levels.map(function(l,i){return '<td><input data-ln="'+i+'" value="'+esc(l.n)+'" aria-label="Level name"></td>'}).join('')+'</tr><tr><th>Points</th>'+st.levels.map(function(l,i){return '<td><input data-lp="'+i+'" value="'+esc(l.p)+'" inputmode="decimal" aria-label="Level points"></td>'}).join('')+'</tr>';
+  $('tbl').innerHTML='<tr><th>Criterion</th>'+st.levels.map(function(l){return '<th>'+esc(l.n)+' ('+esc(l.p)+')</th>'}).join('')+'</tr>'+st.crit.map(function(c,r){return '<tr><td><input data-cn="'+r+'" value="'+esc(c.n)+'" aria-label="Criterion"></td>'+c.d.map(function(d,i){var on=st.pick[r]===i;return '<td style="'+(on?'background:rgba(74,222,128,.25)':'')+'"><textarea data-cd="'+r+'_'+i+'" rows="3" style="width:100%;min-width:130px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px" aria-label="'+esc(c.n+' '+st.levels[i].n)+'">'+esc(d)+'</textarea><button type="button" class="tt-btn" data-pk="'+r+'_'+i+'" style="min-height:28px;padding:0 10px;font-size:13px'+(on?';border-color:var(--accent);color:var(--accent)':'')+'">'+(on?'Selected':'Score this')+'</button></td>'}).join('')+'</tr>'}).join('');sum()}
+function sum(){var mx=Math.max.apply(null,st.levels.map(function(l){return TT.num(l.p)||0}))*st.crit.length,t=0,n=0;st.crit.forEach(function(c,r){if(st.pick[r]!=null){t+=TT.num(st.levels[st.pick[r]].p)||0;n++}});
+  $('sum').innerHTML='<div><b>'+t+' / '+mx+'</b><span>Score</span></div><div><b>'+(mx?Math.round(t*1000/mx)/10:0)+'%</b><span>Percentage</span></div><div><b>'+n+' / '+st.crit.length+'</b><span>Criteria scored</span></div>'}
+function onIn(e){var t=e.target,d=t.dataset;if(d.ln!=null){st.levels[+d.ln].n=t.value;save();return}if(d.lp!=null){st.levels[+d.lp].p=t.value;save();sum();return}if(d.cn!=null){st.crit[+d.cn].n=t.value;save();return}if(d.cd!=null){var p=d.cd.split('_');st.crit[+p[0]].d[+p[1]]=t.value;save()}}
+$('lv').oninput=onIn;$('tbl').oninput=onIn;$('lv').onchange=render;
+$('tbl').onclick=function(e){var k=e.target.dataset.pk;if(k==null)return;var p=k.split('_').map(Number);if(st.pick[p[0]]===p[1])delete st.pick[p[0]];else st.pick[p[0]]=p[1];save();render()};
+['ttl','stu','cls'].forEach(function(i){$(i).oninput=save});
+$('addL').onclick=function(){if(st.levels.length<8){st.levels.push({n:'Level '+(st.levels.length+1),p:0});save();render()}};
+$('delL').onclick=function(){if(st.levels.length>2){st.levels.pop();st.crit.forEach(function(c){c.d.pop()});Object.keys(st.pick).forEach(function(r){if(st.pick[r]>=st.levels.length)delete st.pick[r]});save();render()}};
+$('addC').onclick=function(){st.crit.push({n:'Criterion '+(st.crit.length+1),d:st.levels.map(function(){return ''})});save();render()};
+$('delC').onclick=function(){if(st.crit.length>1){st.crit.pop();delete st.pick[st.crit.length];save();render()}};
+$('clr').onclick=function(){st.pick={};save();render()};
+function grid(){var g=[['Criterion'].concat(st.levels.map(function(l){return l.n+' ('+l.p+')'}),['Score'])];st.crit.forEach(function(c,r){g.push([c.n].concat(c.d,[st.pick[r]==null?'':st.levels[st.pick[r]].p]))});return g}
+$('csv').onclick=function(){TT.csv(grid(),'rubric.csv')};
+$('prt').onclick=function(){var g=grid(),h='<div style="font:13px Arial;padding:14px"><h2 style="margin:0">'+esc($('ttl').value||'Rubric')+'</h2><p style="margin:2px 0 10px">'+esc($('stu').value?'Student: '+$('stu').value:'')+' '+esc($('cls').value?'Class: '+$('cls').value:'')+'</p><table style="border-collapse:collapse;width:100%">'+g.map(function(r,i){return '<tr>'+r.map(function(c,j){var on=i&&j>0&&j<=st.levels.length&&st.pick[i-1]===j-1;return '<'+(i?'td':'th')+' style="border:1px solid #333;padding:6px;vertical-align:top;text-align:left;'+(on?'background:#cfe8d5;font-weight:700':'')+'">'+esc(c)+'</'+(i?'td':'th')+'>'}).join('')+'</tr>'}).join('')+'</table></div>';TT.print('Rubric','',h,'size:A4 landscape;margin:8mm')};
+render();
+
+});</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Random Student Picker and Team Maker | All in One Place</title>
+<meta name="description" content="Pick a random student fairly, never repeating until everyone has had a turn, or split your class into balanced teams. Free, no sign-up.">
+<link rel="canonical" href="https://allinoneplace.online/tools/random-student-picker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Random Student Picker and Team Maker | All in One Place">
+<meta property="og:description" content="Pick a random student fairly, never repeating until everyone has had a turn, or split your class into balanced teams. Free, no sign-up.">
+<meta property="og:url" content="https://allinoneplace.online/tools/random-student-picker/">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/school-lib.js" defer></script><script src="/tt.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Random Student Picker and Team Maker", "url": "https://allinoneplace.online/tools/random-student-picker/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses your browser's random number generator and shuffles the list fairly."}}, {"@type": "Question", "name": "Will it repeat a student?", "acceptedAnswer": {"@type": "Answer", "text": "Not until every student has been picked. Then it starts a new round."}}, {"@type": "Question", "name": "Can I remove an absent student?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Untick them in the list and they are skipped."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://allinoneplace.online/"},{"@type":"ListItem","position":2,"name":"Teacher Toolkit","item":"https://allinoneplace.online/teacher-toolkit/"},{"@type":"ListItem","position":3,"name":"Random Student Picker and Team Maker","item":"https://allinoneplace.online/tools/random-student-picker/"}]}</script>
+</head>
+<body class="ds" data-page="random-student-picker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/teacher-toolkit/">Teacher Toolkit</a></li><li aria-current="page">Random Student Picker and Team Maker</li></ol>
+<h1>Random Student Picker and Team Maker</h1>
+<p>Choose a student at random for a question, or divide the class into teams in one click. Students who have already been picked are skipped until everyone has had a turn.</p>
+<h2>How to use it</h2>
+<ol><li>Add your class list.</li><li>Press Pick a student. The name appears in large text so the whole class can see.</li><li>Use Reset when everyone has had a turn.</li><li>To make teams, choose the number of teams and press Make teams.</li></ol>
+<h2>1. Your class</h2>
+<div id="ros"></div>
+<div class="tt-seg" role="tablist" id="mode"><button class="on" data-m="pick">Pick a student</button><button data-m="team">Make teams</button></div>
+<div id="pickBox">
+<div class="tt-sheet" style="text-align:center;margin-top:14px;padding:30px 10px"><div id="who" style="font-size:clamp(30px,7vw,64px);font-weight:800;min-height:1.3em" aria-live="polite">Ready</div><div id="left" class="tt-note"></div></div>
+<div class="tt-btns"><button class="tt-btn pri" id="go">Pick a student</button><button class="tt-btn" id="rs">Start a new round</button></div>
+<h3>Who is here? Untick absent students</h3><div id="here" class="tt-note"></div>
+<h3>Picked so far</h3><p id="done" class="tt-note">Nobody yet.</p>
+</div>
+<div id="teamBox" hidden>
+<div class="tt-grid3"><label class="tt-f"><span>Number of teams</span><input type="number" id="nt" min="2" max="20" value="4"></label></div>
+<div class="tt-btns"><button class="tt-btn pri" id="mk">Make teams</button><button class="tt-btn" id="tcsv">Download teams CSV</button></div>
+<div id="teams" class="tt-grid3"></div>
+</div>
+
+<p class="tt-priv"><strong>Privacy:</strong> everything runs in your browser. Student names and marks are never uploaded. They are saved only on this device, so download or print your work before clearing your browser data.</p>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>Is it really random?</summary><p>Yes. It uses your browser's random number generator and shuffles the list fairly.</p></details><details><summary>Will it repeat a student?</summary><p>Not until every student has been picked. Then it starts a new round.</p></details><details><summary>Can I remove an absent student?</summary><p>Yes. Untick them in the list and they are skipped.</p></details></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var S=window.AOPSchool,TT=window.TT,$=TT.$,esc=TT.esc;
+
+var names=[],absent=TT.load('aop-pick-absent',{}),pickedL=[],teams=[];
+function pool(){return names.filter(function(n){return !absent[n]})}
+function draw(){var p=pool(),left=p.filter(function(n){return pickedL.indexOf(n)<0});$('left').textContent=left.length+' of '+p.length+' still to be picked this round';
+  $('here').innerHTML=names.map(function(n,i){return '<label class="tt-chk" style="display:inline-flex;margin:4px 14px 4px 0"><input type="checkbox" data-a="'+i+'"'+(absent[n]?'':' checked')+'> '+esc(n)+'</label>'}).join('')||'Add your class list above.';
+  $('done').textContent=pickedL.length?pickedL.join(', '):'Nobody yet.'}
+$('here').onchange=function(e){var n=names[+e.target.dataset.a];if(e.target.checked)delete absent[n];else absent[n]=1;TT.save('aop-pick-absent',absent);draw()};
+$('go').onclick=function(){var p=pool();if(!p.length){$('who').textContent='Add students first';return}var left=p.filter(function(n){return pickedL.indexOf(n)<0});if(!left.length){pickedL=[];left=p}
+  var pick=left[Math.floor(Math.random()*left.length)],i=0,b=$('go');b.disabled=true;var t=setInterval(function(){$('who').textContent=left[Math.floor(Math.random()*left.length)];if(++i>12){clearInterval(t);$('who').textContent=pick;pickedL.push(pick);b.disabled=false;draw()}},70)};
+$('rs').onclick=function(){pickedL=[];$('who').textContent='Ready';draw()};
+$('mode').onclick=function(e){var m=e.target.dataset.m;if(!m)return;[].forEach.call($('mode').children,function(b){b.className=b.dataset.m===m?'on':''});$('pickBox').hidden=m!=='pick';$('teamBox').hidden=m!=='team'};
+$('mk').onclick=function(){var p=TT.shuffle(pool()),k=Math.min(20,Math.max(2,parseInt($('nt').value,10)||2));teams=[];for(var i=0;i<k;i++)teams.push([]);p.forEach(function(n,i){teams[i%k].push(n)});
+  $('teams').innerHTML=teams.map(function(t,i){return '<div class="tt-card"><strong>Team '+(i+1)+'</strong> <span class="tt-note">('+t.length+')</span><ol style="margin:6px 0 0;padding-left:20px">'+t.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ol></div>'}).join('')||'<p class="tt-note">Add students first.</p>'};
+$('tcsv').onclick=function(){if(!teams.length)return;var rows=[['Team','Student']];teams.forEach(function(t,i){t.forEach(function(n){rows.push(['Team '+(i+1),n])})});TT.csv(rows,'teams.csv')};
+TT.rosterBox('ros',function(n){names=n;pickedL=[];draw()});
+
+});</script>
+</body>
+</html>

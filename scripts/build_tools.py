@@ -6,6 +6,7 @@ import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from tool_specs import SPECS, CATEGORY_NAMES
 import tool_specs_inline  # appends inline specs to SPECS
+import tool_specs_rebuilt  # appends rebuilt tools
 
 SITE = 'https://allinoneplace.online'
 
@@ -51,7 +52,7 @@ SHELL = r'''<!DOCTYPE html>
 <section class="tool-section" id="related" data-cat="%%CAT%%"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
 </div></main>
 <footer id="aop-footer"></footer>
-<script>
+%%LIBS%%<script>
 %%HELPERS%%
 %%JS%%
 </script>
@@ -89,7 +90,7 @@ def build(spec):
     for k, v in {
         'TITLE': html.escape(spec['title']), 'DESC': html.escape(spec['desc'], quote=True), 'URL': url, 'LD': json.dumps(ld),
         'SLUG': slug, 'CAT': cat, 'CATNAME': html.escape(CATEGORY_NAMES[cat]), 'NAME': html.escape(spec['name']),
-        'H1': html.escape(spec['h1']), 'LEDE': spec['lede'], 'UI': spec['ui'], 'ABOUT': spec['about'], 'FAQ': faq, 'JS': spec['js'], 'HELPERS': ('' if spec.get('inline') else HELPERS), 'EXTRAHEAD': ('<script src="/site.js" defer></script>' if spec.get('inline') else ''), 'BODYATTR': (' data-no-ads' if spec.get('inline') else ''),
+        'H1': html.escape(spec['h1']), 'LEDE': spec['lede'], 'UI': spec['ui'], 'ABOUT': spec['about'], 'FAQ': faq, 'JS': spec['js'], 'HELPERS': ('' if spec.get('inline') else HELPERS), 'EXTRAHEAD': ('<script src="/site.js" defer></script>' if spec.get('inline') else ''), 'LIBS': ''.join('<script src="%s"></script>\n' % l for l in spec.get('libs', [])), 'BODYATTR': (' data-no-ads' if spec.get('inline') else ''),
     }.items():
         page = page.replace('%%' + k + '%%', v)
     out = os.path.join('tools', slug)

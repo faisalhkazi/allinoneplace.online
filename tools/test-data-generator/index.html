@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Data Generator: Fake CSV &amp; JSON Rows | All in One Place</title>
+<meta name="description" content="Define columns and generate realistic fake test data as CSV or JSON: names, emails, phones, UUIDs, dates, numbers and custom lists. Optional seed for repeatable data.">
+<link rel="canonical" href="https://allinoneplace.online/tools/test-data-generator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Test Data Generator: Fake CSV &amp; JSON Rows | All in One Place">
+<meta property="og:description" content="Define columns and generate realistic fake test data as CSV or JSON: names, emails, phones, UUIDs, dates, numbers and custom lists. Optional seed for repeatable data.">
+<meta property="og:url" content="https://allinoneplace.online/tools/test-data-generator/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Test Data Generator", "url": "https://allinoneplace.online/tools/test-data-generator/", "description": "Define columns and generate realistic fake test data as CSV or JSON: names, emails, phones, UUIDs, dates, numbers and custom lists. Optional seed for repeatable data.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "QA & Testing", "item": "https://allinoneplace.online/?c=qa"}, {"@type": "ListItem", "position": 3, "name": "Test Data Generator", "item": "https://allinoneplace.online/tools/test-data-generator/"}]}]</script>
+</head>
+<body class="ds" data-tool="test-data-generator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=qa#browse">QA &amp; Testing</a></li><li aria-current="page">Test Data Generator</li></ol>
+<h1>Test Data Generator</h1>
+<p class="lede">Design a schema, choose how many rows you need and download CSV or JSON. Add a seed to get the same data every time.</p>
+<section class="tool-panel" aria-label="Test Data Generator">
+<div id="cols"></div>
+<div class="action-row"><button type="button" class="secondary-btn" id="addc">Add column</button></div>
+<div class="field-row">
+<div class="field"><label for="n">Rows</label><input id="n" type="number" min="1" max="5000" value="10"></div>
+<div class="field"><label for="fmt">Format</label><select id="fmt"><option value="csv">CSV</option><option value="json">JSON</option></select></div>
+<div class="field"><label for="seed">Seed (optional)</label><input id="seed" placeholder="e.g. 42" autocomplete="off"></div>
+</div>
+<div class="action-row"><button type="button" class="primary-btn" id="go">Generate</button><button type="button" class="secondary-btn" data-copy="out">Copy</button><button type="button" class="secondary-btn" id="dl">Download</button></div>
+<div class="result"><div class="err" id="err" role="alert"></div><textarea id="out" class="output-box mono" rows="12" readonly aria-label="Generated data"></textarea></div>
+<p class="mini-note">All values are fictional. Emails use the reserved example.com domain and phone numbers use fictional ranges.</p>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Build a schema by adding columns, each with a name, a type and optional settings (for example <code>18,65</code> for an integer range or <code>red, green, blue</code> for a pick-from-list column). Choose how many rows you need, then generate CSV for spreadsheets and imports or JSON for API mocks and fixtures.</p><p>Enter a seed to make the output repeatable: the same schema, row count and seed always produce the same data, which is useful for stable automated tests. Without a seed every run is different. Generated names, addresses and numbers are fictional; emails always use <code>example.com</code>, which is reserved for documentation.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is this data real?</summary><p>No. Every value is randomly assembled from fictional lists and is safe to use in test environments.</p></details><details><summary>How do I get the same data each time?</summary><p>Type any value in the seed box. The same seed with the same columns and row count gives identical output.</p></details><details><summary>What is the row limit?</summary><p>Up to 5,000 rows per run, generated in your browser.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="qa"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const FN=['Ava','Liam','Noah','Emma','Olivia','Ethan','Mia','Lucas','Amara','Omar','Fatima','Yusuf','Aisha','Zain','Sofia','Mateo','Hana','Ravi','Priya','Chen','Mei','Kenji','Ines','Leila','Daniel','Grace','Samuel','Nora','Ibrahim','Layla'];
+const LN=['Smith','Johnson','Khan','Patel','Garcia','Nguyen','Ahmed','Brown','Lee','Martin','Silva','Ali','Wilson','Kumar','Rossi','Tanaka','Hassan','Clark','Lopez','Anderson','Shah','Ortiz','Walker','Hussain','Moore','Young','Cohen','Sato','Ivanov','Baker'];
+const CITY=['London','Toronto','Dubai','Karachi','Mumbai','Berlin','Sydney','Austin','Singapore','Cairo','Madrid','Seattle','Nairobi','Lisbon','Doha','Chicago','Auckland','Paris'];
+const COUNTRY=['United Kingdom','Canada','United Arab Emirates','Pakistan','India','Germany','Australia','United States','Singapore','Egypt','Spain','Kenya','Portugal','Qatar','New Zealand','France'];
+const COMP=['Northwind','Bluepeak','Greenfield','Ironleaf','Brightwave','Stonebridge','Silverline','Oakridge','Cloudnine','Redwood'],CSFX=['Labs','Group','Systems','Studio','Partners','Works','Holdings'];
+const STREET=['Maple','Oak','Cedar','Park','High','Station','Lake','Hill','Church','Mill'],STT=['Street','Avenue','Road','Lane','Drive'];
+const TYPES={
+ id:['Sequential ID','Start at (default 1)'],first:['First name',''],last:['Last name',''],full:['Full name',''],email:['Email',''],phone:['Phone',''],
+ uuid:['UUID',''],int:['Integer','min,max (default 0,100)'],dec:['Decimal','min,max (default 0,100)'],bool:['Boolean',''],
+ date:['Date','from,to as YYYY-MM-DD'],city:['City',''],country:['Country',''],company:['Company',''],address:['Street address',''],list:['Pick from list','a, b, c']};
+function rng(seedStr){let h=1779033703^seedStr.length;for(let i=0;i<seedStr.length;i++){h=Math.imul(h^seedStr.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=(h^h>>>16)>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function addCol(name,type,arg){
+  const d=document.createElement('div');d.className='field-row';d.style.alignItems='end';
+  d.innerHTML='<div class="field"><label>Column name</label><input class="cn" autocomplete="off"></div><div class="field"><label>Type</label><select class="ct">'+Object.keys(TYPES).map(k=>'<option value="'+k+'">'+TYPES[k][0]+'</option>').join('')+'</select></div><div class="field"><label>Options</label><input class="ca" autocomplete="off"></div><button type="button" class="secondary-btn rm" aria-label="Remove column">×</button>';
+  d.querySelector('.cn').value=name||'';d.querySelector('.ct').value=type||'first';d.querySelector('.ca').value=arg||'';
+  const hint=()=>{d.querySelector('.ca').placeholder=TYPES[d.querySelector('.ct').value][1]};hint();d.querySelector('.ct').onchange=hint;
+  d.querySelector('.rm').onclick=()=>d.remove();$('cols').appendChild(d);
+}
+const csvCell=v=>{v=String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function gen(){
+  const err=$('err');err.textContent='';$('out').value='';
+  const cols=[...document.querySelectorAll('#cols .field-row')].map(r=>({n:r.querySelector('.cn').value.trim(),t:r.querySelector('.ct').value,a:r.querySelector('.ca').value.trim()}));
+  if(!cols.length){err.textContent='Add at least one column.';return}
+  const names=new Set();for(const c of cols){if(!c.n){err.textContent='Every column needs a name.';return}if(names.has(c.n)){err.textContent='Duplicate column name: '+c.n;return}names.add(c.n)}
+  const n=Math.max(1,Math.min(5000,parseInt($('n').value,10)||10));
+  const seed=$('seed').value.trim();const r=seed?rng(seed):Math.random;
+  const pick=a=>a[Math.floor(r()*a.length)],ri=(a,b)=>Math.floor(r()*(b-a+1))+a;
+  const args=c=>c.a.split(',').map(x=>x.trim());
+  for(const c of cols){if(c.t==='list'&&!c.a){err.textContent='Column "'+c.n+'" needs a comma-separated list of options.';return}
+    if(c.t==='int'||c.t==='dec'){const a=c.a?args(c).map(Number):[0,100];if(a.length!==2||a.some(isNaN)||a[0]>a[1]){err.textContent='Column "'+c.n+'": options must be "min,max" with min ≤ max.';return}}
+    if(c.t==='date'&&c.a){const a=args(c);if(a.length!==2||a.some(x=>isNaN(Date.parse(x)))||Date.parse(a[0])>Date.parse(a[1])){err.textContent='Column "'+c.n+'": dates must be "from,to" as YYYY-MM-DD.';return}}}
+  const uuid=()=>{const h=()=>Math.floor(r()*16).toString(16);let s='';for(let i=0;i<32;i++)s+=h();return s.slice(0,8)+'-'+s.slice(8,12)+'-4'+s.slice(13,16)+'-'+'89ab'[Math.floor(r()*4)]+s.slice(17,20)+'-'+s.slice(20)};
+  const rows=[];
+  for(let i=0;i<n;i++){const o={};let f=null,l=null;
+    for(const c of cols){let v;
+      switch(c.t){
+        case 'id':v=(parseInt(c.a,10)||1)+i;break;
+        case 'first':v=pick(FN);break;case 'last':v=pick(LN);break;
+        case 'full':v=pick(FN)+' '+pick(LN);break;
+        case 'email':f=pick(FN);l=pick(LN);v=(f+'.'+l+ri(1,99)).toLowerCase()+'@example.com';break;
+        case 'phone':v='+1-555-01'+String(ri(0,99)).padStart(2,'0')+'-'+String(ri(0,9999)).padStart(4,'0');break;
+        case 'uuid':v=uuid();break;
+        case 'int':{const a=c.a?args(c).map(Number):[0,100];v=ri(a[0],a[1]);break}
+        case 'dec':{const a=c.a?args(c).map(Number):[0,100];v=(a[0]+r()*(a[1]-a[0])).toFixed(2);break}
+        case 'bool':v=r()<0.5;break;
+        case 'date':{const a=c.a?args(c).map(Date.parse):[Date.parse('2020-01-01'),Date.parse('2025-12-31')];v=new Date(a[0]+Math.floor(r()*(a[1]-a[0]+1))).toISOString().slice(0,10);break}
+        case 'city':v=pick(CITY);break;case 'country':v=pick(COUNTRY);break;
+        case 'company':v=pick(COMP)+' '+pick(CSFX);break;
+        case 'address':v=ri(1,999)+' '+pick(STREET)+' '+pick(STT);break;
+        case 'list':{const a=args(c).filter(x=>x.length);v=pick(a);break}
+      }
+      o[c.n]=v}
+    rows.push(o)}
+  let text;
+  if($('fmt').value==='json')text=JSON.stringify(rows,null,2);
+  else text=[cols.map(c=>csvCell(c.n)).join(',')].concat(rows.map(o=>cols.map(c=>csvCell(o[c.n])).join(','))).join('\n');
+  $('out').value=text;
+}
+$('addc').onclick=()=>addCol('','first','');
+$('go').onclick=gen;
+$('dl').onclick=()=>{const t=$('out').value;if(!t)return;const j=$('fmt').value==='json';download('test-data.'+(j?'json':'csv'),t,j?'application/json':'text/csv')};
+addCol('id','id','1');addCol('name','full','');addCol('email','email','');addCol('city','city','');addCol('age','int','18,65');gen();
+
+</script>
+</body>
+</html>

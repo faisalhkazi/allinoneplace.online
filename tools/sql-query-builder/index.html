@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Query Builder: SELECT, INSERT, UPDATE, DELETE | All in One Place</title>
+<meta name="description" content="Build SELECT, INSERT, UPDATE and DELETE statements from a form with safe identifier checks, value escaping and warnings for missing WHERE clauses.">
+<link rel="canonical" href="https://allinoneplace.online/tools/sql-query-builder/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL Query Builder: SELECT, INSERT, UPDATE, DELETE | All in One Place">
+<meta property="og:description" content="Build SELECT, INSERT, UPDATE and DELETE statements from a form with safe identifier checks, value escaping and warnings for missing WHERE clauses.">
+<meta property="og:url" content="https://allinoneplace.online/tools/sql-query-builder/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "SQL Query Builder", "url": "https://allinoneplace.online/tools/sql-query-builder/", "description": "Build SELECT, INSERT, UPDATE and DELETE statements from a form with safe identifier checks, value escaping and warnings for missing WHERE clauses.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "QA & Testing", "item": "https://allinoneplace.online/?c=qa"}, {"@type": "ListItem", "position": 3, "name": "SQL Query Builder", "item": "https://allinoneplace.online/tools/sql-query-builder/"}]}]</script>
+</head>
+<body class="ds" data-tool="sql-query-builder">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=qa#browse">QA &amp; Testing</a></li><li aria-current="page">SQL Query Builder</li></ol>
+<h1>SQL Query Builder</h1>
+<p class="lede">Fill in a table, columns and conditions and get a ready-to-run SQL statement. It validates names and warns about risky queries.</p>
+<section class="tool-panel" aria-label="SQL Query Builder">
+<div class="field-row">
+<div class="field"><label for="kind">Statement</label><select id="kind"><option>SELECT</option><option>INSERT</option><option>UPDATE</option><option>DELETE</option></select></div>
+<div class="field"><label for="tbl">Table</label><input id="tbl" value="users" autocomplete="off"></div>
+</div>
+<div class="field" id="f-cols"><label for="cols" id="cols-l">Columns (comma separated, blank for all)</label><input id="cols" value="id, name, email" autocomplete="off"></div>
+<div class="field" id="f-vals" hidden><label for="vals">Values (comma separated, same order as columns)</label><input id="vals" placeholder="Ada, ada@example.com, 30" autocomplete="off"></div>
+<div id="sec-where"><label style="font-weight:600">Conditions</label><div id="wh"></div><div class="action-row"><button type="button" class="secondary-btn" id="addw">Add condition</button></div></div>
+<div id="sec-sel">
+<div class="field-row"><div class="field"><label for="ord">Order by</label><input id="ord" placeholder="created_at" autocomplete="off"></div>
+<div class="field"><label for="dir">Direction</label><select id="dir"><option>ASC</option><option>DESC</option></select></div>
+<div class="field"><label for="lim">Limit</label><input id="lim" type="number" min="1" placeholder="100"></div></div></div>
+<div class="result"><div class="err" id="err" role="alert"></div><div class="mini-note" id="warn" role="status"></div><pre class="output-box mono" id="out"></pre><div class="action-row"><button type="button" class="primary-btn" data-copy="out">Copy SQL</button></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Choose a statement type, name your table and columns, then add conditions. For UPDATE and INSERT enter values in the same order as the columns. Text values are quoted and any single quote is doubled, numbers, true/false and NULL are left as literals.</p><p>Table and column names must be plain identifiers, which stops accidental or malicious fragments from slipping into the query. The tool warns when an UPDATE or DELETE has no WHERE clause. It builds standard SQL that works in MySQL, PostgreSQL and SQLite for common cases; always use parameterised queries in application code rather than pasting generated values.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is the SQL safe to run?</summary><p>Values are escaped, but the best practice in real applications is parameterised queries. Treat this as a drafting aid and review the statement before running it on important data.</p></details><details><summary>Does it support JOINs or GROUP BY?</summary><p>Not yet. It covers single-table SELECT, INSERT, UPDATE and DELETE.</p></details><details><summary>Which database does it target?</summary><p>Standard SQL that works on MySQL, PostgreSQL and SQLite for these statement types.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="qa"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const ID=/^[A-Za-z_][A-Za-z0-9_$]*(\.[A-Za-z_][A-Za-z0-9_$]*)*$/;
+const OPS=['=','!=','<','>','<=','>=','LIKE','IN','BETWEEN','IS NULL','IS NOT NULL'];
+let nw=0;
+function addWhere(c,o,v,j){
+  const d=document.createElement('div');d.className='field-row';d.style.alignItems='end';
+  d.innerHTML='<div class="field" style="max-width:90px"><label>Join</label><select class="wj"><option>AND</option><option>OR</option></select></div><div class="field"><label>Column</label><input class="wc" autocomplete="off"></div><div class="field"><label>Operator</label><select class="wo">'+OPS.map(x=>'<option>'+x+'</option>').join('')+'</select></div><div class="field"><label>Value</label><input class="wv" autocomplete="off" placeholder="IN: a, b, c · BETWEEN: 1, 10"></div><button type="button" class="secondary-btn rm" aria-label="Remove condition">×</button>';
+  if(c)d.querySelector('.wc').value=c;if(o)d.querySelector('.wo').value=o;if(v)d.querySelector('.wv').value=v;if(j)d.querySelector('.wj').value=j;
+  d.querySelector('.rm').onclick=()=>{d.remove();gen()};d.addEventListener('input',gen);$('wh').appendChild(d);nw++;
+}
+const split=s=>s.split(',').map(x=>x.trim()).filter(x=>x.length);
+function lit(v){v=String(v).trim();if(/^null$/i.test(v))return 'NULL';if(/^(true|false)$/i.test(v))return v.toUpperCase();if(/^-?\d+(\.\d+)?$/.test(v))return v;return "'"+v.replace(/'/g,"''")+"'"}
+function gen(){
+  const err=$('err'),warn=$('warn'),out=$('out');err.textContent='';warn.textContent='';out.textContent='';
+  const k=$('kind').value,t=$('tbl').value.trim();
+  $('f-vals').hidden=!(k==='INSERT'||k==='UPDATE');$('sec-where').hidden=(k==='INSERT');$('sec-sel').hidden=(k!=='SELECT');
+  $('cols-l').textContent=k==='SELECT'?'Columns (comma separated, blank for all)':'Columns (comma separated)';
+  if(!ID.test(t)){err.textContent='Table name must be letters, digits, underscores or dots, and cannot start with a digit.';return}
+  const cols=split($('cols').value);for(const c of cols){if(c!=='*'&&!ID.test(c)){err.textContent='Invalid column name: '+c;return}}
+  let where='',warns=[];
+  const rows=[...document.querySelectorAll('#wh .field-row')];const parts=[];
+  for(const r of rows){const c=r.querySelector('.wc').value.trim(),o=r.querySelector('.wo').value,v=r.querySelector('.wv').value;if(!c&&!v)continue;
+    if(!ID.test(c)){err.textContent='Invalid condition column: '+c;return}
+    let e;if(o==='IS NULL'||o==='IS NOT NULL')e=c+' '+o;
+    else if(o==='IN'){const l=split(v);if(!l.length){err.textContent='IN needs at least one value.';return}e=c+' IN ('+l.map(lit).join(', ')+')'}
+    else if(o==='BETWEEN'){const l=split(v);if(l.length!==2){err.textContent='BETWEEN needs exactly two values separated by a comma.';return}e=c+' BETWEEN '+lit(l[0])+' AND '+lit(l[1])}
+    else{if(v==='' ){err.textContent='Enter a value for '+c;return}e=c+' '+o+' '+lit(v)}
+    parts.push((parts.length?r.querySelector('.wj').value+' ':'')+e)}
+  if(parts.length)where='\nWHERE '+parts.join('\n  ');
+  let sql;
+  if(k==='SELECT'){sql='SELECT '+(cols.length?cols.join(', '):'*')+'\nFROM '+t+where;
+    const o=$('ord').value.trim();if(o){if(!ID.test(o)){err.textContent='Invalid ORDER BY column.';return}sql+='\nORDER BY '+o+' '+$('dir').value}
+    const l=parseInt($('lim').value,10);if(l>0)sql+='\nLIMIT '+l;
+    if(!cols.length)warns.push('SELECT * returns every column. Name the columns you need for faster, more predictable queries.')}
+  else{
+    const vals=split($('vals').value);
+    if(!cols.length){err.textContent='List the columns to '+(k==='INSERT'?'insert into.':'set.');return}
+    if(k==='INSERT'){if(vals.length!==cols.length){err.textContent='Provide '+cols.length+' value(s) to match the columns (you gave '+vals.length+').';return}
+      sql='INSERT INTO '+t+' ('+cols.join(', ')+')\nVALUES ('+vals.map(lit).join(', ')+');'}
+    else if(k==='UPDATE'){if(vals.length!==cols.length){err.textContent='Provide '+cols.length+' value(s) to match the columns (you gave '+vals.length+').';return}
+      sql='UPDATE '+t+'\nSET '+cols.map((c,i)=>c+' = '+lit(vals[i])).join(', ')+where;
+      if(!parts.length)warns.push('No WHERE clause: this will update every row in the table.')}
+    else{sql='DELETE FROM '+t+where;if(!parts.length)warns.push('No WHERE clause: this will delete every row in the table.')}}
+  if(k!=='INSERT'&&k!=='SELECT'&&!/;$/.test(sql))sql+=';';else if(k==='SELECT')sql+=';';
+  out.textContent=sql;warn.textContent=warns.join(' ');
+  if(warns.length)warn.style.color='var(--danger,#c0392b)';
+}
+['kind','tbl','cols','vals','ord','dir','lim'].forEach(i=>$(i).addEventListener('input',gen));
+$('addw').onclick=()=>{addWhere();gen()};
+addWhere('id','=','1');gen();
+
+</script>
+</body>
+</html>

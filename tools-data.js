@@ -35,7 +35,7 @@ window.AOP_TOOLS = [
   {n:'Break-even Calculator', d:'Units needed to cover your fixed costs.', c:'business', u:'break-even-calculator.html', k:'fixed costs units'},
   {n:'Invoice Calculator', d:'Line items, tax and totals for an invoice.', c:'business', u:'invoice-calculator.html', k:'billing totals'},
   {n:'Invoice Generator', d:'Create a printable invoice preview.', c:'business', u:'tools/invoice-generator/', k:'bill receipt pdf'},
-  {n:'Business Name Generator', d:'Brainstorm brandable business names.', c:'business', u:'website-tools.html?tool=business', k:'brand startup naming'},
+  {n:'Business Name Generator', d:'Brainstorm brandable business names.', c:'business', u:'tools/business-name-generator/', added:'2026-12-05', k:'brand startup naming'},
 
   // Loans & Cards
   {n:'Loans Overview', d:'Home, car, bike, personal and education loans explained.', c:'finance', u:'loans.html', k:'borrow interest rates', pop:1},
@@ -66,9 +66,9 @@ window.AOP_TOOLS = [
 
   // Website tools
   {n:'Word Counter', d:'Words, characters, sentences and reading time.', c:'website', u:'tools/word-counter/', k:'count characters text length', added:'2026-12-05'},
-  {n:'QR Code Generator', d:'Create a QR code for any link or text.', c:'website', u:'website-tools.html?tool=qr', k:'qrcode scan', pop:1},
+  {n:'QR Code Generator', d:'Create a QR code for any link or text.', c:'website', u:'tools/qr-code-generator/', added:'2026-12-05', k:'qrcode scan', pop:1},
   {n:'Password Generator', d:'Strong random passwords, made in your browser.', c:'website', u:'tools/password-generator/', k:'secure random', pop:1},
-  {n:'Barcode Generator', d:'Generate barcodes for products and labels.', c:'website', u:'website-tools.html?tool=barcode', k:'ean upc code128'},
+  {n:'Barcode Generator', d:'Generate barcodes for products and labels.', c:'website', u:'tools/barcode-generator/', added:'2026-12-05', k:'ean upc code128'},
   {n:'URL Shortener', d:'Shorten long links.', c:'website', u:'website-tools.html?tool=shortener', k:'link short'},
   {n:'Meta Tag Generator', d:'Generate SEO and social meta tags.', c:'website', u:'tools/meta-tag-generator/', k:'seo open graph'},
   {n:'Favicon Generator', d:'Create a favicon for your site.', c:'website', u:'tools/favicon-generator/', k:'icon'},
@@ -78,16 +78,14 @@ window.AOP_TOOLS = [
 
   // QA
   {n:'XPath Tester', d:'Evaluate XPath on HTML or XML and see the matches.', c:'qa', u:'tools/xpath-tester/', k:'selector xml html selenium', added:'2026-12-05'},
-  {n:'Test Case Generator', d:'Draft structured test cases from a feature.', c:'qa', u:'testing-tools.html?tool=test-case-generator', k:'testing qa scenario'},
+  {n:'Test Case Generator', d:'Positive, negative and boundary cases from your fields.', c:'qa', u:'tools/test-case-generator/', added:'2026-12-05', k:'testing qa scenario'},
   {n:'Bug Report Generator', d:'Write a clear, reproducible bug report.', c:'qa', u:'testing-tools.html?tool=bug-report-generator', k:'defect jira'},
-  {n:'Test Data Generator', d:'Create CSV test data fast.', c:'qa', u:'testing-tools.html?tool=test-data-generator', k:'csv sample fake'},
-  {n:'Random Test Data', d:'Random names, emails and values for testing.', c:'qa', u:'testing-tools.html?tool=random-test-data-generator', k:'user data fake'},
-  {n:'SQL Query Generator', d:'Generate common SQL queries.', c:'qa', u:'testing-tools.html?tool=sql-query-generator', k:'database select'},
+  {n:'Test Data Generator', d:'Schema-based fake CSV and JSON, with optional seed.', c:'qa', u:'tools/test-data-generator/', added:'2026-12-05', k:'csv sample fake'},
+  {n:'SQL Query Builder', d:'Build SELECT, INSERT, UPDATE and DELETE safely.', c:'qa', u:'tools/sql-query-builder/', added:'2026-12-05', k:'database select'},
 
   // Career
   {n:'ATS Resume Builder', d:'Build a recruiter-friendly resume.', c:'career', u:'resume-builder.html', k:'cv curriculum vitae', pop:1},
-  {n:'Resume Analyzer', d:'Score your resume against a job.', c:'career', u:'career-tools.html?tool=resume-analyzer', k:'ats cv'},
-  {n:'Job Description Analyzer', d:'Pull out the skills a job really wants.', c:'career', u:'career-tools.html?tool=job-description-analyzer', k:'keywords jd'},
+  {n:'Resume & Job Match Analyzer', d:'See which job keywords your resume covers.', c:'career', u:'tools/resume-job-match-analyzer/', added:'2026-12-05', k:'ats cv'},
   {n:'Mock Interview', d:'Practice answering interview questions.', c:'career', u:'career-tools.html?tool=mock-interview', k:'interview prep'},
   {n:'QA Interview Questions', d:'Generate QA interview questions.', c:'career', u:'career-tools.html?tool=qa-interview-question-generator', k:'testing interview'},
 

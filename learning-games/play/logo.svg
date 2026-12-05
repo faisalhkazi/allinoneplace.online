@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Frolikarsh logo (original): bubbly "F" and "A" on a bright tile, with stars and confetti. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="0.55" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef08a"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#tile)"/>
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#glow)"/>
+
+  <!-- confetti -->
+  <circle cx="92" cy="96" r="12" fill="#fde047"/>
+  <circle cx="430" cy="410" r="14" fill="#a5f3fc"/>
+  <circle cx="74" cy="404" r="9" fill="#86efac"/>
+  <circle cx="250" cy="66" r="8" fill="#ffffff" opacity="0.8"/>
+  <rect x="402" y="200" width="22" height="10" rx="5" transform="rotate(35 413 205)" fill="#86efac"/>
+  <rect x="118" y="440" width="24" height="10" rx="5" transform="rotate(-25 130 445)" fill="#fde047"/>
+  <rect x="300" y="444" width="20" height="9" rx="4.5" transform="rotate(20 310 448)" fill="#ffffff" opacity="0.85"/>
+
+  <!-- star -->
+  <path d="M410 70 l15 31 34 5 -25 23 6 34 -30 -16 -30 16 6 -34 -25 -23 34 -5 z" fill="#fde047" stroke="#1e1b4b" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- F (tilted left) -->
+  <g transform="translate(92 138) rotate(-8 75 125)">
+    <path d="M0 0 H150 V56 H62 V100 H130 V156 H62 V250 H0 Z" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="30" stroke-linejoin="round" transform="translate(6 10)" opacity="0.35"/>
+    <path d="M0 0 H150 V56 H62 V100 H130 V156 H62 V250 H0 Z" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="28" stroke-linejoin="round"/>
+    <path d="M0 0 H150 V56 H62 V100 H130 V156 H62 V250 H0 Z" fill="url(#f)" stroke="url(#f)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M14 14 H70" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- A (tilted right) -->
+  <g transform="translate(250 130) rotate(8 90 125)">
+    <path d="M60 0 H120 L180 250 H120 L109 204 H71 L60 250 H0 Z M90 58 L110 160 H70 Z" fill-rule="evenodd" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="30" stroke-linejoin="round" transform="translate(6 10)" opacity="0.35"/>
+    <path d="M60 0 H120 L180 250 H120 L109 204 H71 L60 250 H0 Z M90 58 L110 160 H70 Z" fill-rule="evenodd" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="28" stroke-linejoin="round"/>
+    <path d="M60 0 H120 L180 250 H120 L109 204 H71 L60 250 H0 Z M90 58 L110 160 H70 Z" fill-rule="evenodd" fill="url(#a)" stroke="url(#a)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M68 16 H100" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- smile -->
+  <path d="M196 418 Q256 458 316 418" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+</svg>

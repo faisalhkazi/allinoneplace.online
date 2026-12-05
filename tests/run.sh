@@ -8,7 +8,7 @@ if ! curl -s -o /dev/null http://127.0.0.1:8765/; then
   trap 'kill $SRV 2>/dev/null' EXIT; sleep 1
 fi
 rc=0
-for t in links freelance smoke tooltest dash inline rebuilt mon a11y resume calc reportcard; do
+for t in links freelance smoke tooltest dash inline rebuilt mon a11y resume calc reportcard idcard games; do
   echo "== $t"; out=$($PY tests/$t.py 2>&1); echo "$out" | grep -E "FAIL|findings|done|Error" | head -15
   echo "$out" | grep -qE "^FAIL |FAILS:? \[.+\]" && rc=1
 done

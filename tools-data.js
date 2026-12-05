@@ -105,6 +105,7 @@ window.AOP_TOOLS = [
   // Teacher Toolkit
   {n:'Report Card Maker', d:'Report cards for the whole class from one spreadsheet.', c:'teacher', u:'tools/report-card-maker/', k:'marks school student progress pdf', added:'2026-12-05', pop:1},
   {n:'Student ID Card Maker', d:'ID cards with photos and QR codes for the whole class.', c:'teacher', u:'tools/student-id-card-maker/', k:'id card badge photo student school print', added:'2026-12-05', pop:1},
+  {n:'Learning Games', d:'500 free games for Class 1 to 10. Play now, no login.', c:'teacher', u:'tools/learning-games/', k:'games quiz kids students class maths english science icse play', added:'2026-12-05', pop:1},
 
   // Create & Learn
   {n:'Website Builder', d:'Start a site from a ready-made template.', c:'create', u:'website-builder.html', k:'template html', added:'2026-09-27'},

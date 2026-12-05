@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Calculator: Days Between Dates, Add or Subtract Time | All in One Place</title>
+<meta name="description" content="Find the number of days between two dates, or add and subtract days, weeks, months and years from a date. Free, instant and private.">
+<link rel="canonical" href="https://allinoneplace.online/tools/date-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Date Calculator: Days Between Dates, Add or Subtract Time | All in One Place">
+<meta property="og:description" content="Find the number of days between two dates, or add and subtract days, weeks, months and years from a date. Free, instant and private.">
+<meta property="og:url" content="https://allinoneplace.online/tools/date-calculator/">
+<meta property="og:site_name" content="All in One Place">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Date Calculator", "url": "https://allinoneplace.online/tools/date-calculator/", "description": "Find the number of days between two dates, or add and subtract days, weeks, months and years from a date. Free, instant and private.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://allinoneplace.online/?c=calculators"}, {"@type": "ListItem", "position": 3, "name": "Date Calculator", "item": "https://allinoneplace.online/tools/date-calculator/"}]}]</script>
+</head>
+<body class="ds" data-tool="date-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=calculators#browse">Calculators</a></li><li aria-current="page">Date Calculator</li></ol>
+<h1>Date Calculator</h1>
+<p class="lede">Count the days between two dates, or add and subtract time from a date.</p>
+<section class="tool-panel" aria-label="Date Calculator">
+<div class="toggle-row" id="mode"><button type="button" data-m="diff" class="active">Between two dates</button><button type="button" data-m="add">Add or subtract</button></div>
+<div id="p-diff">
+  <div class="field-row"><div class="field"><label for="d1">Start date</label><input id="d1" type="date"></div><div class="field"><label for="d2">End date</label><input id="d2" type="date"></div></div>
+  <div class="action-row"><button type="button" class="secondary-btn" id="swap">Swap dates</button><button type="button" class="secondary-btn" id="today1">Start = today</button></div>
+</div>
+<div id="p-add" hidden>
+  <div class="field"><label for="d3">Start date</label><input id="d3" type="date"></div>
+  <div class="field-row"><div class="field"><label for="op">Operation</label><select id="op"><option value="1">Add</option><option value="-1">Subtract</option></select></div><div class="field"><label for="amt">Amount</label><input id="amt" type="number" value="30" min="0" step="1" inputmode="numeric"></div></div>
+  <div class="field"><label for="unit">Unit</label><select id="unit"><option value="d">Days</option><option value="w">Weeks</option><option value="m">Months</option><option value="y">Years</option></select></div>
+</div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>For the gap between two dates, the calculator works out whole years, then whole months, then the days left over, and also shows the total number of days. Dates are handled as calendar dates, so daylight saving changes never add or remove a day.</p>
+<p>When you add or subtract months or years, the day of the month is kept where possible. If the target month is shorter, the result moves to that month's last day.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Does the calculator include the end date?</summary><p>The total days figure is the difference between the two dates, so 1 January to 2 January is 1 day. The weekday count includes the start date and excludes the end date.</p></details><details><summary>Does it remove public holidays?</summary><p>No. Weekdays are Monday to Friday only, because holidays differ by country and region.</p></details><details><summary>Are my dates sent anywhere?</summary><p>No. The calculation runs in your browser and nothing is uploaded.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="calculators"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+const pad=n=>String(n).padStart(2,'0');
+const isoLocal=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null};
+const dim=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate();
+const longDate=d=>d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+function ymd(a,b){let y=b.getUTCFullYear()-a.getUTCFullYear(),m=b.getUTCMonth()-a.getUTCMonth(),d=b.getUTCDate()-a.getUTCDate();
+  if(d<0){m--;const pm=b.getUTCMonth()===0?11:b.getUTCMonth()-1,py=b.getUTCMonth()===0?b.getUTCFullYear()-1:b.getUTCFullYear();d+=dim(py,pm)}
+  if(m<0){y--;m+=12}return{y,m,d}}
+function weekdays(a,b){let n=0;for(let t=a.getTime();t<b.getTime();t+=864e5){const w=new Date(t).getUTCDay();if(w!==0&&w!==6)n++}return n}
+function addMonths(d,n){const y=d.getUTCFullYear(),m=d.getUTCMonth()+n,day=d.getUTCDate();const ty=y+Math.floor(m/12),tm=((m%12)+12)%12;return new Date(Date.UTC(ty,tm,Math.min(day,dim(ty,tm))))}
+let mode='diff';
+function stat(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'}
+function calc(){
+  const out=$('out'),err=$('err');err.textContent='';out.innerHTML='';
+  if(mode==='diff'){
+    let a=parse($('d1').value),b=parse($('d2').value);
+    if(!a||!b){err.textContent='Choose both dates.';return}
+    let note='';if(b<a){[a,b]=[b,a];note='The end date is before the start date, so the dates were swapped for the calculation.'}
+    const days=Math.round((b-a)/864e5),r=ymd(a,b),w=Math.floor(days/7);
+    out.innerHTML='<div class="result-row primary"><span class="label">Difference</span><span class="value">'+r.y+'y '+r.m+'m '+r.d+'d</span></div><div class="stat-grid">'+
+      stat(days.toLocaleString(),'total days')+stat(w+' wk '+(days%7)+' d','weeks and days')+stat(weekdays(a,b).toLocaleString(),'weekdays (Mon–Fri)')+stat((r.y*12+r.m)+' mo '+r.d+' d','months and days')+'</div>'+
+      (note?'<p class="mini-note">'+note+'</p>':'')+'<p class="mini-note">Weekdays count the start date and exclude the end date. Public holidays are not removed.</p>';
+  }else{
+    const s=parse($('d3').value),n=parseInt($('amt').value,10);
+    if(!s){err.textContent='Choose a start date.';return}
+    if(!Number.isFinite(n)||n<0){err.textContent='Enter a whole number of 0 or more.';return}
+    const sign=+$('op').value,u=$('unit').value;let r;
+    if(u==='d'||u==='w')r=new Date(s.getTime()+sign*n*(u==='w'?7:1)*864e5);else r=addMonths(s,sign*n*(u==='y'?12:1));
+    out.innerHTML='<div class="result-row primary"><span class="label">'+(sign>0?'Result':'Result')+'</span><span class="value" id="res">'+longDate(r)+'</span></div><p class="mini-note">'+r.toISOString().slice(0,10)+'. When a month is shorter, the date moves to its last day (31 Jan + 1 month = end of February).</p>';
+  }
+}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('active',x===b));$('p-diff').hidden=mode!=='diff';$('p-add').hidden=mode!=='add';calc()});
+['d1','d2','d3','op','amt','unit'].forEach(id=>$(id).addEventListener('input',calc));
+$('swap').onclick=()=>{const t=$('d1').value;$('d1').value=$('d2').value;$('d2').value=t;calc()};
+$('today1').onclick=()=>{$('d1').value=isoLocal(new Date());calc()};
+const now=new Date(),later=new Date(now.getTime()+30*864e5);
+$('d1').value=isoLocal(now);$('d2').value=isoLocal(later);$('d3').value=isoLocal(now);calc();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Compare: Find Differences Between Two JSON Documents | All in One Place</title>
+<meta name="description" content="Compare two JSON documents and see every added, removed and changed value with its path. Key order is ignored. Runs in your browser.">
+<link rel="canonical" href="https://allinoneplace.online/tools/json-compare/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JSON Compare: Find Differences Between Two JSON Documents | All in One Place">
+<meta property="og:description" content="Compare two JSON documents and see every added, removed and changed value with its path. Key order is ignored. Runs in your browser.">
+<meta property="og:url" content="https://allinoneplace.online/tools/json-compare/">
+<meta property="og:site_name" content="All in One Place">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "JSON Compare", "url": "https://allinoneplace.online/tools/json-compare/", "description": "Compare two JSON documents and see every added, removed and changed value with its path. Key order is ignored. Runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Developer", "item": "https://allinoneplace.online/?c=developer"}, {"@type": "ListItem", "position": 3, "name": "JSON Compare", "item": "https://allinoneplace.online/tools/json-compare/"}]}]</script>
+</head>
+<body class="ds" data-tool="json-compare">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=developer#browse">Developer</a></li><li aria-current="page">JSON Compare</li></ol>
+<h1>JSON Compare</h1>
+<p class="lede">Paste two JSON documents to see exactly what was added, removed or changed.</p>
+<section class="tool-panel" aria-label="JSON Compare">
+<div class="field-row"><div class="field"><label for="a">Original JSON</label><textarea id="a" class="mono" style="min-height:200px" spellcheck="false">{"name":"Ada","age":36,"tags":["math","code"],"address":{"city":"London"}}</textarea></div>
+<div class="field"><label for="b">Changed JSON</label><textarea id="b" class="mono" style="min-height:200px" spellcheck="false">{"name":"Ada","age":37,"tags":["math","code","poet"],"address":{"city":"Paris","zip":"75001"}}</textarea></div></div>
+<div class="action-row"><button type="button" class="primary-btn" id="go">Compare</button><button type="button" class="secondary-btn" id="swap">Swap sides</button></div>
+<div class="err" id="err" role="alert"></div><div id="out" aria-live="polite"></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Both documents are parsed and compared value by value. Objects are matched by key, so the order of keys does not matter. Arrays are compared position by position, so inserting an item near the start will show later items as changed.</p>
+<p>Each difference is listed with a path such as <code>$.address.city</code> or <code>$.tags[2]</code>, where <code>$</code> is the top level. A value is “added” if only the changed document has it, “removed” if only the original has it, and “changed” if both have it with different values or types.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Does key order matter?</summary><p>No. {"a":1,"b":2} and {"b":2,"a":1} are identical.</p></details><details><summary>How are arrays compared?</summary><p>Item by item at the same position. If your arrays are lists where order does not matter, sort them first.</p></details><details><summary>Is my JSON uploaded?</summary><p>No. Both documents are compared in your browser.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="developer"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+const kind=v=>v===null?'null':Array.isArray(v)?'array':typeof v;
+const path=(p,k)=>typeof k==='number'?p+'['+k+']':(/^[A-Za-z_$][\w$]*$/.test(k)?p+'.'+k:p+'['+JSON.stringify(k)+']');
+function diff(a,b,p,o){const ka=kind(a),kb=kind(b);
+  if(ka!==kb){o.push(['chg',p,a,b]);return}
+  if(ka==='object'){const keys=[...new Set([...Object.keys(a),...Object.keys(b)])];keys.forEach(k=>{const q=path(p,k);if(!(k in a))o.push(['add',q,undefined,b[k]]);else if(!(k in b))o.push(['del',q,a[k],undefined]);else diff(a[k],b[k],q,o)})}
+  else if(ka==='array'){const n=Math.max(a.length,b.length);for(let i=0;i<n;i++){const q=path(p,i);if(i>=a.length)o.push(['add',q,undefined,b[i]]);else if(i>=b.length)o.push(['del',q,a[i],undefined]);else diff(a[i],b[i],q,o)}}
+  else if(a!==b)o.push(['chg',p,a,b])}
+const show=v=>esc(JSON.stringify(v));
+function run(){
+  const err=$('err'),out=$('out');err.textContent='';out.innerHTML='';let a,b;
+  try{a=JSON.parse($('a').value)}catch(e){err.textContent='Original JSON is not valid: '+e.message;return}
+  try{b=JSON.parse($('b').value)}catch(e){err.textContent='Changed JSON is not valid: '+e.message;return}
+  const o=[];diff(a,b,'$',o);
+  if(!o.length){out.innerHTML='<div class="output-box" id="same">The two documents are identical.</div>';return}
+  const c={add:0,del:0,chg:0};o.forEach(x=>c[x[0]]++);
+  out.innerHTML='<div class="stat-grid"><div class="stat"><b class="diff-add" id="n-add">'+c.add+'</b><span>added</span></div><div class="stat"><b class="diff-del" id="n-del">'+c.del+'</b><span>removed</span></div><div class="stat"><b class="diff-chg" id="n-chg">'+c.chg+'</b><span>changed</span></div></div><div class="output-box" id="lines">'+
+   o.map(x=>x[0]==='add'?'<span class="diff-add">+ '+esc(x[1])+': '+show(x[3])+'</span>':x[0]==='del'?'<span class="diff-del">− '+esc(x[1])+': '+show(x[2])+'</span>':'<span class="diff-chg">~ '+esc(x[1])+': '+show(x[2])+' → '+show(x[3])+'</span>').join('\n')+'</div>';
+}
+$('go').onclick=run;$('swap').onclick=()=>{const t=$('a').value;$('a').value=$('b').value;$('b').value=t;run()};run();
+
+</script>
+</body>
+</html>

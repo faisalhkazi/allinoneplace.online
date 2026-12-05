@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount Calculator: Sale Price, Savings and Percent Off | All in One Place</title>
+<meta name="description" content="Work out the sale price after one or two discounts, add tax, or find the percentage off from an original and sale price.">
+<link rel="canonical" href="https://allinoneplace.online/tools/discount-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Discount Calculator: Sale Price, Savings and Percent Off | All in One Place">
+<meta property="og:description" content="Work out the sale price after one or two discounts, add tax, or find the percentage off from an original and sale price.">
+<meta property="og:url" content="https://allinoneplace.online/tools/discount-calculator/">
+<meta property="og:site_name" content="All in One Place">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Discount Calculator", "url": "https://allinoneplace.online/tools/discount-calculator/", "description": "Work out the sale price after one or two discounts, add tax, or find the percentage off from an original and sale price.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://allinoneplace.online/?c=calculators"}, {"@type": "ListItem", "position": 3, "name": "Discount Calculator", "item": "https://allinoneplace.online/tools/discount-calculator/"}]}]</script>
+</head>
+<body class="ds" data-tool="discount-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=calculators#browse">Calculators</a></li><li aria-current="page">Discount Calculator</li></ol>
+<h1>Discount Calculator</h1>
+<p class="lede">See your final price and how much you save, or work out the percent off.</p>
+<section class="tool-panel" aria-label="Discount Calculator">
+<div class="toggle-row" id="mode"><button type="button" data-m="price" class="active">Find the sale price</button><button type="button" data-m="pct">Find the percent off</button></div>
+<div id="p-price">
+  <div class="field-row"><div class="field"><label for="orig">Original price</label><input id="orig" type="number" value="200" min="0" step="any" inputmode="decimal"></div><div class="field"><label for="d1">Discount (%)</label><input id="d1" type="number" value="25" min="0" max="100" step="any" inputmode="decimal"></div></div>
+  <div class="field-row"><div class="field"><label for="d2">Extra discount (%) <small>optional</small></label><input id="d2" type="number" value="" min="0" max="100" step="any" inputmode="decimal" placeholder="0"></div><div class="field"><label for="tax">Sales tax (%) <small>optional</small></label><input id="tax" type="number" value="" min="0" step="any" inputmode="decimal" placeholder="0"></div></div>
+</div>
+<div id="p-pct" hidden><div class="field-row"><div class="field"><label for="o2">Original price</label><input id="o2" type="number" value="80" min="0" step="any" inputmode="decimal"></div><div class="field"><label for="s2">Sale price</label><input id="s2" type="number" value="60" min="0" step="any" inputmode="decimal"></div></div></div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>A discount of <strong>d%</strong> leaves you paying <strong>price × (1 − d/100)</strong>. When there is an extra discount, the second percentage applies to the already reduced price, so 25% followed by 10% is a 32.5% saving, not 35%.</p>
+<p>To find the percent off from two prices, divide the difference by the original price: <strong>(original − sale) ÷ original × 100</strong>.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Why is 25% plus 10% not 35% off?</summary><p>The second discount is taken from the reduced price. 200 becomes 150 after 25%, then 135 after another 10%, which is 32.5% off overall.</p></details><details><summary>Is tax added before or after the discount?</summary><p>Most shops apply tax to the discounted price, which is how this calculator does it. Check your local rules if you need to be exact.</p></details><details><summary>Can I use it for price increases?</summary><p>Yes. In the percent mode, a sale price higher than the original shows as a price increase.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="calculators"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+let mode='price';
+const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:0};
+const row=(l,v,p)=>'<div class="result-row'+(p?' primary':'')+'"><span class="label">'+l+'</span><span class="value">'+v+'</span></div>';
+function calc(){
+  const out=$('out'),err=$('err');err.textContent='';out.innerHTML='';
+  if(mode==='price'){
+    const o=num('orig'),a=num('d1'),b=num('d2'),t=num('tax');
+    if(o<0||a<0||b<0||t<0||a>100||b>100){err.textContent='Enter a price of 0 or more and discounts between 0 and 100.';return}
+    const after=o*(1-a/100)*(1-b/100),save=o-after,eff=o?save/o*100:0,total=after*(1+t/100);
+    out.innerHTML=row('Price after discount',fmt(after),true)+row('You save',fmt(save)+' ('+fmt(eff)+'%)')+(t?row('Tax',fmt(after*t/100))+row('Total with tax',fmt(total)):'');
+  }else{
+    const o=num('o2'),s=num('s2');
+    if(o<=0){err.textContent='Original price must be more than 0.';return}
+    if(s<0){err.textContent='Sale price cannot be negative.';return}
+    const save=o-s,pct=save/o*100;
+    out.innerHTML=row(pct>=0?'Percent off':'Price increase',fmt(Math.abs(pct))+'%',true)+row(pct>=0?'You save':'Extra cost',fmt(Math.abs(save)));
+  }
+}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('active',x===b));$('p-price').hidden=mode!=='price';$('p-pct').hidden=mode!=='pct';calc()});
+['orig','d1','d2','tax','o2','s2'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary Calculator: Hourly, Daily, Weekly, Monthly and Yearly Pay | All in One Place</title>
+<meta name="description" content="Convert any pay rate between hourly, daily, weekly, bi-weekly, monthly and annual. Set your own hours and weeks. Free and private.">
+<link rel="canonical" href="https://allinoneplace.online/tools/salary-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salary Calculator: Hourly, Daily, Weekly, Monthly and Yearly Pay | All in One Place">
+<meta property="og:description" content="Convert any pay rate between hourly, daily, weekly, bi-weekly, monthly and annual. Set your own hours and weeks. Free and private.">
+<meta property="og:url" content="https://allinoneplace.online/tools/salary-calculator/">
+<meta property="og:site_name" content="All in One Place">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Salary Calculator", "url": "https://allinoneplace.online/tools/salary-calculator/", "description": "Convert any pay rate between hourly, daily, weekly, bi-weekly, monthly and annual. Set your own hours and weeks. Free and private.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://allinoneplace.online/?c=calculators"}, {"@type": "ListItem", "position": 3, "name": "Salary Calculator", "item": "https://allinoneplace.online/tools/salary-calculator/"}]}]</script>
+</head>
+<body class="ds" data-tool="salary-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=calculators#browse">Calculators</a></li><li aria-current="page">Salary Calculator</li></ol>
+<h1>Salary Calculator</h1>
+<p class="lede">Turn one pay figure into every other pay period, using your own working hours.</p>
+<section class="tool-panel" aria-label="Salary Calculator">
+<div class="field-row"><div class="field"><label for="amount">Pay amount</label><input id="amount" type="number" value="25" min="0" step="any" inputmode="decimal"></div><div class="field"><label for="per">Paid per</label><select id="per"><option value="hour">Hour</option><option value="day">Day</option><option value="week">Week</option><option value="biweek">Two weeks</option><option value="month">Month</option><option value="year">Year</option></select></div></div>
+<div class="field-row"><div class="field"><label for="hpw">Hours per week</label><input id="hpw" type="number" value="40" min="1" max="168" step="any" inputmode="decimal"></div><div class="field"><label for="dpw">Days per week</label><input id="dpw" type="number" value="5" min="1" max="7" step="any" inputmode="decimal"></div></div>
+<div class="field-row"><div class="field"><label for="wpy">Paid weeks per year</label><input id="wpy" type="number" value="52" min="1" max="53" step="any" inputmode="decimal"></div><div class="field"><label for="cur">Currency symbol <small>optional</small></label><input id="cur" type="text" value="" maxlength="4" placeholder="$"></div></div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Your pay is first converted to a yearly figure using the hours, days and paid weeks you enter, then that yearly figure is divided back into every other period. For example, 25 per hour at 40 hours a week for 52 weeks is 52,000 a year, 4,333.33 a month and 1,000 a week.</p>
+<p>Change the hours or weeks to match part-time work, unpaid holidays or a four-day week. The results are gross pay. For take-home pay, use the income tax calculator with your own tax brackets.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is this gross or net pay?</summary><p>Gross. Tax, insurance and other deductions are not subtracted. The income tax calculator can estimate tax from brackets you enter.</p></details><details><summary>Why is monthly pay not weekly pay times four?</summary><p>A year has about 4.33 weeks per month, not 4. This calculator uses annual pay divided by 12.</p></details><details><summary>Can I use another currency?</summary><p>Yes. The numbers are the same in any currency; the symbol box only adds a label to the results.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="calculators"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+const g=id=>parseFloat($(id).value);
+function calc(){
+  const err=$('err'),out=$('out');err.textContent='';out.innerHTML='';
+  const a=g('amount'),hpw=g('hpw'),dpw=g('dpw'),wpy=g('wpy'),per=$('per').value,c=$('cur').value.trim();
+  if(![a,hpw,dpw,wpy].every(Number.isFinite)||a<0||hpw<=0||dpw<=0||wpy<=0){err.textContent='Enter positive numbers for hours, days and weeks, and a pay amount of 0 or more.';return}
+  const toYear={hour:hpw*wpy,day:dpw*wpy,week:wpy,biweek:wpy/2,month:12,year:1}[per];
+  const year=a*toYear,hour=year/(hpw*wpy),rows=[['Hourly',hour],['Daily',hour*hpw/dpw],['Weekly',year/wpy],['Every two weeks',year/wpy*2],['Monthly',year/12],['Annual',year]];
+  out.innerHTML=rows.map((r,i)=>'<div class="result-row'+(i===5?' primary':'')+'"><span class="label">'+r[0]+'</span><span class="value">'+esc(c)+fmt(r[1])+'</span></div>').join('')+
+   '<p class="mini-note">These are gross figures before tax and deductions. Monthly pay is the annual amount divided by 12.</p>';
+}
+['amount','per','hpw','dpw','wpy','cur'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+</script>
+</body>
+</html>

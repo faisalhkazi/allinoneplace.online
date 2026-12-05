@@ -16,6 +16,10 @@ window.AOP_CATEGORIES = [
 
 window.AOP_TOOLS = [
   // Calculators
+  {n:'Date Calculator', d:'Days between dates, or add and subtract time.', c:'calculators', u:'tools/date-calculator/', k:'days between weekdays add subtract', added:'2026-12-05'},
+  {n:'Discount Calculator', d:'Sale price, savings and percent off.', c:'calculators', u:'tools/discount-calculator/', k:'sale percent off coupon', added:'2026-12-05'},
+  {n:'Salary Calculator', d:'Convert pay between hourly, monthly and yearly.', c:'calculators', u:'tools/salary-calculator/', k:'wage hourly annual pay', added:'2026-12-05'},
+  {n:'Income Tax Calculator', d:'Estimate tax from your own brackets.', c:'calculators', u:'tools/income-tax-calculator/', k:'slabs progressive take home', added:'2026-12-05'},
   {n:'Scientific Calculator', d:'Advanced math, functions and memory.', c:'calculators', u:'calculator.html', k:'math trig log sqrt', pop:1},
   {n:'Percentage Calculator', d:'Percent of, change and difference in one place.', c:'calculators', u:'percentage-calculator.html', k:'percent discount increase', pop:1},
   {n:'Age Calculator', d:'Exact age in years, months and days.', c:'calculators', u:'age-calculator.html', k:'birthday date of birth', pop:1},
@@ -24,6 +28,7 @@ window.AOP_TOOLS = [
   {n:'Tip Calculator', d:'Split a bill and add a tip in seconds.', c:'calculators', u:'tip-calculator.html', k:'bill split restaurant'},
 
   // Business
+  {n:'Business Expense Calculator', d:'Monthly, annual and first-year costs with CSV export.', c:'business', u:'tools/business-expense-calculator/', k:'costs budget spending', added:'2026-12-05'},
   {n:'GST Calculator', d:'Add or remove GST and see CGST and SGST.', c:'business', u:'gst-calculator.html', k:'tax vat inclusive exclusive', pop:1},
   {n:'Profit Margin Calculator', d:'Profit, margin and markup from cost and price.', c:'business', u:'profit-margin-calculator.html', k:'gross margin selling price'},
   {n:'Markup Calculator', d:'Find the selling price for a target markup.', c:'business', u:'markup-calculator.html', k:'pricing cost'},
@@ -42,6 +47,10 @@ window.AOP_TOOLS = [
   {n:'Credit Cards Guide', d:'How to choose a credit card. Comparisons coming soon.', c:'finance', u:'credit-cards.html', k:'rewards cashback bank', pop:1},
 
   // Developer
+  {n:'URL Encoder / Decoder', d:'Percent-encode and decode URLs and query strings.', c:'developer', u:'tools/url-encoder-decoder/', k:'percent encode query', added:'2026-12-05'},
+  {n:'Hash Generator', d:'MD5, SHA-1, SHA-256 and SHA-512 of any text.', c:'developer', u:'tools/hash-generator/', k:'md5 sha checksum', added:'2026-12-05'},
+  {n:'JSON Compare', d:'See what was added, removed or changed between two JSON documents.', c:'developer', u:'tools/json-compare/', k:'diff difference', added:'2026-12-05'},
+  {n:'HTTP Request Builder', d:'Generate cURL, fetch and Python code for a request.', c:'developer', u:'tools/http-request-builder/', k:'curl api request code', added:'2026-12-05'},
   {n:'JSON Formatter', d:'Beautify and minify JSON instantly.', c:'developer', u:'api-tools.html?tool=jsonfmt', k:'pretty print beautify', pop:1},
   {n:'JSON Validator', d:'Check JSON syntax and find the error.', c:'developer', u:'api-tools.html?tool=jsonvalid', k:'lint syntax'},
   {n:'API Response Formatter', d:'Make raw API responses readable.', c:'developer', u:'api-tools.html?tool=api-response-formatter', k:'rest http'},
@@ -56,6 +65,7 @@ window.AOP_TOOLS = [
   {n:'File Converter', d:'Convert common text, data and office files.', c:'developer', u:'file-converter.html', k:'pdf docx xlsx pptx csv'},
 
   // Website tools
+  {n:'Word Counter', d:'Words, characters, sentences and reading time.', c:'website', u:'tools/word-counter/', k:'count characters text length', added:'2026-12-05'},
   {n:'QR Code Generator', d:'Create a QR code for any link or text.', c:'website', u:'website-tools.html?tool=qr', k:'qrcode scan', pop:1},
   {n:'Password Generator', d:'Strong random passwords, made in your browser.', c:'website', u:'website-tools.html?tool=password', k:'secure random', pop:1},
   {n:'Barcode Generator', d:'Generate barcodes for products and labels.', c:'website', u:'website-tools.html?tool=barcode', k:'ean upc code128'},
@@ -67,6 +77,7 @@ window.AOP_TOOLS = [
   {n:'Website Monitor', d:'Check whether a site responds.', c:'website', u:'website-monitor.html', k:'uptime availability'},
 
   // QA
+  {n:'XPath Tester', d:'Evaluate XPath on HTML or XML and see the matches.', c:'qa', u:'tools/xpath-tester/', k:'selector xml html selenium', added:'2026-12-05'},
   {n:'Test Case Generator', d:'Draft structured test cases from a feature.', c:'qa', u:'testing-tools.html?tool=test-case-generator', k:'testing qa scenario'},
   {n:'Bug Report Generator', d:'Write a clear, reproducible bug report.', c:'qa', u:'testing-tools.html?tool=bug-report-generator', k:'defect jira'},
   {n:'Test Data Generator', d:'Create CSV test data fast.', c:'qa', u:'testing-tools.html?tool=test-data-generator', k:'csv sample fake'},

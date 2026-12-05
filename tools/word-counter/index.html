@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Counter: Count Words, Characters, Sentences and Reading Time | All in One Place</title>
+<meta name="description" content="Count words, characters, sentences, paragraphs and lines as you type. See reading time, speaking time and the most used words.">
+<link rel="canonical" href="https://allinoneplace.online/tools/word-counter/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Word Counter: Count Words, Characters, Sentences and Reading Time | All in One Place">
+<meta property="og:description" content="Count words, characters, sentences, paragraphs and lines as you type. See reading time, speaking time and the most used words.">
+<meta property="og:url" content="https://allinoneplace.online/tools/word-counter/">
+<meta property="og:site_name" content="All in One Place">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Counter", "url": "https://allinoneplace.online/tools/word-counter/", "description": "Count words, characters, sentences, paragraphs and lines as you type. See reading time, speaking time and the most used words.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Website Tools", "item": "https://allinoneplace.online/?c=website"}, {"@type": "ListItem", "position": 3, "name": "Word Counter", "item": "https://allinoneplace.online/tools/word-counter/"}]}]</script>
+</head>
+<body class="ds" data-tool="word-counter">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=website#browse">Website Tools</a></li><li aria-current="page">Word Counter</li></ol>
+<h1>Word Counter</h1>
+<p class="lede">Paste or type your text to count words and characters, and see how long it takes to read.</p>
+<section class="tool-panel" aria-label="Word Counter">
+<div class="field"><label for="txt">Your text</label><textarea id="txt" style="min-height:220px" placeholder="Start typing or paste your text here…"></textarea></div>
+<div class="stat-grid" id="stats"></div>
+<div id="kw"></div>
+<div class="action-row"><button type="button" class="secondary-btn" data-copy="txt">Copy text</button><button type="button" class="secondary-btn" id="clr">Clear</button></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>A word is a run of letters or numbers, so “well-known” and “don’t” each count as one word. Characters are counted as visible symbols, with and without spaces. A sentence ends at a full stop, question mark or exclamation mark, and a paragraph is a block of text separated by a blank line.</p>
+<p>Reading time assumes about 200 words per minute and speaking time about 130, which suit typical adult readers and a clear speaking pace. Your text is counted in your browser and is never uploaded.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is my text saved or sent anywhere?</summary><p>No. The count runs in your browser and nothing is stored.</p></details><details><summary>How is reading time worked out?</summary><p>Words divided by 200 words per minute. Speaking time uses 130 words per minute.</p></details><details><summary>Does it count words in any language?</summary><p>It counts runs of letters and numbers in most languages. Languages written without spaces, such as Chinese or Japanese, will show lower word counts but accurate character counts.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="website"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+const STOP=new Set('a an and are as at be but by for from had has have he her his i if in into is it its me my not of on or our she so that the their them they this to us was we were what when which who will with you your'.split(' '));
+function render(){
+  const t=$('txt').value,words=t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[];
+  const chars=[...t].length,noSp=[...t.replace(/\s/g,'')].length,sent=(t.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)||[]).filter(s=>/[\p{L}\p{N}]/u.test(s)).length;
+  const paras=t.split(/\n\s*\n/).filter(p=>p.trim()).length,lines=t?t.split('\n').length:0;
+  const mins=n=>n<1?'under 1 min':Math.round(n)+' min';
+  const S=(v,l,id)=>'<div class="stat"><b'+(id?' id="'+id+'"':'')+'>'+v+'</b><span>'+l+'</span></div>';
+  $('stats').innerHTML=S(words.length.toLocaleString(),'words','s-words')+S(chars.toLocaleString(),'characters','s-chars')+S(noSp.toLocaleString(),'characters, no spaces','s-nosp')+S(sent,'sentences','s-sent')+S(paras,'paragraphs','s-para')+S(lines,'lines','s-lines')+S(words.length?mins(words.length/200):'0 min','reading time','s-read')+S(words.length?mins(words.length/130):'0 min','speaking time','s-speak');
+  const f={};words.forEach(w=>{const k=w.toLowerCase().replace(/^['’-]+|['’-]+$/g,'');if(k.length>2&&!STOP.has(k)&&!/^\d+$/.test(k))f[k]=(f[k]||0)+1});
+  const top=Object.keys(f).sort((a,b)=>f[b]-f[a]||a.localeCompare(b)).slice(0,8);
+  $('kw').innerHTML=top.length?'<h3 style="margin-top:22px">Most used words</h3><table class="tbl"><thead><tr><th>Word</th><th>Count</th><th>Density</th></tr></thead><tbody>'+top.map(k=>'<tr><td>'+esc(k)+'</td><td>'+f[k]+'</td><td>'+fmt(f[k]/words.length*100,1)+'%</td></tr>').join('')+'</tbody></table><p class="mini-note">Common filler words are left out.</p>':'';
+}
+$('txt').addEventListener('input',render);$('clr').onclick=()=>{$('txt').value='';render();$('txt').focus()};render();
+
+</script>
+</body>
+</html>

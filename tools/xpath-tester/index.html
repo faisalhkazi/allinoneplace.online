@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XPath Tester: Evaluate XPath Expressions on HTML or XML | All in One Place</title>
+<meta name="description" content="Paste HTML or XML, type an XPath expression and see the matching nodes instantly. Useful for test automation and scraping. Runs in your browser.">
+<link rel="canonical" href="https://allinoneplace.online/tools/xpath-tester/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XPath Tester: Evaluate XPath Expressions on HTML or XML | All in One Place">
+<meta property="og:description" content="Paste HTML or XML, type an XPath expression and see the matching nodes instantly. Useful for test automation and scraping. Runs in your browser.">
+<meta property="og:url" content="https://allinoneplace.online/tools/xpath-tester/">
+<meta property="og:site_name" content="All in One Place">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "XPath Tester", "url": "https://allinoneplace.online/tools/xpath-tester/", "description": "Paste HTML or XML, type an XPath expression and see the matching nodes instantly. Useful for test automation and scraping. Runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "QA & Testing", "item": "https://allinoneplace.online/?c=qa"}, {"@type": "ListItem", "position": 3, "name": "XPath Tester", "item": "https://allinoneplace.online/tools/xpath-tester/"}]}]</script>
+</head>
+<body class="ds" data-tool="xpath-tester">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=qa#browse">QA &amp; Testing</a></li><li aria-current="page">XPath Tester</li></ol>
+<h1>XPath Tester</h1>
+<p class="lede">Test XPath expressions against HTML or XML and see exactly which nodes match.</p>
+<section class="tool-panel" aria-label="XPath Tester">
+<div class="toggle-row" id="mode"><button type="button" data-m="html" class="active">HTML</button><button type="button" data-m="xml">XML</button></div>
+<div class="field"><label for="src">Document</label><textarea id="src" class="mono" style="min-height:180px" spellcheck="false"><ul id="menu">
+  <li class="item active">Home</li>
+  <li class="item">About</li>
+  <li class="item"><a href="/contact">Contact</a></li>
+</ul></textarea></div>
+<div class="field"><label for="xp">XPath expression</label><input id="xp" class="mono" type="text" value="//li[@class='item active']" spellcheck="false" autocomplete="off"></div>
+<div class="action-row"><button type="button" class="primary-btn" id="go">Evaluate</button></div>
+<div class="err" id="err" role="alert"></div><div id="out" aria-live="polite"></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>XPath is a query language for picking nodes out of HTML or XML. It is widely used in test automation tools such as Selenium and Playwright, and in scraping. Pick HTML or XML, paste your document, type an expression and press Evaluate.</p>
+<p>Node results show the node type and its content. Expressions that return a value, such as <code>count(//li)</code> or <code>string(//a/@href)</code>, show a number, string or true/false. Use XML mode for well-formed XML, which reports errors if the document is malformed.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Why does my XPath work here but not in my test tool?</summary><p>Your page may be built with JavaScript after loading, so the live DOM differs from the HTML you pasted. Copy the rendered HTML from your browser’s inspector.</p></details><details><summary>Which XPath version is supported?</summary><p>XPath 1.0, which is what browsers implement. Functions added in XPath 2.0 or 3.0 are not available.</p></details><details><summary>Is my document uploaded?</summary><p>No. Parsing and evaluation happen in your browser.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="qa"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+let mode='html';
+const NT={1:'element',2:'attribute',3:'text',4:'cdata',7:'processing instruction',8:'comment',9:'document'};
+function run(){
+  const err=$('err'),out=$('out');err.textContent='';out.innerHTML='';
+  const xp=$('xp').value.trim();if(!xp){err.textContent='Enter an XPath expression.';return}
+  const doc=new DOMParser().parseFromString($('src').value,mode==='html'?'text/html':'application/xml');
+  const pe=doc.querySelector('parsererror');if(mode==='xml'&&pe){err.textContent='The XML is not well-formed: '+pe.textContent.split('\n')[0].slice(0,200);return}
+  let r;try{r=doc.evaluate(xp,doc,null,XPathResult.ANY_TYPE,null)}catch(e){err.textContent='Invalid XPath: '+e.message.replace(/^.*?:\s*/,'').slice(0,200);return}
+  const ser=new XMLSerializer();
+  if(r.resultType===XPathResult.NUMBER_TYPE){out.innerHTML='<div class="output-box" id="res">Number: '+esc(r.numberValue)+'</div>';return}
+  if(r.resultType===XPathResult.STRING_TYPE){out.innerHTML='<div class="output-box" id="res">String: '+esc(r.stringValue)+'</div>';return}
+  if(r.resultType===XPathResult.BOOLEAN_TYPE){out.innerHTML='<div class="output-box" id="res">Boolean: '+r.booleanValue+'</div>';return}
+  const nodes=[];let n;while((n=r.iterateNext())&&nodes.length<200)nodes.push(n);
+  const items=nodes.map((n,i)=>'<div style="margin-top:8px"><b>#'+(i+1)+' '+NT[n.nodeType]+'</b>\n'+esc(n.nodeType===2?n.name+'="'+n.value+'"':n.nodeType===1?(mode==='html'?n.outerHTML:ser.serializeToString(n)):n.textContent)+'</div>').join('');
+  out.innerHTML='<p class="mini-note" id="count"><strong>'+nodes.length+(nodes.length===200?'+':'')+' match'+(nodes.length===1?'':'es')+'</strong></p>'+(nodes.length?'<div class="output-box" id="res">'+items+'</div>':'');
+}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('active',x===b));run()});
+$('go').onclick=run;$('xp').addEventListener('keydown',e=>{if(e.key==='Enter')run()});run();
+
+</script>
+</body>
+</html>

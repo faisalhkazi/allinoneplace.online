@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Income Tax Calculator with Your Own Brackets | All in One Place</title>
+<meta name="description" content="Estimate progressive income tax from any set of tax brackets. Enter your own slabs, see tax per bracket, effective rate and take-home pay.">
+<link rel="canonical" href="https://allinoneplace.online/tools/income-tax-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Income Tax Calculator with Your Own Brackets | All in One Place">
+<meta property="og:description" content="Estimate progressive income tax from any set of tax brackets. Enter your own slabs, see tax per bracket, effective rate and take-home pay.">
+<meta property="og:url" content="https://allinoneplace.online/tools/income-tax-calculator/">
+<meta property="og:site_name" content="All in One Place">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Income Tax Calculator", "url": "https://allinoneplace.online/tools/income-tax-calculator/", "description": "Estimate progressive income tax from any set of tax brackets. Enter your own slabs, see tax per bracket, effective rate and take-home pay.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://allinoneplace.online/?c=calculators"}, {"@type": "ListItem", "position": 3, "name": "Income Tax Calculator", "item": "https://allinoneplace.online/tools/income-tax-calculator/"}]}]</script>
+</head>
+<body class="ds" data-tool="income-tax-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=calculators#browse">Calculators</a></li><li aria-current="page">Income Tax Calculator</li></ol>
+<h1>Income Tax Calculator</h1>
+<p class="lede">Enter your country’s tax brackets and your income to see tax by slab, your effective rate and take-home pay.</p>
+<section class="tool-panel" aria-label="Income Tax Calculator">
+<div class="field-row"><div class="field"><label for="inc">Annual income</label><input id="inc" type="number" value="100000" min="0" step="any" inputmode="decimal"></div><div class="field"><label for="ded">Deduction or allowance <small>optional</small></label><input id="ded" type="number" value="0" min="0" step="any" inputmode="decimal"></div></div>
+<p class="mini-note" style="margin:0 0 8px"><strong>The brackets below are an example only.</strong> Replace them with the current slabs for your country and tax year.</p>
+<table class="tbl" id="brk"><thead><tr><th>Income up to</th><th>Rate (%)</th><th></th></tr></thead><tbody></tbody></table>
+<div class="action-row"><button type="button" class="secondary-btn" id="add">Add bracket</button><button type="button" class="secondary-btn" id="reset">Reset example</button></div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Most countries use progressive tax: income is split into slices, and each slice is taxed at its own rate. Enter the upper limit of each slice and its rate. Leave the last limit empty for “no limit”. The calculator taxes only the part of your income that falls in each slice, adds them up, and reports your effective rate (total tax divided by income) and marginal rate (the rate on your next unit of income).</p>
+<p>Tax rules change every year and differ by country, so this tool does not ship with official slabs. Copy the current brackets from your tax authority’s website. The pre-filled brackets are only an example.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Why are no official tax slabs included?</summary><p>Slabs change each year and vary by country, state and filing status. Entering your own keeps the result accurate and avoids showing outdated rates.</p></details><details><summary>What is the difference between effective and marginal rate?</summary><p>The effective rate is your total tax as a share of income. The marginal rate is the rate charged on the last slice of your income.</p></details><details><summary>Does it include tax credits or social contributions?</summary><p>No. It estimates tax from brackets and one optional deduction. For a filing, use official tools or an accountant.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="calculators"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div></main>
+<footer id="aop-footer"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+const EX=[[10000,0],[40000,10],[90000,20],[null,30]];
+function addRow(up,rate){const tr=document.createElement('tr');tr.innerHTML='<td><input class="up" type="number" min="0" step="any" inputmode="decimal" placeholder="No limit" aria-label="Income up to"></td><td><input class="rt" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Rate percent"></td><td><button type="button" class="secondary-btn rm" aria-label="Remove bracket">×</button></td>';
+  tr.querySelector('.up').value=up==null?'':up;tr.querySelector('.rt').value=rate;tr.querySelector('.rm').onclick=()=>{tr.remove();calc()};tr.addEventListener('input',calc);$('brk').tBodies[0].appendChild(tr)}
+function load(){$('brk').tBodies[0].innerHTML='';EX.forEach(r=>addRow(r[0],r[1]))}
+function calc(){
+  const err=$('err'),out=$('out');err.textContent='';out.innerHTML='';
+  const inc=parseFloat($('inc').value),ded=parseFloat($('ded').value)||0;
+  if(!Number.isFinite(inc)||inc<0){err.textContent='Enter an income of 0 or more.';return}
+  const rows=[...$('brk').tBodies[0].rows].map(r=>({up:r.querySelector('.up').value===''?Infinity:parseFloat(r.querySelector('.up').value),rate:parseFloat(r.querySelector('.rt').value)}));
+  if(!rows.length){err.textContent='Add at least one bracket.';return}
+  if(rows.some(r=>!Number.isFinite(r.rate)||r.rate<0||r.rate>100||Number.isNaN(r.up))){err.textContent='Every bracket needs a rate between 0 and 100.';return}
+  for(let i=1;i<rows.length;i++)if(!(rows[i].up>rows[i-1].up)){err.textContent='Brackets must go from lowest to highest, and only the last can have no limit.';return}
+  const ti=Math.max(0,inc-ded);let prev=0,tax=0,marg=rows[0].rate,lines=[];
+  rows.forEach(r=>{const part=Math.max(0,Math.min(ti,r.up)-prev);if(part>0){marg=r.rate}tax+=part*r.rate/100;lines.push('<tr><td>'+fmt(prev,0)+' – '+(r.up===Infinity?'no limit':fmt(r.up,0))+'</td><td>'+fmt(r.rate)+'%</td><td>'+fmt(part)+'</td><td>'+fmt(part*r.rate/100)+'</td></tr>');prev=r.up});
+  out.innerHTML='<div class="result-row primary"><span class="label">Estimated tax</span><span class="value" id="tax">'+fmt(tax)+'</span></div>'+
+   '<div class="result-row"><span class="label">Take-home pay</span><span class="value" id="net">'+fmt(inc-tax)+'</span></div>'+
+   '<div class="result-row"><span class="label">Taxable income</span><span class="value">'+fmt(ti)+'</span></div>'+
+   '<div class="result-row"><span class="label">Effective tax rate</span><span class="value" id="eff">'+fmt(inc?tax/inc*100:0)+'%</span></div>'+
+   '<div class="result-row"><span class="label">Marginal rate</span><span class="value">'+fmt(marg)+'%</span></div>'+
+   '<table class="tbl" style="margin-top:16px"><thead><tr><th>Bracket</th><th>Rate</th><th>Taxed amount</th><th>Tax</th></tr></thead><tbody>'+lines.join('')+'</tbody></table>'+
+   '<p class="mini-note">Only the part of income inside each bracket is taxed at that bracket’s rate. This is an estimate and ignores credits, surcharges and other rules.</p>';
+}
+$('add').onclick=()=>{addRow(null,0);calc()};$('reset').onclick=()=>{load();calc()};['inc','ded'].forEach(id=>$(id).addEventListener('input',calc));
+load();calc();
+
+</script>
+</body>
+</html>

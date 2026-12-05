@@ -83,3 +83,6 @@ Each phase is previewed at http://192.168.0.135:8765 on `staging` and only merge
 ## Canva visuals
 - 9 category tile illustrations (Canva, user-approved) exported 1920x1080, converted to 960x540 WebP in `assets/tiles/` (20-50 KB each); `ds.js` tiles now use them.
 - Social share image ("Free tools. Real value.") saved as `assets/og-share.jpg` (1200x630, 90 KB) and set as og:image/twitter:image on all pages and in `scripts/build_tools.py`. Old `assets/og-default.png` is unused.
+
+## YouTube feature
+- `videos-data.js` (edit video list), `watch.js` renderer, homepage band under the hero, red YouTube pill in header, redesigned `/videos.html`. All links open YouTube in a new tab.

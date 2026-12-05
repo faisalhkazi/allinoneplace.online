@@ -248,3 +248,37 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .prow .pn{font-weight:600;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow small{color:var(--text-3);font-size:13px;flex:none;max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fav-btn.row-fav{position:static;flex:none}
+
+/* YouTube feature */
+.yt-band{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:28px;border-radius:var(--r-lg,28px);background:linear-gradient(135deg,#7a0f1d 0%,#3b1245 55%,#14224a 100%);color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.yt-thumb{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.yt-thumb:hover img{transform:scale(1.05)}
+.yt-play{position:absolute;left:50%;top:50%;width:64px;height:46px;margin:-23px 0 0 -32px;border-radius:14px;background:#f00;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+.yt-play svg{width:26px;height:26px}
+.yt-thumb:hover .yt-play{transform:scale(1.12)}
+.yt-thumb.big .yt-play{width:84px;height:60px;margin:-30px 0 0 -42px;border-radius:18px}
+.yt-thumb.big .yt-play svg{width:34px;height:34px}
+.yt-cap{margin:10px 2px 0;font-size:14px;color:rgba(255,255,255,.85)}
+.ds .yt-band h2{color:#fff;font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:6px 0 10px}
+.yt-copy>p{color:rgba(255,255,255,.88);max-width:46ch}
+.yt-eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8);margin:0}
+.yt-dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.7);animation:ytp 1.8s infinite}
+@keyframes ytp{70%{box-shadow:0 0 0 10px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+.yt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:18px 0}
+.ds .yt-btn,.ds .yt-btn:hover{background:#f00;color:#fff;box-shadow:0 8px 22px rgba(255,0,0,.35);font-weight:600}
+.yt-btn svg{width:20px;height:20px}
+.ds .yt-more{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.yt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.yt-row .yt-thumb{border-radius:10px}
+.yt-row .yt-play{transform:scale(.6)}
+.yt-row .yt-thumb:hover .yt-play{transform:scale(.7)}
+.aop-nav a.aop-yt{background:#f00;color:#fff;font-weight:600}
+.aop-nav a.aop-yt:hover{background:#d90000;color:#fff}
+.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:28px 0}
+.yt-card h3{font-size:16px;line-height:1.35;margin:10px 2px 0}
+.yt-card h3 a{color:var(--text)}
+.yt-card h3 a:hover{text-decoration:underline}
+.yt-hero{padding:28px 0 8px}
+@media(max-width:900px){.yt-band{grid-template-columns:1fr;padding:18px}.yt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.yt-grid{grid-template-columns:1fr}.yt-row{grid-template-columns:repeat(3,minmax(0,1fr))}}

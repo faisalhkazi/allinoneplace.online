@@ -164,3 +164,10 @@
 :root[data-theme="dark"] .ds .err{color:#ff7b72}
 .ds textarea.mono,.ds input.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
 .ds .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+
+/* Dashboard & tool page extras */
+.ds .empty{color:var(--text-2);margin:0}
+.ds kbd{font:13px var(--font);border:1px solid var(--line-strong);border-radius:6px;padding:1px 7px;background:var(--surface)}
+.ds .share-row{margin:-8px 0 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ds .share-row .secondary-btn{min-height:34px;font-size:14px;padding:0 14px}
+.ds .fav-btn{background:transparent}

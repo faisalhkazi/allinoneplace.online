@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Dashboard | All in One Place</title>
+<meta name="description" content="Your favorite tools, recently used tools, history and preferences, stored privately in your browser.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://allinoneplace.online/dashboard/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script><script src="/dashboard/dashboard.js" defer></script>
+</head>
+<body class="ds" data-page="dashboard">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main">
+  <section class="section" style="padding-bottom:8px">
+    <div class="wrap">
+      <p class="eyebrow">Your dashboard</p>
+      <h1 style="margin-top:6px">Your tools, in one place.</h1>
+      <p class="lede" style="margin-bottom:0">Favorites, recent tools, history and preferences. All of it is stored privately in this browser. No account needed.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding:32px 0 8px" aria-labelledby="favH"><div class="wrap">
+    <div class="section-head"><div><h2 id="favH">Favorites</h2></div></div>
+    <div class="grid grid-4" id="favGrid"></div>
+    <p class="empty" id="favEmpty" hidden>No favorites yet. Tap the ☆ on any tool to pin it here.</p>
+  </div></section>
+
+  <section class="section" style="padding:32px 0 8px" aria-labelledby="recH"><div class="wrap">
+    <div class="section-head"><div><h2 id="recH">Recently used</h2></div><button type="button" class="link-more" id="clearRecents" style="background:none;border:0;cursor:pointer">Clear</button></div>
+    <div class="grid grid-4" id="recGrid"></div>
+    <p class="empty" id="recEmpty" hidden>Tools you open will appear here.</p>
+  </div></section>
+
+  <section class="section" style="padding:32px 0 8px" aria-labelledby="sugH"><div class="wrap">
+    <div class="section-head"><div><h2 id="sugH">Recommended for you</h2><p class="section-lede" id="sugNote"></p></div></div>
+    <div class="grid grid-4" id="sugGrid"></div>
+  </div></section>
+
+  <section class="section" style="padding:32px 0 8px" aria-labelledby="hisH"><div class="wrap">
+    <div class="section-head"><div><h2 id="hisH">History</h2></div><button type="button" class="link-more" id="clearHistory" style="background:none;border:0;cursor:pointer">Clear history</button></div>
+    <div class="tool-panel" style="margin:0"><ul id="hisList" style="list-style:none;margin:0;padding:0"></ul><p class="empty" id="hisEmpty" hidden>No history yet.</p></div>
+  </div></section>
+
+  <section class="section alt" style="margin-top:40px" aria-labelledby="setH"><div class="wrap">
+    <div class="section-head"><div><h2 id="setH">Preferences and data</h2></div></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card"><h3>Appearance</h3><p>Choose how the site looks.</p>
+        <div class="toggle-row" id="themeRow" style="margin:10px 0 0"><button type="button" data-t="system">System</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div></div>
+      <div class="card"><h3>Back up or move your data</h3><p>Your favorites and history live in this browser only. Export them to a file and import that file on another device to carry them over.</p>
+        <div class="action-row"><button type="button" class="secondary-btn" id="export">Export</button><label class="secondary-btn" for="import" style="cursor:pointer;margin:0">Import<input id="import" type="file" accept="application/json,.json" hidden></label></div>
+        <p class="mini-note" id="dataMsg" role="status"></p></div>
+      <div class="card"><h3>Keyboard shortcuts</h3>
+        <p style="margin:0"><kbd>/</kbd> search &nbsp; <kbd>g</kbd> then <kbd>d</kbd> dashboard<br><kbd>g</kbd> then <kbd>h</kbd> home &nbsp; <kbd>t</kbd> light or dark</p></div>
+    </div>
+    <p class="mini-note" style="margin-top:18px">Syncing across devices automatically will need an optional account. It is not available yet, so nothing here is uploaded. Clearing your browser data removes these lists.</p>
+  </div></section>
+</main>
+<footer id="aop-footer"></footer>
+</body>
+</html>

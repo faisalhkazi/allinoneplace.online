@@ -94,3 +94,7 @@ Each phase is previewed at http://192.168.0.135:8765 on `staging` and only merge
 - `resume-engine.js`: 100 templates (12 layouts x 10 palettes x 5 fonts, all unique), HTML render, print-to-PDF (real text), hand-built DOCX (editable, real bullet lists), TXT, and simple content checks. All single column, no tables/images/icons.
 - `resume-builder.html`: form + live preview, add/remove entries, saved in the browser, 100-template gallery with sample PDF/Word per template. `tests/resume.py` covers it.
 - Canva was not used for the templates (text must stay real for ATS); gallery thumbnails are live renders.
+
+## Quality sweep
+- Fixed scientific calculator (multi-digit numbers were read as multiplication; keys unreadable). Legacy colour variables aliased to the theme; dark on-accent; default button/select backgrounds; Education and AI Tools pages follow the theme.
+- New tests: contrast.py (77 pages x dark/light/mobile), fuzz.py (53 tool pages), calc.py.

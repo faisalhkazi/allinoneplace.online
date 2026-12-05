@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/resume-builder.html">
+<title>ATS Resume Builder: Free Resume Maker | All in One Place</title><link rel="canonical" href="https://allinoneplace.online/resume-builder.html">
 <meta name="description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text.">
-<meta property="og:type" content="website"><meta property="og:title" content="ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place"><meta property="og:description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text."><meta property="og:url" content="https://allinoneplace.online/resume-builder.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place"><meta name="twitter:description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text.">
+<meta property="og:type" content="website"><meta property="og:title" content="ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place"><meta property="og:description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text."><meta property="og:url" content="https://allinoneplace.online/resume-builder.html"><meta property="og:site_name" content="All in One Place"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ATS Resume Builder — Free, ATS-friendly resume maker | All in One Place"><meta name="twitter:description" content="Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text.">
 <style>
 
 :root {
@@ -506,7 +506,7 @@ textarea {
   line-height: 1.5;
   min-height: 400px;
 }
-.resume-preview h1 { font-family: 'Georgia', serif; color: #111; font-size: 1.5rem; margin-bottom: 2px; }
+.resume-preview h1, .resume-preview .rp-name { display:block; font-weight:700; font-family: 'Georgia', serif; color: #111; font-size: 1.5rem; margin-bottom: 2px; }
 .resume-preview .contact-line { color: #444; font-size: 0.85rem; margin-bottom: 16px; }
 .resume-preview h2 {
   font-family: 'Georgia', serif;
@@ -617,15 +617,16 @@ textarea {
 <script src="tools-data.js" defer></script><script src="ds.js" defer></script>
 <script src="site.js" defer></script>
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png"><meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Career", "item": "https://allinoneplace.online/?c=career"}, {"@type": "ListItem", "position": 3, "name": "ATS Resume Builder", "item": "https://allinoneplace.online/resume-builder.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ATS Resume Builder", "url": "https://allinoneplace.online/resume-builder.html", "description": "Build a clean, ATS-friendly resume with a live preview. No sign-up. Download as PDF or plain text.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
-<body class="ds" data-page="resume">
+<body data-seo="1" class="ds" data-page="resume">
 
 <header id="aop-header"></header>
 
 <main>
   <div class="wrap"><div class="ad-slot page-ad-top ad-wide" data-ad="top"></div></div>
   <div class="wrap" style="max-width: 1100px;">
-    <a class="back-link" href="index.html">&larr; Back home</a>
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=career">Career</a></li><li aria-current="page">ATS Resume Builder</li></ol>
     <h1>ATS Resume Builder</h1>
     <p class="lede">Fill in the fields on the left — the preview on the right updates as you type. The layout is deliberately plain: single column, no tables, no graphics, no columns — the format applicant tracking systems parse most reliably.</p>
 
@@ -890,7 +891,7 @@ textarea {
     });
 
     preview.innerHTML = `
-      <h1>${esc(name)}</h1>
+      <div class="rp-name">${esc(name)}</div>
       <div class="contact-line">${contactParts.map(esc).join(' · ')}</div>
       ${summary ? `<h2>Summary</h2><p>${esc(summary)}</p>` : ''}
       ${expHtml ? `<h2>Experience</h2>${expHtml}` : ''}

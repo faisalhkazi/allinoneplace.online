@@ -5,6 +5,7 @@ Run from the repo root:  python3 scripts/build_tools.py
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from tool_specs import SPECS, CATEGORY_NAMES
+import tool_specs_inline  # appends inline specs to SPECS
 
 SITE = 'https://allinoneplace.online'
 
@@ -22,14 +23,16 @@ SHELL = r'''<!DOCTYPE html>
 <meta property="og:description" content="%%DESC%%">
 <meta property="og:url" content="%%URL%%">
 <meta property="og:site_name" content="All in One Place">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
-<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>%%EXTRAHEAD%%
 <script type="application/ld+json">%%LD%%</script>
 </head>
-<body class="ds" data-tool="%%SLUG%%">
+<body class="ds" data-tool="%%SLUG%%"%%BODYATTR%%>
 <a class="sr-only" href="#main">Skip to content</a>
 <header id="aop-header"></header>
 <main id="main"><div class="wrap narrow">
@@ -49,7 +52,14 @@ SHELL = r'''<!DOCTYPE html>
 </div></main>
 <footer id="aop-footer"></footer>
 <script>
-const $=id=>document.getElementById(id);
+%%HELPERS%%
+%%JS%%
+</script>
+</body>
+</html>
+'''
+
+HELPERS = r'''const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function copyText(text,btn){
@@ -59,10 +69,6 @@ function copyText(text,btn){
 }
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
-%%JS%%
-</script>
-</body>
-</html>
 '''
 
 def build(spec):
@@ -83,7 +89,7 @@ def build(spec):
     for k, v in {
         'TITLE': html.escape(spec['title']), 'DESC': html.escape(spec['desc'], quote=True), 'URL': url, 'LD': json.dumps(ld),
         'SLUG': slug, 'CAT': cat, 'CATNAME': html.escape(CATEGORY_NAMES[cat]), 'NAME': html.escape(spec['name']),
-        'H1': html.escape(spec['h1']), 'LEDE': spec['lede'], 'UI': spec['ui'], 'ABOUT': spec['about'], 'FAQ': faq, 'JS': spec['js'],
+        'H1': html.escape(spec['h1']), 'LEDE': spec['lede'], 'UI': spec['ui'], 'ABOUT': spec['about'], 'FAQ': faq, 'JS': spec['js'], 'HELPERS': ('' if spec.get('inline') else HELPERS), 'EXTRAHEAD': ('<script src="/site.js" defer></script>' if spec.get('inline') else ''), 'BODYATTR': (' data-no-ads' if spec.get('inline') else ''),
     }.items():
         page = page.replace('%%' + k + '%%', v)
     out = os.path.join('tools', slug)
@@ -105,5 +111,4 @@ def update_sitemap(urls):
 
 if __name__ == '__main__':
     urls = [build(s) for s in SPECS]
-    update_sitemap(urls)
     print('built', len(urls), 'tool pages')

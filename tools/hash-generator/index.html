@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hash Generator: MD5, SHA-1, SHA-256, SHA-512 Online | All in One Place</title>
+<title>Hash Generator: MD5, SHA-1, SHA-256 | All in One Place</title>
 <meta name="description" content="Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly. Your text never leaves your browser.">
 <link rel="canonical" href="https://allinoneplace.online/tools/hash-generator/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hash Generator: MD5, SHA-1, SHA-256, SHA-512 Online | All in One Place">
+<meta property="og:title" content="Hash Generator: MD5, SHA-1, SHA-256 | All in One Place">
 <meta property="og:description" content="Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly. Your text never leaves your browser.">
 <meta property="og:url" content="https://allinoneplace.online/tools/hash-generator/">
 <meta property="og:site_name" content="All in One Place">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
@@ -53,6 +55,7 @@ function copyText(text,btn){
 }
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
 
 const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
 function md5(bytes){const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21],K=[];

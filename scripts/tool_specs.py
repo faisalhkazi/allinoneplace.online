@@ -8,7 +8,7 @@ SPECS = []
 # ---------------------------------------------------------------- Date calculator
 SPECS.append(dict(
     slug='date-calculator', cat='calculators', name='Date Calculator',
-    title='Date Calculator: Days Between Dates, Add or Subtract Time',
+    title='Date Calculator: Days Between Dates',
     h1='Date Calculator',
     desc='Find the number of days between two dates, or add and subtract days, weeks, months and years from a date. Free, instant and private.',
     lede='Count the days between two dates, or add and subtract time from a date.',
@@ -71,7 +71,7 @@ $('d1').value=isoLocal(now);$('d2').value=isoLocal(later);$('d3').value=isoLocal
 # ---------------------------------------------------------------- Discount calculator
 SPECS.append(dict(
     slug='discount-calculator', cat='calculators', name='Discount Calculator',
-    title='Discount Calculator: Sale Price, Savings and Percent Off',
+    title='Discount Calculator: Sale Price and Percent Off',
     h1='Discount Calculator',
     desc='Work out the sale price after one or two discounts, add tax, or find the percentage off from an original and sale price.',
     lede='See your final price and how much you save, or work out the percent off.',
@@ -113,7 +113,7 @@ document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.datas
 # ---------------------------------------------------------------- Salary calculator
 SPECS.append(dict(
     slug='salary-calculator', cat='calculators', name='Salary Calculator',
-    title='Salary Calculator: Hourly, Daily, Weekly, Monthly and Yearly Pay',
+    title='Salary Calculator: Hourly to Yearly Pay',
     h1='Salary Calculator',
     desc='Convert any pay rate between hourly, daily, weekly, bi-weekly, monthly and annual. Set your own hours and weeks. Free and private.',
     lede='Turn one pay figure into every other pay period, using your own working hours.',
@@ -143,7 +143,7 @@ function calc(){
 # ---------------------------------------------------------------- Income tax calculator
 SPECS.append(dict(
     slug='income-tax-calculator', cat='calculators', name='Income Tax Calculator',
-    title='Income Tax Calculator with Your Own Brackets',
+    title='Income Tax Calculator: Your Own Brackets',
     h1='Income Tax Calculator',
     desc='Estimate progressive income tax from any set of tax brackets. Enter your own slabs, see tax per bracket, effective rate and take-home pay.',
     lede='Enter your country’s tax brackets and your income to see tax by slab, your effective rate and take-home pay.',
@@ -187,7 +187,7 @@ load();calc();
 # ---------------------------------------------------------------- Business expense calculator
 SPECS.append(dict(
     slug='business-expense-calculator', cat='business', name='Business Expense Calculator',
-    title='Business Expense Calculator: Monthly, Annual and One-Time Costs',
+    title='Business Expense Calculator',
     h1='Business Expense Calculator',
     desc='List your business expenses, mark them monthly, yearly or one-time, and see monthly cost, annual cost, first-year total and a category breakdown. Export to CSV.',
     lede='Add your costs and see what your business spends per month, per year and in its first year.',
@@ -229,7 +229,7 @@ addRow('Office rent','Rent',1200,'m');addRow('Software subscriptions','Software'
 # ---------------------------------------------------------------- URL encoder / decoder
 SPECS.append(dict(
     slug='url-encoder-decoder', cat='developer', name='URL Encoder / Decoder',
-    title='URL Encoder and Decoder: Percent-Encode Text Online',
+    title='URL Encoder and Decoder Online',
     h1='URL Encoder / Decoder',
     desc='Encode or decode URLs and query strings with percent-encoding. Choose component or full-URL mode. Runs in your browser.',
     lede='Percent-encode text for safe use in a URL, or decode an encoded string back to readable text.',
@@ -253,7 +253,7 @@ $('use').onclick=()=>{$('inp').value=$('res').value;$('res').value=''};$('clr').
 # ---------------------------------------------------------------- Hash generator
 SPECS.append(dict(
     slug='hash-generator', cat='developer', name='Hash Generator',
-    title='Hash Generator: MD5, SHA-1, SHA-256, SHA-512 Online',
+    title='Hash Generator: MD5, SHA-1, SHA-256',
     h1='Hash Generator',
     desc='Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text instantly. Your text never leaves your browser.',
     lede='Type or paste text to get its MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes.',
@@ -306,7 +306,7 @@ $('inp').addEventListener('input',render);$('upper').addEventListener('change',r
 # ---------------------------------------------------------------- Word counter
 SPECS.append(dict(
     slug='word-counter', cat='website', name='Word Counter',
-    title='Word Counter: Count Words, Characters, Sentences and Reading Time',
+    title='Word Counter: Words, Characters, Reading Time',
     h1='Word Counter',
     desc='Count words, characters, sentences, paragraphs and lines as you type. See reading time, speaking time and the most used words.',
     lede='Paste or type your text to count words and characters, and see how long it takes to read.',
@@ -338,7 +338,7 @@ $('txt').addEventListener('input',render);$('clr').onclick=()=>{$('txt').value='
 # ---------------------------------------------------------------- JSON compare
 SPECS.append(dict(
     slug='json-compare', cat='developer', name='JSON Compare',
-    title='JSON Compare: Find Differences Between Two JSON Documents',
+    title='JSON Compare: Find Differences in JSON',
     h1='JSON Compare',
     desc='Compare two JSON documents and see every added, removed and changed value with its path. Key order is ignored. Runs in your browser.',
     lede='Paste two JSON documents to see exactly what was added, removed or changed.',
@@ -376,7 +376,7 @@ $('go').onclick=run;$('swap').onclick=()=>{const t=$('a').value;$('a').value=$('
 # ---------------------------------------------------------------- XPath tester
 SPECS.append(dict(
     slug='xpath-tester', cat='qa', name='XPath Tester',
-    title='XPath Tester: Evaluate XPath Expressions on HTML or XML',
+    title='XPath Tester for HTML and XML',
     h1='XPath Tester',
     desc='Paste HTML or XML, type an XPath expression and see the matching nodes instantly. Useful for test automation and scraping. Runs in your browser.',
     lede='Test XPath expressions against HTML or XML and see exactly which nodes match.',
@@ -418,7 +418,7 @@ $('go').onclick=run;$('xp').addEventListener('keydown',e=>{if(e.key==='Enter')ru
 # ---------------------------------------------------------------- HTTP request builder
 SPECS.append(dict(
     slug='http-request-builder', cat='developer', name='HTTP Request Builder',
-    title='HTTP Request Builder: Generate cURL, fetch and Python Code',
+    title='HTTP Request Builder: cURL, fetch, Python',
     h1='HTTP Request Builder',
     desc='Build an HTTP request and get ready-to-run cURL, JavaScript fetch and Python requests code. Nothing is sent. Runs in your browser.',
     lede='Describe a request once and copy it as cURL, JavaScript fetch or Python requests code.',

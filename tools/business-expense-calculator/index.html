@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Expense Calculator: Monthly, Annual and One-Time Costs | All in One Place</title>
+<title>Business Expense Calculator | All in One Place</title>
 <meta name="description" content="List your business expenses, mark them monthly, yearly or one-time, and see monthly cost, annual cost, first-year total and a category breakdown. Export to CSV.">
 <link rel="canonical" href="https://allinoneplace.online/tools/business-expense-calculator/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Business Expense Calculator: Monthly, Annual and One-Time Costs | All in One Place">
+<meta property="og:title" content="Business Expense Calculator | All in One Place">
 <meta property="og:description" content="List your business expenses, mark them monthly, yearly or one-time, and see monthly cost, annual cost, first-year total and a category breakdown. Export to CSV.">
 <meta property="og:url" content="https://allinoneplace.online/tools/business-expense-calculator/">
 <meta property="og:site_name" content="All in One Place">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
@@ -53,6 +55,7 @@ function copyText(text,btn){
 }
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
 
 function addRow(n,c,a,f){const tr=document.createElement('tr');tr.innerHTML='<td><input class="n" type="text" placeholder="e.g. Office rent" aria-label="Expense"></td><td><input class="c" type="text" list="cats" placeholder="Category" aria-label="Category"></td><td><input class="a" type="number" min="0" step="any" inputmode="decimal" aria-label="Amount"></td><td><select class="f" aria-label="Frequency"><option value="m">Monthly</option><option value="y">Yearly</option><option value="o">One-time</option></select></td><td><button type="button" class="secondary-btn rm" aria-label="Remove expense">×</button></td>';
   tr.querySelector('.n').value=n||'';tr.querySelector('.c').value=c||'';tr.querySelector('.a').value=a==null?'':a;tr.querySelector('.f').value=f||'m';

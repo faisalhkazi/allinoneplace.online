@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Word Counter: Count Words, Characters, Sentences and Reading Time | All in One Place</title>
+<title>Word Counter: Words, Characters, Reading Time | All in One Place</title>
 <meta name="description" content="Count words, characters, sentences, paragraphs and lines as you type. See reading time, speaking time and the most used words.">
 <link rel="canonical" href="https://allinoneplace.online/tools/word-counter/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Word Counter: Count Words, Characters, Sentences and Reading Time | All in One Place">
+<meta property="og:title" content="Word Counter: Words, Characters, Reading Time | All in One Place">
 <meta property="og:description" content="Count words, characters, sentences, paragraphs and lines as you type. See reading time, speaking time and the most used words.">
 <meta property="og:url" content="https://allinoneplace.online/tools/word-counter/">
 <meta property="og:site_name" content="All in One Place">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
@@ -53,6 +55,7 @@ function copyText(text,btn){
 }
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
 
 const STOP=new Set('a an and are as at be but by for from had has have he her his i if in into is it its me my not of on or our she so that the their them they this to us was we were what when which who will with you your'.split(' '));
 function render(){

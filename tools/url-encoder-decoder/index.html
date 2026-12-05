@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>URL Encoder and Decoder: Percent-Encode Text Online | All in One Place</title>
+<title>URL Encoder and Decoder Online | All in One Place</title>
 <meta name="description" content="Encode or decode URLs and query strings with percent-encoding. Choose component or full-URL mode. Runs in your browser.">
 <link rel="canonical" href="https://allinoneplace.online/tools/url-encoder-decoder/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="URL Encoder and Decoder: Percent-Encode Text Online | All in One Place">
+<meta property="og:title" content="URL Encoder and Decoder Online | All in One Place">
 <meta property="og:description" content="Encode or decode URLs and query strings with percent-encoding. Choose component or full-URL mode. Runs in your browser.">
 <meta property="og:url" content="https://allinoneplace.online/tools/url-encoder-decoder/">
 <meta property="og:site_name" content="All in One Place">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
@@ -54,6 +56,7 @@ function copyText(text,btn){
 }
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
 
 function run(fn){const err=$('err');err.textContent='';try{$('res').value=fn($('inp').value)}catch(e){$('res').value='';err.textContent='This text is not valid percent-encoding (a % sign is not followed by two hex digits, or the bytes are not valid UTF-8).'}}
 $('enc').onclick=()=>run(encodeURIComponent);$('dec').onclick=()=>run(decodeURIComponent);

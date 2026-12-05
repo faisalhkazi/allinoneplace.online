@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Income Tax Calculator with Your Own Brackets | All in One Place</title>
+<title>Income Tax Calculator: Your Own Brackets | All in One Place</title>
 <meta name="description" content="Estimate progressive income tax from any set of tax brackets. Enter your own slabs, see tax per bracket, effective rate and take-home pay.">
 <link rel="canonical" href="https://allinoneplace.online/tools/income-tax-calculator/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Income Tax Calculator with Your Own Brackets | All in One Place">
+<meta property="og:title" content="Income Tax Calculator: Your Own Brackets | All in One Place">
 <meta property="og:description" content="Estimate progressive income tax from any set of tax brackets. Enter your own slabs, see tax per bracket, effective rate and take-home pay.">
 <meta property="og:url" content="https://allinoneplace.online/tools/income-tax-calculator/">
 <meta property="og:site_name" content="All in One Place">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-default.png">
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
@@ -54,6 +56,7 @@ function copyText(text,btn){
 }
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
 
 const EX=[[10000,0],[40000,10],[90000,20],[null,30]];
 function addRow(up,rate){const tr=document.createElement('tr');tr.innerHTML='<td><input class="up" type="number" min="0" step="any" inputmode="decimal" placeholder="No limit" aria-label="Income up to"></td><td><input class="rt" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Rate percent"></td><td><button type="button" class="secondary-btn rm" aria-label="Remove bracket">×</button></td>';

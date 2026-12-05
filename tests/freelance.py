@@ -23,6 +23,7 @@ with sync_playwright() as p:
     check('browse hidden until asked',pg.locator('#browse').is_hidden())
     pg.click('#showAll'); pg.wait_for_timeout(300); check('browse opens on demand',pg.locator('#browse').is_visible() and pg.locator('#browseGrid .card').count()==12)
     pg.click('#browseMore'); check('show all expands',pg.locator('#browseGrid .card').count()>20)
+    pg.goto(H); pg.wait_for_timeout(500); pg.click('.tile[data-cat=qa]'); pg.wait_for_timeout(900); check('clicking a category tile opens its tools',pg.locator('#browse').is_visible() and pg.locator('#chips .chip[aria-pressed=true]').inner_text()=='QA & Testing' and '?c=qa' in pg.url)
     pg.goto(H+'?c=qa'); pg.wait_for_timeout(500); check('category link opens browse',pg.locator('#browse').is_visible())
     pg.goto(H); pg.wait_for_timeout(400)
     check('home CTA buttons',pg.locator('[data-open-enquiry]').is_visible() and pg.locator('.band a[href="/hire-me/"]').is_visible())

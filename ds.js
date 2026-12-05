@@ -190,7 +190,7 @@ function initHome(){
   }).join('');
   $('#chips').innerHTML='<button class="chip" type="button" data-c="all">All</button>'+CATS.map(function(c){return '<button class="chip" type="button" data-c="'+c.id+'">'+esc(c.name)+'</button>'}).join('');
   $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;activeCat=b.getAttribute('data-c');expanded=false;renderBrowse()});
-  $('#catGrid').addEventListener('click',function(e){var a=e.target.closest('[data-cat]');if(!a)return;e.preventDefault();activeCat=a.getAttribute('data-cat');expanded=false;renderBrowse();history.replaceState(null,'','?c='+activeCat+'#browse');showBrowse(true)});
+  $('#catGrid').addEventListener('click',function(e){var a=e.target.closest('[data-cat]');if(!a)return;e.preventDefault();activeCat=a.getAttribute('data-cat');expanded=false;renderBrowse();window.history.replaceState(null,'','?c='+activeCat+'#browse');showBrowse(true)});
   $('#showAll').addEventListener('click',function(){activeCat='all';expanded=false;renderBrowse();showBrowse(true)});
   window.addEventListener('hashchange',function(){if(location.hash==='#browse'){showBrowse(true)}});
   $('#browseMore').addEventListener('click',function(){expanded=true;renderBrowse()});

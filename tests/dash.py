@@ -15,7 +15,7 @@ with sync_playwright() as p:
     pg.click('#favPage'); check('fav button toggles','Favorited' in pg.inner_text('#favPage'))
     pg.goto(H+'/tools/word-counter/'); pg.wait_for_timeout(300)
     pg.goto(H+'/'); pg.wait_for_timeout(400)
-    check('homepage recs visible',pg.is_visible('#recs')); recs=pg.locator('#recsGrid h3').all_inner_texts(); check('recs from same category, not saved ones','Hash Generator' not in recs and 'URL Encoder / Decoder' in recs or 'JSON Formatter' in recs,recs)
+    check('homepage recs visible',pg.is_visible('#recs')); recs=pg.locator('#recsGrid .pn').all_inner_texts(); check('recs from same category, not saved ones','Hash Generator' not in recs and 'URL Encoder / Decoder' in recs or 'JSON Formatter' in recs,recs)
     check('for-you shows favorite first',pg.locator('#foryouGrid h3').first.inner_text()=='Hash Generator')
     pg.goto(H+'/dashboard/'); pg.wait_for_timeout(400)
     check('dashboard favorite',pg.locator('#favGrid h3').all_inner_texts()==['Hash Generator'],pg.locator('#favGrid h3').all_inner_texts())

@@ -86,3 +86,6 @@ Each phase is previewed at http://192.168.0.135:8765 on `staging` and only merge
 
 ## YouTube feature
 - `videos-data.js` (edit video list), `watch.js` renderer, homepage band under the hero, red YouTube pill in header, redesigned `/videos.html`. All links open YouTube in a new tab.
+
+## Boxes removed
+- Dashboard favorites/recent/recommended and every "Related tools" block now use the compact list; dashboard preferences and history are flat rows.

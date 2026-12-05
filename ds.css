@@ -282,3 +282,10 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .yt-hero{padding:28px 0 8px}
 @media(max-width:900px){.yt-band{grid-template-columns:1fr;padding:18px}.yt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.yt-grid{grid-template-columns:1fr}.yt-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Flat preference rows (no boxes) */
+.pref-list{border-top:1px solid var(--line)}
+.pref-list .pref{padding:18px 0;border-bottom:1px solid var(--line)}
+.pref-list .pref h3{margin:0 0 4px;font-size:17px}
+.pref-list .pref p{margin:0 0 8px}
+.plist:empty{display:none}

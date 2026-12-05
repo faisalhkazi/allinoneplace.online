@@ -216,7 +216,7 @@ function renderRelated(here){
   var cat=(cur&&cur.c)||host.getAttribute('data-cat');
   var list=TOOLS.filter(function(t){return t.c===cat&&t!==cur}).sort(function(a,b){return (b.added||'')<(a.added||'')?-1:1}).slice(0,4);
   if(!list.length){host.hidden=true;return}
-  $('#relatedGrid').innerHTML=list.map(function(t){return card(t)}).join('');wireFavs(host);
+  var rg=$('#relatedGrid');rg.className='plist';rg.removeAttribute('style');rg.innerHTML=list.map(function(t){return row(t)}).join('');wireFavs(host);
 }
 
 /* Favorite + share controls on tool pages */
@@ -256,7 +256,7 @@ function init(){renderHeader();renderFooter();initSearch();initHome();initShortc
   var here=location.pathname.replace(/^\//,'')+location.search;
   TOOLS.forEach(function(t){if(t.u===here)pushRecent(t.id)});
   renderRelated(here);initToolPage(here);
-  API.TOOLS=TOOLS;API.CATS=CATS;API.byId=byId;API.catName=catName;API.store=store;API.card=card;API.wireFavs=wireFavs;API.esc=esc;API.U=U;API.recommend=recommend;API.isFav=isFav;API.toggleFav=toggleFav;API.applyTheme=applyTheme;
+  API.TOOLS=TOOLS;API.CATS=CATS;API.byId=byId;API.catName=catName;API.store=store;API.card=card;API.row=row;API.wireFavs=wireFavs;API.esc=esc;API.U=U;API.recommend=recommend;API.isFav=isFav;API.toggleFav=toggleFav;API.applyTheme=applyTheme;
   API.favs=function(){return favs};API.recents=function(){return recents};API.history=function(){return history};
   API.setState=function(o){if(o.favs){favs=o.favs;store.set('aop-favs',favs)}if(o.recents){recents=o.recents;store.set('aop-recents',recents)}if(o.history){history=o.history;store.set('aop-history',history)}};
   API.clearHistory=function(){history=[];store.set('aop-history',history)};API.clearRecents=function(){recents=[];store.set('aop-recents',recents)};

@@ -49,7 +49,7 @@ SHELL = r'''<!DOCTYPE html>
 <section class="tool-section faq"><h2>Frequently asked questions</h2>
 %%FAQ%%
 </section>
-<section class="tool-section" id="related" data-cat="%%CAT%%"><h2>Related tools</h2><div class="grid" id="relatedGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+<section class="tool-section" id="related" data-cat="%%CAT%%"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
 </div></main>
 <footer id="aop-footer"></footer>
 %%LIBS%%<script>

@@ -2,7 +2,7 @@
 'use strict';
 function start(){
   var A=window.AOP,$=function(s){return document.querySelector(s)};
-  function cards(el,list,opts){el.innerHTML=list.map(function(t){return A.card(t,opts)}).join('');A.wireFavs(el)}
+  function cards(el,list,opts){el.innerHTML=list.map(function(t){return A.row(t,opts)}).join('');A.wireFavs(el)}
   function ago(t){var s=Math.max(0,(Date.now()-t)/1000);if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<172800)return 'yesterday';return new Date(t).toLocaleDateString()}
   function render(){
     var f=A.favs().map(function(i){return A.byId[i]}).filter(Boolean);

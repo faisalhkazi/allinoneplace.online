@@ -84,7 +84,7 @@ window.AOP_TOOLS = [
   {n:'SQL Query Builder', d:'Build SELECT, INSERT, UPDATE and DELETE safely.', c:'qa', u:'tools/sql-query-builder/', added:'2026-12-05', k:'database select'},
 
   // Career
-  {n:'ATS Resume Builder', d:'Build a recruiter-friendly resume.', c:'career', u:'resume-builder.html', k:'cv curriculum vitae', pop:1},
+  {n:'ATS Resume Builder', d:'100 free resume templates. PDF and Word download.', c:'career', u:'resume-builder.html', k:'cv curriculum vitae', pop:1},
   {n:'Resume & Job Match Analyzer', d:'See which job keywords your resume covers.', c:'career', u:'tools/resume-job-match-analyzer/', added:'2026-12-05', k:'ats cv'},
   {n:'Mock Interview', d:'Practice answering interview questions.', c:'career', u:'career-tools.html?tool=mock-interview', k:'interview prep'},
   {n:'QA Interview Questions', d:'Generate QA interview questions.', c:'career', u:'career-tools.html?tool=qa-interview-question-generator', k:'testing interview'},

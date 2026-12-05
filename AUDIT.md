@@ -89,3 +89,8 @@ Each phase is previewed at http://192.168.0.135:8765 on `staging` and only merge
 
 ## Boxes removed
 - Dashboard favorites/recent/recommended and every "Related tools" block now use the compact list; dashboard preferences and history are flat rows.
+
+## Resume builder rebuild
+- `resume-engine.js`: 100 templates (12 layouts x 10 palettes x 5 fonts, all unique), HTML render, print-to-PDF (real text), hand-built DOCX (editable, real bullet lists), TXT, and simple content checks. All single column, no tables/images/icons.
+- `resume-builder.html`: form + live preview, add/remove entries, saved in the browser, 100-template gallery with sample PDF/Word per template. `tests/resume.py` covers it.
+- Canva was not used for the templates (text must stay real for ATS); gallery thumbnails are live renders.

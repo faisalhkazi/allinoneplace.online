@@ -114,5 +114,5 @@ window.AOP_CONFIG = {
   adsenseClient: 'ca-pub-4992792502210826',  // same ID as ads.txt and the page meta tags. Empty = ads and consent banner OFF
   adSlots: {},            // ad unit IDs from AdSense, e.g. {middle:'1234567890', incontent:'...', bottom:'...'}
   newsletterAction: '',   // POST endpoint of your email provider; section stays hidden while empty
-  youtube: 'https://www.youtube.com/@NoorHadithUrdu'
+  youtube: 'https://www.youtube.com/@NoorHadithUrdu?sub_confirmation=1'
 };

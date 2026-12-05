@@ -1,6 +1,6 @@
 /* Edit this list to add videos. id = the part after v= (or after youtu.be/). Newest first. */
 window.AOP_VIDEOS = {
-  channel: 'https://www.youtube.com/@NoorHadithUrdu',
+  channel: 'https://www.youtube.com/@NoorHadithUrdu?sub_confirmation=1',
   name: 'Ahadees-e-Rasool ﷺ',
   items: [
     {id:'aSJim3GJtFE', title:'Feeling Lost in Life? Trust Allah | Watch This Before You Lose Hope'},

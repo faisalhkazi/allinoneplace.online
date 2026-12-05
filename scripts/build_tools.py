@@ -30,7 +30,7 @@ SHELL = r'''<!DOCTYPE html>
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
-<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>%%EXTRAHEAD%%
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>%%EXTRAHEAD%%
 <script type="application/ld+json">%%LD%%</script>
 </head>
 <body class="ds" data-tool="%%SLUG%%"%%BODYATTR%%>

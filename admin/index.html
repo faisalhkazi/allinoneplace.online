@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enquiries | Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/site-content.js" defer></script>
+<style>
+.lead{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface);display:grid;gap:10px}
+.lead h3{margin:0}.lead .meta{color:var(--text-3);font-size:14px}.lead pre{white-space:pre-wrap;margin:0;font:inherit;color:var(--text-2)}
+.lead select,.lead textarea,#tok,#flt{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text);width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.badge{padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600}
+</style>
+</head>
+<body class="ds" data-no-ads>
+<main id="main"><div class="wrap narrow" style="padding:40px 0 80px">
+<h1 style="margin-top:0">Project enquiries</h1>
+<p class="lede">Private lead list. Needs the enquiry backend from <code>backend/README.md</code>.</p>
+<div id="login">
+  <div class="field"><label for="tok">Admin token</label><input id="tok" type="password" autocomplete="off" placeholder="Paste your admin token"></div>
+  <p class="row"><button class="btn btn-primary" id="go" type="button">Open lead list</button></p>
+  <p id="err" role="alert" style="color:#d70015"></p>
+</div>
+<div id="app" hidden>
+  <div class="row" style="margin-bottom:16px"><label for="flt" class="sr-only">Filter by status</label>
+    <select id="flt" style="max-width:220px"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>In Discussion</option><option>Won</option><option>Lost</option></select>
+    <button class="btn btn-secondary" id="out" type="button">Lock</button><span id="count" class="meta"></span></div>
+  <div id="list" style="display:grid;gap:14px"></div>
+</div>
+</div></main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var STAT=['New','Contacted','In Discussion','Won','Lost'];
+function base(){var e=((window.AOP_CONTENT||{}).contact||{}).formEndpoint||'';return e.replace(/\/api\/enquiry\/?$/,'')}
+function tok(){try{return sessionStorage.getItem('aop-admin')||''}catch(e){return ''}}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},opt.headers||{});return fetch(base()+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j})})}
+function load(){
+  var s=$('flt').value;
+  api('/api/admin/enquiries'+(s?'?status='+encodeURIComponent(s):'')).then(function(d){
+    $('login').hidden=true;$('app').hidden=false;$('count').textContent=d.enquiries.length+' shown';
+    $('list').innerHTML=d.enquiries.length?d.enquiries.map(function(e){return '<article class="lead" data-id="'+e.id+'"><div class="row" style="justify-content:space-between"><h3>'+esc(e.name)+'</h3><span class="badge">'+esc(e.status)+'</span></div>'+
+      '<div class="meta"><a href="mailto:'+esc(e.email)+'">'+esc(e.email)+'</a> · '+esc(new Date(e.created_at).toLocaleString())+' · '+esc(e.project_type)+'</div>'+
+      '<pre>'+esc(e.description)+'</pre><div class="meta">Budget: '+esc(e.budget||'-')+' · Timeline: '+esc(e.timeline||'-')+'</div>'+
+      '<label class="meta">Status<select class="st">'+STAT.map(function(x){return '<option'+(x===e.status?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label>'+
+      '<label class="meta">Internal notes<textarea class="nt" rows="3">'+esc(e.notes)+'</textarea></label>'+
+      '<div class="row"><button class="btn btn-secondary sv" type="button">Save</button><span class="meta msg"></span></div></article>'}).join(''):'<p>No enquiries yet.</p>';
+  }).catch(function(e){try{sessionStorage.removeItem('aop-admin')}catch(x){}$('app').hidden=true;$('login').hidden=false;$('err').textContent=base()?'Could not open the list: '+e.message:'No backend is configured yet (formEndpoint is empty in site-content.js).'});
+}
+$('go').onclick=function(){var v=$('tok').value.trim();if(!v){$('err').textContent='Enter the token.';return}try{sessionStorage.setItem('aop-admin',v)}catch(e){}$('tok').value='';load()};
+$('flt').onchange=load;
+$('out').onclick=function(){try{sessionStorage.removeItem('aop-admin')}catch(e){}$('app').hidden=true;$('login').hidden=false;$('list').innerHTML=''};
+$('list').addEventListener('click',function(ev){var b=ev.target.closest('.sv');if(!b)return;var a=b.closest('.lead'),m=a.querySelector('.msg');m.textContent='Saving…';
+  api('/api/admin/enquiries/'+a.getAttribute('data-id'),{method:'PATCH',body:JSON.stringify({status:a.querySelector('.st').value,notes:a.querySelector('.nt').value})}).then(function(){m.textContent='Saved';a.querySelector('.badge').textContent=a.querySelector('.st').value}).catch(function(e){m.textContent='Not saved: '+e.message})});
+if(tok())load();
+})();
+</script>
+</body></html>

@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="ds.css">
 <script src="tools-data.js" defer></script>
 <script src="ds.js" defer></script>
+<script src="site-content.js" defer></script><script src="contact.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"All in One Place","url":"https://allinoneplace.online/","description":"Free calculators, business tools, career utilities, developer helpers and practical resources."}</script>
 </head>
 <body class="ds" data-ds-page="home">
@@ -30,89 +31,77 @@
 
 <main id="main">
   <section class="hero-ds">
+    <div class="hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
     <div class="wrap">
+      <p class="hero-badges"><span>Free</span><span>No sign-up</span><span>Private in your browser</span></p>
       <h1>Everything You Need to Get More Done.</h1>
-      <p class="sub">Powerful tools for work, business, creativity and everyday life. All in one place.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#browse">Explore All Tools</a>
-        <a class="btn btn-secondary" href="#new">Discover What&rsquo;s New</a>
-      </div>
+      <p class="sub">Calculators, developer tools, career and business helpers. All in one place.</p>
       <div class="search" role="search" id="search">
         <label class="sr-only" for="toolSearch">Search tools</label>
         <div class="search-field">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="toolSearch" type="search" placeholder="Search tools and calculators…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+          <input id="toolSearch" type="search" placeholder="Search &#8220;EMI&#8221;, &#8220;JSON&#8221;, &#8220;resume&#8221;&hellip;" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
           <kbd aria-hidden="true">/</kbd>
         </div>
         <div class="suggest" id="suggest" role="listbox" hidden></div>
       </div>
+      <p class="quick" id="quick" aria-label="Popular searches"></p>
     </div>
   </section>
 
   <section class="section" id="foryou" hidden aria-labelledby="foryouH" style="padding-top:8px">
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Your shortcuts</p><h2 id="foryouH">Pick up where you left off</h2></div></div>
-      <div class="grid grid-4" id="foryouGrid"></div>
+      <div class="plist" id="foryouGrid"></div>
     </div>
   </section>
 
   <section class="section" id="recs" hidden aria-labelledby="recsH" style="padding-top:8px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">For you</p><h2 id="recsH">Recommended for you</h2><p class="section-lede">Based on the tools you favorite and use. Stored only on this device.</p></div><a class="link-more" href="/dashboard/">Your dashboard →</a></div>
-      <div class="grid grid-4" id="recsGrid"></div>
+      <div class="section-head"><div><p class="eyebrow">For you</p><h2 id="recsH">Recommended for you</h2></div></div>
+      <div class="plist" id="recsGrid"></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="popH">
+  <section class="section tight" aria-labelledby="popH">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Start here</p><h2 id="popH">Popular tools</h2><p class="section-lede">The calculators and utilities people reach for most.</p></div></div>
-      <div class="grid grid-4" id="popGrid"></div>
+      <div class="section-head"><div><p class="eyebrow">Start here</p><h2 id="popH">Popular tools</h2></div></div>
+      <div class="plist" id="popGrid"></div>
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="catH">
+  <section class="section tight" aria-labelledby="catH">
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Explore</p><h2 id="catH">Browse by category</h2></div></div>
-      <div class="grid grid-3" id="catGrid"></div>
+      <div class="tiles" id="catGrid"></div>
+      <p class="more-row"><button type="button" class="btn btn-secondary" id="showAll">Browse all tools</button></p>
     </div>
   </section>
 
-  <section class="section" id="browse" aria-labelledby="browseH">
+  <section class="section tight" id="browse" hidden aria-labelledby="browseH">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">All <span id="toolCount"></span> tools</p><h2 id="browseH">Find the right tool</h2></div><span id="browseCount" class="section-lede" aria-live="polite"></span></div>
-      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-      <div class="grid grid-4" id="browseGrid"></div>
+      <div class="section-head"><div><p class="eyebrow">All <span id="toolCount"></span> tools</p><h2 id="browseH">Find the right tool</h2></div><span id="browseCount" class="meta"></span></div>
+      <div class="chips-row" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="plist" id="browseGrid"></div>
+      <p class="more-row"><button type="button" class="btn btn-secondary" id="browseMore" hidden>Show all tools</button></p>
     </div>
   </section>
 
-  <section class="section alt" id="new" aria-labelledby="newH">
+  <section class="section tight reveal" id="custom" aria-labelledby="missionH">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Fresh</p><h2 id="newH">Recently added</h2></div></div>
-      <div class="grid grid-4" id="newGrid"></div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="spotH">
-    <div class="wrap">
-      <div class="spot" style="background:var(--bg-alt)">
-        <div>
-          <p class="eyebrow">Productivity spotlight</p>
-          <h2 id="spotH">Built for developers and testers.</h2>
-          <p class="section-lede">Format, decode and test without leaving the page. Data you paste stays in your browser.</p>
-          <p style="margin-top:20px"><a class="link-more" href="index.html?c=developer#browse">See all developer tools →</a></p>
+      <div class="band">
+        <div class="band-copy">
+          <p class="tagline">Free tools. Real value. Custom solutions when you need them.</p>
+          <h2 id="missionH">Built to Make Your Digital Life Easier.</h2>
+          <p>All in One Place started with a simple idea: make useful digital tools accessible to everyone. Use them, share them and come back whenever you need them.</p>
+          <p class="small"><a class="link-more" href="/about.html">Why we built this →</a></p>
         </div>
-        <ul id="spotList"></ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt why" aria-labelledby="whyH">
-    <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Why bookmark us</p><h2 id="whyH">Why All in One Place?</h2></div></div>
-      <div class="grid grid-3">
-        <div class="card"><h3>No sign-up to start</h3><p>Open a tool and use it. No account is needed for the free tools.</p></div>
-        <div class="card"><h3>Private by design</h3><p>Most tools run right in your browser, so what you type stays on your device.</p></div>
-        <div class="card"><h3>One place for the small stuff</h3><p>Stop hunting across sites. Search, favorite your tools and find them again fast.</p></div>
+        <div class="band-card">
+          <h3>Need something more specific?</h3>
+          <p>Have an idea for a tool, website, automation or digital solution? Tell me what you&rsquo;re trying to achieve and I&rsquo;ll help you explore the right solution.</p>
+          <div class="cta-actions" style="justify-content:flex-start"><button type="button" class="btn btn-primary" data-open-enquiry>Let&rsquo;s Discuss Your Project</button><a class="btn btn-secondary" href="/hire-me/">Explore My Services</a></div>
+          <p class="contact-line" data-contact-line></p>
+        </div>
       </div>
     </div>
   </section>

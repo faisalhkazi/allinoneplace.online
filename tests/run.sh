@@ -10,6 +10,6 @@ fi
 rc=0
 for t in smoke tooltest dash inline rebuilt mon a11y; do
   echo "== $t"; out=$($PY tests/$t.py 2>&1); echo "$out" | grep -E "FAIL|findings|done|Error" | head -15
-  echo "$out" | echo "$out" | grep -qE "^FAIL |FAILS:? \[.+\]" && rc=1
+  echo "$out" | grep -qE "^FAIL |FAILS:? \[.+\]" && rc=1
 done
 exit $rc

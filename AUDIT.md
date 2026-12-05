@@ -1,0 +1,58 @@
+# Phase 1 Audit — All in One Place (2026-12-05)
+
+Checkpoint: local git tag `baseline-before-redesign` (= `main`, commit d0c996a). Working branch: `staging`.
+
+## Current stack
+- Pure static site: 40 hand-written HTML pages (~6.9k lines), one shared `site.css` (93 KB) and `site.js` (46 KB, injects nav/footer/ads and hosts ~40 in-browser tools).
+- No framework, no build step, no database, no auth, no tests, no CI.
+- Hosting: GitHub Pages style (`CNAME` = allinoneplace.online). Optional `converter-server.py` + Dockerfile (LibreOffice) for Office→PDF; not used by the live static host.
+- URLs are flat (`/emi-calculator.html`), not `/tools/<slug>`.
+
+## What exists (keep)
+- Calculators: scientific, percentage, age, BMI, EMI, tip, GST, profit margin, markup, break-even, invoice, 5 loan pages, credit cards.
+- Dev/QA/website tools (in `site.js`): JSON formatter/validator, JWT, Base64, UUID, timestamp, regex, HTTP status, meta/robots/sitemap/favicon generators, QR, barcode, URL shortener, test-case/bug-report/test-data/SQL generators, color, HTML formatter.
+- Career: resume builder, resume analyzer, JD analyzer, mock interview. Islamic: tasbeeh, zakat, hijri, prayer, qibla, ramadan, quiz, Quran/Hadith/Dua.
+- Others: file converter, website builder + 5 downloadable templates, website monitor, videos, education, AI-tools advice, legal pages.
+
+## Gaps vs. the brief
+- Missing tools: Date, Discount, Salary, Tax, Business Expense calculators; URL encoder, hash generator, HTML/CSS minify, word counter, JSON compare, XPath helper, HTTP request builder, text summarizer/email/caption AI tools; DNS, SSL, uptime, domain info (need a backend).
+- No global search, favorites, recents, dark mode, accounts, dashboard, newsletter, admin, analytics, blog.
+- Monetization: no real ads wired (`AD_URLS` are placeholders, no `adsbygoogle` script on any page); affiliate links all empty; no premium/credits.
+- Homepage is a card dashboard, not the requested hero + search + sections.
+
+## Defects and risks found
+1. **AdSense ID mismatch**: `ads.txt` and page meta use `pub-4992792502210826`; `site.js` has `ca-pub-4992795020210826`. One is wrong; verify against your AdSense account before enabling ads.
+2. Sitemap lists 30 URLs for 40 pages; only the homepage has JSON-LD; no breadcrumbs, no per-tool landing pages.
+3. HTTP status checker and website monitor run in the browser, so they are CORS-limited and unreliable. They need a server-side function to be honest tools.
+4. URL shortener depends on third-party is.gd; QR relies on an external service per README.
+5. File converter server binds 127.0.0.1:8765 with no size limit/rate limit review yet; do not expose publicly as-is.
+6. Inline-heavy HTML (long one-line scripts) and duplicated head/markup across pages make maintenance and consistency hard.
+7. No automated tests; broken-link scan of static hrefs found none (only JS template strings).
+
+## Recommended architecture
+Don't replace what works. Keep the site static and fast (good for SEO/Core Web Vitals and free hosting), and migrate in steps:
+- **Now (static):** a design system in CSS variables (Apple-inspired tokens from your brief, light/dark), shared component JS, a `tools.json` registry that drives nav, search, categories, sitemap and related tools. Generate `/tools/<slug>/` pages from templates with a small Node build script; add redirects from old `.html` URLs (static redirect stubs with canonical + meta refresh, since Pages has no server redirects).
+- **Later (needs backend):** accounts, sync, premium, AI credits, admin, monitoring tools, analytics. Suggested: Cloudflare Workers/Pages Functions + D1 (or Supabase) + Stripe, with secrets kept server-side. This is a decision to make when we reach Phase 6+.
+
+## Monetization approach (realistic)
+AdSense slots outside tool controls (needs correct publisher ID and consent banner for EEA/UK), clearly disclosed affiliate cards (only real links you supply), then premium/AI credits once accounts exist. No fabricated numbers or reviews.
+
+## Phase plan
+1. Audit (this doc) — done.
+2. Design system + components.
+3. Homepage + navigation (hero, search, trending/categories/featured/new, newsletter, footer).
+4. Rebuild existing tool pages on the new system, verify each works.
+5. New high-value client-side tools from the gap list.
+6. Search, favorites, recents (localStorage first), then accounts.
+7. SEO: `/tools/` URLs, redirects, sitemap, JSON-LD, content.
+8. Monetization infrastructure.
+9. Admin dashboard (backend required).
+10. Security/perf/a11y/testing.
+11. Deployment prep.
+
+Each phase is previewed at http://192.168.0.135:8765 on `staging` and only merged to `main` after your approval.
+
+## Decisions needed from you
+- Confirm the correct AdSense publisher ID.
+- Backend platform preference for Phase 6+ (Cloudflare vs Supabase vs your own server).
+- Homepage changes are what you'll see first; OK to start with Phase 2–3?

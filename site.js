@@ -214,5 +214,10 @@ function ensureBackToTop(){
   toggle();
 }
 
-function initSite(){renderHeader();renderFooter();loadAdSense();renderAdSlots();ensureCollectionBindings();ensureBackToTop();}
+function openToolFromUrl(){
+  // Deep link: page.html?tool=<key> opens that tool's modal (used by the homepage search and cards).
+  const key=new URLSearchParams(location.search).get('tool');
+  if(key && /^[a-z0-9-]+$/i.test(key)) { try{ openTool(key); }catch(e){} }
+}
+function initSite(){renderHeader();renderFooter();loadAdSense();renderAdSlots();ensureCollectionBindings();ensureBackToTop();openToolFromUrl();}
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initSite); else initSite();

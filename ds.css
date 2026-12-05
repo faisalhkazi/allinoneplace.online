@@ -143,3 +143,6 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .aop-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .aop-footer a:hover{color:var(--text);text-decoration:underline}
 .foot-note{padding-top:18px;display:grid;gap:6px}
+
+/* Bridge: legacy inline-style pages use these names; map them to the design tokens. */
+:root{--bg-raised:var(--bg-alt);--bg-input:var(--surface);--border:var(--line);--border-hover:var(--line-strong);--text-soft:var(--text-2);--accent-dim:var(--accent-hover);--result:var(--accent);--warn:#ff453a;--max-w:760px;--ink:var(--text);--muted:var(--text-2);--card:var(--surface)}

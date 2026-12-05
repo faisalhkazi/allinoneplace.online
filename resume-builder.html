@@ -612,24 +612,15 @@ textarea {
 }
 
 </style>
-<link rel="stylesheet" href="site.css">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="ds-pages.css">
+<script src="tools-data.js" defer></script><script src="ds.js" defer></script>
 <script src="site.js" defer></script>
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 </head>
-<body data-page="resume">
+<body class="ds" data-page="resume">
 
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="brand" href="index.html"><span class="mark"></span>All in One Place <small>everything, one place</small></a>
-    <nav class="site-nav">
-      <a class="home-button" href="index.html">⌂ Home</a>
-      <a href="index.html" class="">Calculators</a>
-      <a href="resume-builder.html" class="current">Resume Builder</a>
-      <a href="videos.html" class="">Videos</a>
-      <a href="credit-cards.html" class="">Credit Cards</a>
-    </nav>
-  </div>
-</header>
+<header id="aop-header"></header>
 
 <main>
   <div class="wrap"><div class="ad-slot page-ad-top ad-wide" data-ad="top"></div></div>
@@ -716,12 +707,7 @@ textarea {
 
 <div class="wrap"><div class="ad-slot ad-wide" data-ad="middle"></div></div>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span><a href="index.html">All in One Place</a> — built for quick answers</span>
-    <span>&copy; 2026</span>
-  </div>
-</footer>
+<footer id="aop-footer"></footer>
 
 
 <script>

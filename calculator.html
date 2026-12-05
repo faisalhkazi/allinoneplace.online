@@ -48,20 +48,17 @@ main{padding:32px 20px 80px}.back-link{display:inline-block;margin-bottom:18px;c
 
 .about{max-width:760px;margin:42px auto 0;color:var(--muted)}.about h2{color:var(--text);font-size:1.2rem}.about p{max-width:70ch}.feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 25px;padding:0;margin:12px 0 0;list-style:none}.feature-list li{font-size:.87rem}.feature-list li::before{content:'✓';color:#80aaff;margin-right:8px}
 .site-footer{border-top:1px solid var(--border);padding:25px 20px;color:var(--muted);font-size:.82rem}.site-footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-body{position:relative;isolation:isolate}body::before{content:"";position:fixed;inset:0;z-index:-3;background-image:url("bg-calculator.svg");background-repeat:no-repeat;background-position:center;background-size:min(900px,80vw) auto;opacity:.11;pointer-events:none}body::after{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 25%,rgba(16,19,26,.28),rgba(16,19,26,.95) 75%);pointer-events:none}
 @media(max-width:650px){main{padding:24px 12px 60px}.site-header{padding:15px}.brand small{display:none}.site-nav{gap:12px}.calc-grid{gap:5px}.calc-grid button{min-height:43px;font-size:.82rem}.calc-grid .function{font-size:.77rem}.calc-display{min-height:84px}.calc-current{font-size:1.65rem}.feature-list{grid-template-columns:1fr}.calculator-card{padding:10px 8px 8px}.solver-row{flex-direction:column}.solver-row button{min-height:42px}}
 @media(max-width:390px){.calc-grid{gap:4px}.calc-grid button{min-height:40px;border-radius:20px;font-size:.76rem}.calc-grid .function{font-size:.7rem}.calc-current{font-size:1.45rem}}
 </style>
-<link rel="stylesheet" href="site.css">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="ds-pages.css">
+<script src="tools-data.js" defer></script><script src="ds.js" defer></script>
 <script src="site.js" defer></script>
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 </head>
-<body data-page="calculator">
-<header class="site-header"><div class="site-header-inner">
-  <a class="brand" href="index.html"><span class="mark"></span>All in One Place <small>everything, one place</small></a>
-  <nav class="site-nav">
-      <a class="home-button" href="index.html">⌂ Home</a><a href="index.html" class="current">Calculators</a><a href="resume-builder.html">Resume Builder</a><a href="videos.html">Videos</a><a href="credit-cards.html">Credit Cards</a></nav>
-</div></header>
+<body class="ds" data-page="calculator">
+<header id="aop-header"></header>
 
 <main>
   <div class="wrap"><div class="ad-slot page-ad-top ad-wide" data-ad="top"></div></div>
@@ -134,7 +131,7 @@ body{position:relative;isolation:isolate}body::before{content:"";position:fixed;
   <div class="wrap"><div class="ad-slot page-ad-bottom ad-wide" data-ad="bottom"></div></div>
 </main>
 
-<footer class="site-footer"><div class="wrap"><span><a href="index.html">All in One Place</a> — built for quick answers</span><span>&copy; 2026</span></div></footer>
+<footer id="aop-footer"></footer>
 
 <script>
 (function(){

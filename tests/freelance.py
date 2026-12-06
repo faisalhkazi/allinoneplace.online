@@ -8,14 +8,14 @@ def check(n,c,i=''):
 def patched(ctx,email='',endpoint='',wa=''):
     def r(route):
         resp=route.fetch(); b=resp.text()
-        b=b.replace("email: '',","email: '%s',"%email,1).replace("formEndpoint: '',","formEndpoint: '%s',"%endpoint,1).replace("whatsapp: '',","whatsapp: '%s',"%wa,1)
+        b=b.replace("email: 'faisaltech.kazi@gmail.com',","email: '%s',"%email,1).replace("formEndpoint: '',","formEndpoint: '%s',"%endpoint,1).replace("whatsapp: '',","whatsapp: '%s',"%wa,1)
         route.fulfill(response=resp,body=b)
     ctx.route('**/site-content.js',r)
 FILL=lambda pg,root: (pg.fill(root+' [name=name]','Test User'),pg.fill(root+' [name=email]','test@example.com'),pg.select_option(root+' [name=type]',index=1),pg.fill(root+' [name=description]','I need a custom invoicing dashboard for my small business.'),pg.check(root+' [name=consent]'))
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox']); errs=[]
     # 1 unconfigured
-    pg=b.new_page(viewport={'width':1200,'height':900}); pg.on('pageerror',lambda e:errs.append(str(e)))
+    ctx0=b.new_context(viewport={'width':1200,'height':900}); patched(ctx0); pg=ctx0.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(H); pg.wait_for_timeout(500)
     check('home mission heading','Built to Make Your Digital Life Easier' in pg.inner_text('#missionH'))
     check('home tagline','Free tools. Real value.' in pg.inner_text('.tagline'))

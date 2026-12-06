@@ -9,7 +9,7 @@ with sync_playwright() as p:
     # 1 default: ads configured but no consent yet
     pg=b.new_page(); errs=[]; ext=[]
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('request',lambda r: ext.append(r.url) if 'google' in r.url else None)
-    pg.goto(H+'website-tools.html'); pg.wait_for_timeout(500)
+    pg.goto(H+'markup-calculator.html'); pg.wait_for_timeout(500)
     check('default: banner shown, nothing accepted yet',pg.locator('#aop-consent').is_visible())
     check('default ad-slot hidden',all(not e.is_visible() for e in pg.locator('.ad-slot').all()))
     check('default ad choices link visible',pg.locator('#adChoices').is_visible())
@@ -24,7 +24,7 @@ with sync_playwright() as p:
         ctx.route('**/tools-data.js',r)
         ctx.route('https://pagead2.googlesyndication.com/**',lambda rt: rt.fulfill(status=200,content_type='application/javascript',body='window.__gotAds=1;'))
     ctx=b.new_context(); cfg(ctx); pg=ctx.new_page(); ext=[]; pg.on('request',lambda r: ext.append(r.url) if 'googlesyndication' in r.url else None); pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(H+'website-tools.html'); pg.wait_for_timeout(700)
+    pg.goto(H+'markup-calculator.html'); pg.wait_for_timeout(700)
     check('banner shown',pg.locator('#aop-consent').is_visible())
     check('no google before consent',not ext,ext)
     pg.click('#aop-consent button[data-v=denied]'); pg.wait_for_timeout(300)

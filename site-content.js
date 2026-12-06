@@ -2,7 +2,7 @@
    Edit this file (or, later, the admin dashboard) rather than the HTML. Leave a value empty to hide it. */
 window.AOP_CONTENT = {
   contact: {
-    email: '',            // business email shown on the site and used for the "email me" fallback
+    email: 'faisaltech.kazi@gmail.com',            // business email shown on the site and used for the "email me" fallback
     whatsapp: '',         // international digits only, e.g. '15551234567'; shows a WhatsApp link when set
     formEndpoint: '',     // URL that receives enquiries (your backend, or a form service). Form submit stays disabled while empty and email is empty
     turnstileSiteKey: '', // optional Cloudflare Turnstile site key for extra spam protection

@@ -3,5 +3,6 @@ Allow: /
 Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /backend/
+Disallow: /templates/
 
 Sitemap: https://allinoneplace.online/sitemap.xml

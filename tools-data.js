@@ -131,7 +131,7 @@ window.AOP_TOOLS = [
 
 /* Site-wide configuration. Leave blank until real values exist. */
 window.AOP_CONFIG = {
-  adsenseClient: 'ca-pub-4992792502210826',  // same ID as ads.txt and the page meta tags. Empty = ads and consent banner OFF
+  adsenseClient: '',  // intentionally empty: Google's snippet is placed directly in each page <head>; consent for EU/UK/CH is handled by Google's own Privacy & messaging. (Non-empty would load the old consent-gated loader, ads.js.)
   adSlots: {},            // ad unit IDs from AdSense, e.g. {middle:'1234567890', incontent:'...', bottom:'...'}
   newsletterAction: '',   // POST endpoint of your email provider; section stays hidden while empty
   youtube: 'https://www.youtube.com/@NoorHadithUrdu?sub_confirmation=1'

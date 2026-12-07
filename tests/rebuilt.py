@@ -8,7 +8,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox']); pg=b.new_page(viewport={'width':1100,'height':900})
     errs=[]; reqs=[]
     pg.on('pageerror',lambda e: errs.append(str(e)))
-    pg.on('request',lambda r: reqs.append(r.url) if not r.url.startswith('http://127.0.0.1') and not r.url.startswith('data:') and not r.url.startswith('blob:') else None)
+    pg.on('request',lambda r: reqs.append(r.url) if not r.url.startswith('http://127.0.0.1') and not r.url.startswith('data:') and not r.url.startswith('blob:') and not any(d in r.url for d in ('googlesyndication.com','doubleclick.net','adtrafficquality.google','google.com/recaptcha')) else None)
     def go(s): pg.goto(B+s+'/'); pg.wait_for_timeout(400)
     T=lambda s: pg.inner_text(s)
     go('qr-code-generator'); check('qr draws',pg.evaluate("document.getElementById('cv').width")>100 and T('#err')=='')

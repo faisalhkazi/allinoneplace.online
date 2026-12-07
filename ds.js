@@ -190,9 +190,9 @@ function showBrowse(scroll){var b=$('#browse');if(!b)return;b.hidden=false;if(sc
 function initHome(){
   if(!$('#browseGrid'))return;
   $('#popGrid').innerHTML=TOOLS.filter(function(t){return t.pop}).slice(0,8).map(function(t){return row(t)}).join('');wireFavs($('#popGrid'));
-  $('#catGrid').innerHTML=CATS.map(function(c){
+  $('#catGrid').innerHTML=CATS.map(function(c,i){
     var n=TOOLS.filter(function(t){return t.c===c.id}).length;
-    return '<a class="tile" href="/?c='+c.id+'#browse" data-cat="'+c.id+'" style="--img:url(/assets/tiles/'+(CAT_IMG[c.id]||'calculators')+'.webp)"><span class="tile-ico">'+svg(P[c.id])+'</span><span class="tile-txt"><strong>'+esc(c.name)+'</strong><small>'+n+' tools</small></span></a>';
+    return '<a class="tile" href="/?c='+c.id+'#browse" data-cat="'+c.id+'" style="--i:'+i+';--img:url(/assets/tiles/'+(CAT_IMG[c.id]||'calculators')+'.webp)"><span class="tile-ico">'+svg(P[c.id])+'</span><span class="tile-txt"><span class="tile-pill">'+n+' tools</span><strong>'+esc(c.name)+'</strong>'+(c.blurb?'<span class="tile-blurb">'+esc(c.blurb)+'</span>':'')+'<span class="tile-cta">Browse '+esc(c.name)+' &rarr;</span></span></a>';
   }).join('');
   $('#chips').innerHTML='<button class="chip" type="button" data-c="all">All</button>'+CATS.map(function(c){return '<button class="chip" type="button" data-c="'+c.id+'">'+esc(c.name)+'</button>'}).join('');
   $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;activeCat=b.getAttribute('data-c');expanded=false;renderBrowse()});

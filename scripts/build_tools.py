@@ -32,7 +32,7 @@ SHELL = r'''<!DOCTYPE html>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
 <script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>%%EXTRAHEAD%%
 <script type="application/ld+json">%%LD%%</script>
-</head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
 <body class="ds" data-tool="%%SLUG%%"%%BODYATTR%%>
 <a class="sr-only" href="#main">Skip to content</a>
 <header id="aop-header"></header>

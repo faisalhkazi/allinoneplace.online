@@ -331,3 +331,17 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .ds .tt-hband .rs-eyebrow{color:#bff3de}
 .ds .tt-hband .rs-more{color:#fff}
 @media(max-width:700px){.tt-hband{padding:28px 20px}}
+
+/* Browse by category: wide banners that pile up like papers as you scroll */
+.ds .tiles{display:block}
+.ds .tiles .tile{position:sticky;top:calc(var(--header-h,64px) + 14px + var(--i,0)*12px);display:flex;align-items:center;min-height:230px;padding:36px 34px;margin:0 0 26px;border-radius:24px;box-shadow:0 -6px 24px rgba(4,14,40,.28),0 10px 30px rgba(4,14,40,.22);background:#0b3a5c}
+.ds .tiles .tile::before{background:var(--img) center/cover}
+.ds .tiles .tile::after{background:linear-gradient(90deg,rgba(6,40,70,.94) 0%,rgba(6,40,70,.8) 48%,rgba(6,40,70,.3) 100%)}
+.ds .tiles .tile:hover{transform:none}
+.ds .tiles .tile-ico{top:20px;left:auto;right:22px;width:44px;height:44px}
+.ds .tiles .tile-txt{gap:8px;max-width:560px}
+.ds .tiles .tile-txt strong{font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:#fff}
+.ds .tiles .tile-pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.2);color:#d6f7ea}
+.ds .tiles .tile-blurb{font-size:16px;line-height:1.5;color:rgba(255,255,255,.92)}
+.ds .tiles .tile-cta{margin-top:6px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.ds .tiles .tile{min-height:200px;padding:26px 20px;margin-bottom:18px;top:calc(var(--header-h,64px) + 10px + var(--i,0)*8px)}.ds .tiles .tile-ico{display:none}.ds .tiles .tile-blurb{font-size:14px}}

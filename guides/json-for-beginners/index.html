@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON for Beginners: Syntax, Common Errors and How to Format and Validate It | All in One Place</title>
+<meta name="description" content="A clear introduction to JSON: what it looks like, the rules it follows, the mistakes that break it and how to fix them with a formatter and validator.">
+<link rel="canonical" href="https://allinoneplace.online/guides/json-for-beginners/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JSON for Beginners: Syntax, Common Errors and How to Format and Validate It | All in One Place">
+<meta property="og:description" content="A clear introduction to JSON: what it looks like, the rules it follows, the mistakes that break it and how to fix them with a formatter and validator.">
+<meta property="og:url" content="https://allinoneplace.online/guides/json-for-beginners/">
+<meta property="og:site_name" content="All in One Place">
+<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "JSON for Beginners: Syntax, Common Errors and How to Format and Validate It", "description": "A clear introduction to JSON: what it looks like, the rules it follows, the mistakes that break it and how to fix them with a formatter and validator.", "dateModified": "2026-12-10", "datePublished": "2026-12-10", "mainEntityOfPage": "https://allinoneplace.online/guides/json-for-beginners/", "publisher": {"@type": "Organization", "name": "All in One Place", "url": "https://allinoneplace.online"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://allinoneplace.online/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://allinoneplace.online/guides/"}, {"@type": "ListItem", "position": 3, "name": "JSON for Beginners: Syntax, Common Errors and How to Format and Validate It", "item": "https://allinoneplace.online/guides/json-for-beginners/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="guides">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">JSON for Beginners: Syntax, Common Errors and How to Format and Validate It</li></ol>
+<article class="guide">
+<p class="eyebrow">Developer guide</p>
+<h1>JSON for Beginners: Syntax, Common Errors and How to Format and Validate It</h1>
+<p class="lede">A clear introduction to JSON: what it looks like, the rules it follows, the mistakes that break it and how to fix them with a formatter and validator.</p>
+<p class="guide-meta">By the All in One Place team &middot; Updated December 10, 2026</p>
+
+<p>JSON (JavaScript Object Notation) is the most common way for programs to exchange data over the web. When an app loads your profile, when a website shows live prices or when you call an API, the information very often travels as JSON. It is simple enough to read by eye, but strict enough that one misplaced character breaks it. This guide explains the rules and how to fix problems quickly.</p>
+
+<h2>What JSON looks like</h2>
+<p>Here is a small JSON document describing a person:</p>
+<pre><code>{
+  "name": "Asha",
+  "age": 28,
+  "isStudent": false,
+  "skills": ["Excel", "SQL"],
+  "address": {
+    "city": "Pune",
+    "pin": "411001"
+  },
+  "manager": null
+}</code></pre>
+<p>It is built from just two structures: objects, written in curly braces with named values, and arrays, written in square brackets as ordered lists.</p>
+
+<h2>The data types</h2>
+<ul>
+<li><strong>String:</strong> text in double quotes, such as "Pune".</li>
+<li><strong>Number:</strong> 28 or 3.14, with no quotes. Leading zeros are not allowed.</li>
+<li><strong>Boolean:</strong> true or false, in lower case.</li>
+<li><strong>Null:</strong> null, meaning no value.</li>
+<li><strong>Object:</strong> a set of "key": value pairs inside { }.</li>
+<li><strong>Array:</strong> a list of values inside [ ].</li>
+</ul>
+
+<h2>The rules that matter</h2>
+<ol>
+<li>Keys must be strings in <em>double</em> quotes.</li>
+<li>Strings use double quotes only. Single quotes are not valid JSON.</li>
+<li>Items are separated by commas, but there is no comma after the last item.</li>
+<li>Keys and values are separated by a colon.</li>
+<li>Comments are not allowed.</li>
+<li>Every opening bracket needs a matching closing bracket.</li>
+</ol>
+
+<h2>The mistakes that cause most errors</h2>
+<table>
+<thead><tr><th>Mistake</th><th>Example</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Trailing comma</td><td><code>{"a": 1,}</code></td><td>Remove the last comma</td></tr>
+<tr><td>Single quotes</td><td><code>{'a': 1}</code></td><td>Use double quotes</td></tr>
+<tr><td>Unquoted key</td><td><code>{a: 1}</code></td><td>Write <code>"a"</code></td></tr>
+<tr><td>Comment inside</td><td><code>// note</code></td><td>Remove it</td></tr>
+<tr><td>Missing bracket</td><td><code>{"a": [1, 2}</code></td><td>Close the array with <code>]</code></td></tr>
+<tr><td>Unescaped quote</td><td><code>"He said "hi""</code></td><td>Escape as <code>\"</code></td></tr>
+</tbody>
+</table>
+
+<h2>Formatting versus minifying</h2>
+<p>JSON that is all on one line is hard for people to read, but it is smaller to send. Formatting (also called pretty-printing) adds line breaks and indentation so the structure is visible. Minifying removes all unnecessary whitespace to save space. The two forms hold exactly the same data. Paste your text into the <a href="/tools/json-formatter/">JSON Formatter</a> to switch between them.</p>
+
+<h2>Validating JSON</h2>
+<p>A validator checks whether the text follows the rules and points to where it breaks. If your program says "Unexpected token" or "Unexpected end of JSON input", paste the text into the <a href="/tools/json-validator/">JSON Validator</a>. The error usually points to the exact place, and the cause is nearly always one of the mistakes in the table above. Start by looking just before the reported position, because the real problem is often a missing comma or quote a few characters earlier.</p>
+
+<h2>Comparing two JSON documents</h2>
+<p>When an API response changes, or two configuration files should match, comparing them by eye is slow and error-prone. The <a href="/tools/json-compare/">JSON Compare</a> tool shows which keys were added, removed or changed. Key order does not matter in JSON objects, but the order of items in an array does.</p>
+
+<h2>A few practical tips</h2>
+<ul>
+<li>Never paste secrets such as live API keys or passwords into any online tool. Our tools run in your browser and do not send your text to a server, but treat sensitive data carefully as a habit.</li>
+<li>Use consistent naming for keys, such as camelCase, across a project.</li>
+<li>Write numbers as numbers and not as strings unless the value is an identifier such as a pin code, where leading zeros matter.</li>
+<li>Dates have no special type in JSON. Use a clear text format, such as 2026-12-31.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<p>Once you can read and write JSON confidently, learn how your language parses it, such as JSON.parse in JavaScript or the json module in Python, and how APIs use it in requests and responses. Validating early saves a surprising amount of debugging time.</p>
+
+<section class="guide-tools"><h2>Try the tools</h2><ul><li><a href="/tools/json-formatter/">JSON Formatter</a></li><li><a href="/tools/json-validator/">JSON Validator</a></li><li><a href="/tools/json-compare/">JSON Compare</a></li></ul></section>
+<section class="guide-more"><h2>More guides</h2><ul><li><a href="/guides/how-to-create-strong-passwords/">How to Create Strong Passwords: Length, Passphrases and Why Reuse Is the Real Danger</a></li><li><a href="/guides/how-emi-is-calculated/">How EMI Is Calculated: The Formula, a Worked Example and Ways to Pay Less Interest</a></li><li><a href="/guides/gst-explained-for-small-businesses/">GST Explained for Small Businesses: CGST, SGST, IGST and How to Calculate It</a></li></ul><p><a href="/guides/">See all guides &rarr;</a></p></section>
+</article>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+</body>
+</html>

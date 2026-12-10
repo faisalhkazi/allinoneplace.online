@@ -70,7 +70,7 @@ function renderFooter(){
     '<div><div class="fh">All in One Place</div><p style="margin:0;max-width:30ch">Practical tools for work, business, creativity and everyday life.</p></div>'+
     '<div><div class="fh">Tools</div><ul>'+catLinks+'</ul></div>'+
     '<div><div class="fh">More</div><ul>'+more+'<li><a href="/templates.html">Templates</a></li><li><a href="/videos.html">Videos</a></li>'+yt+'</ul></div>'+
-    '<div><div class="fh">Company</div><ul><li><a href="/about.html">About</a></li><li><a href="/hire-me/">Hire me</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms &amp; Conditions</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="#" id="adChoices" hidden>Ad choices</a></li></ul></div>'+
+    '<div><div class="fh">Company</div><ul><li><a href="/guides/">Guides</a></li><li><a href="/about.html">About</a></li><li><a href="/hire-me/">Hire me</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms &amp; Conditions</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="#" id="adChoices" hidden>Ad choices</a></li></ul></div>'+
    '</div>'+
    '<div class="foot-note"><span>© '+new Date().getFullYear()+' All in One Place. Results are for general information; verify financial, tax or legal decisions with a qualified professional.</span></div>'+
   '</div></footer>';

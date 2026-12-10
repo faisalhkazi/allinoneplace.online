@@ -2,7 +2,7 @@
    Edit this file (or, later, the admin dashboard) rather than the HTML. Leave a value empty to hide it. */
 window.AOP_CONTENT = {
   contact: {
-    email: 'faisaltech.kazi@gmail.com',            // business email shown on the site and used for the "email me" fallback
+    email: 'support@freetoolhubs.in',            // business email shown on the site and used for the "email me" fallback
     whatsapp: '',         // international digits only, e.g. '15551234567'; shows a WhatsApp link when set
     formEndpoint: '',     // URL that receives enquiries (your backend, or a form service). Form submit stays disabled while empty and email is empty
     turnstileSiteKey: '', // optional Cloudflare Turnstile site key for extra spam protection
@@ -31,7 +31,7 @@ window.AOP_CONTENT = {
   ],
   skills: ['HTML & CSS','JavaScript','Web accessibility','Technical SEO','APIs & JSON','Test automation','Workflow automation'],
   projects: [
-    {t:'All in One Place', d:'This platform: a large collection of free, browser-based tools with search, favorites and a personal dashboard.', u:'/', tag:'Web platform'},
+    {t:'Free Tool Hubs', d:'This platform: a large collection of free, browser-based tools with search, favorites and a personal dashboard.', u:'/', tag:'Web platform'},
     {t:'Website templates', d:'Five complete, downloadable website templates for different kinds of business.', u:'/templates.html', tag:'Websites'},
     {t:'Resume Builder', d:'A resume editor with live preview, strength score and print-ready output, running entirely in the browser.', u:'/resume-builder.html', tag:'Web app'},
     {t:'Developer and QA toolkit', d:'JSON, JWT, regex, SQL, test-data and test-case tools used by developers and testers.', u:'/?c=developer#browse', tag:'Developer tools'}

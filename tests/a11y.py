@@ -1,7 +1,7 @@
 import re,sys,json
 from playwright.sync_api import sync_playwright
 H='http://127.0.0.1:8765/'
-urls=[l.split('<loc>')[1].split('</loc>')[0].replace('https://allinoneplace.online/','') for l in open('/home/faisal/website/sitemap.xml') if '<loc>' in l]
+urls=[l.split('<loc>')[1].split('</loc>')[0].replace('https://freetoolhubs.in/','') for l in open('/home/faisal/website/sitemap.xml') if '<loc>' in l]
 JS=r'''()=>{
 const o=[];const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
 if(!document.documentElement.lang)o.push('no html lang');

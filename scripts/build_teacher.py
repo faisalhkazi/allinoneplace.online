@@ -5,7 +5,7 @@ Run from the repo root."""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'teacher'))
 from specs import SPECS
-SITE = 'https://allinoneplace.online'
+SITE = 'https://freetoolhubs.in'
 T = open('scripts/teacher/_template.html', encoding='utf-8').read()
 for s in SPECS:
     frag = open('scripts/teacher/%s.html' % s['slug'], encoding='utf-8').read()

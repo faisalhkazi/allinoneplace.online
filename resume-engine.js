@@ -1,4 +1,4 @@
-/* All in One Place: resume engine. 100 ATS-friendly templates, HTML render, print-to-PDF, DOCX and TXT export.
+/* Free Tool Hubs: resume engine. 100 ATS-friendly templates, HTML render, print-to-PDF, DOCX and TXT export.
    Every template is single column real text (no tables, images or icons), standard headings and standard fonts. */
 (function(){
 'use strict';

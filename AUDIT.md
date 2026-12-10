@@ -1,11 +1,11 @@
-# Phase 1 Audit — All in One Place (2026-12-05)
+# Phase 1 Audit — Free Tool Hubs (2026-12-05)
 
 Checkpoint: local git tag `baseline-before-redesign` (= `main`, commit d0c996a). Working branch: `staging`.
 
 ## Current stack
 - Pure static site: 40 hand-written HTML pages (~6.9k lines), one shared `site.css` (93 KB) and `site.js` (46 KB, injects nav/footer/ads and hosts ~40 in-browser tools).
 - No framework, no build step, no database, no auth, no tests, no CI.
-- Hosting: GitHub Pages style (`CNAME` = allinoneplace.online). Optional `converter-server.py` + Dockerfile (LibreOffice) for Office→PDF; not used by the live static host.
+- Hosting: GitHub Pages style (`CNAME` = freetoolhubs.in). Optional `converter-server.py` + Dockerfile (LibreOffice) for Office→PDF; not used by the live static host.
 - URLs are flat (`/emi-calculator.html`), not `/tools/<slug>`.
 
 ## What exists (keep)

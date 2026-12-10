@@ -1,4 +1,4 @@
-/* All in One Place — shared UI: theme, header, footer, search, favorites, recents, homepage. */
+/* Free Tool Hubs — shared UI: theme, header, footer, search, favorites, recents, homepage. */
 (function(){
 'use strict';
 var CATS=window.AOP_CATEGORIES||[], TOOLS=window.AOP_TOOLS||[], CFG=window.AOP_CONFIG||{};
@@ -42,7 +42,7 @@ function renderHeader(){
   var page=(/^\/(index\.html)?$/.test(location.pathname)?'index.html':'x');
   var links=NAV_CATS.map(function(id){return '<a href="/?c='+id+'#browse">'+esc(catName[id])+'</a>'}).join('');
   host.outerHTML='<header class="aop-header"><div class="wrap">'+
-   '<a class="aop-brand" href="/" aria-label="All in One Place home"><img src="/assets/favicon.svg" alt="" width="28" height="28"><span>All in One Place</span></a>'+
+   '<a class="aop-brand" href="/" aria-label="Free Tool Hubs home"><img src="/assets/favicon.svg" alt="" width="28" height="28"><span>Free Tool Hubs</span></a>'+
    '<nav class="aop-nav" id="aopNav" aria-label="Primary"><a href="/#browse" '+(page==='index.html'?'aria-current="page"':'')+'>All tools</a>'+links+'<a class="aop-hl" href="/resume-builder.html">Free ATS Resume</a><a class="aop-tt" href="/teacher-toolkit/">Teacher Toolkit</a>'+(CFG.youtube?'<a class="aop-yt" href="'+esc(CFG.youtube)+'" target="_blank" rel="noopener">&#9654; YouTube</a>':'')+'</nav>'+
    '<a class="aop-icon-btn" href="/dashboard/" aria-label="Your dashboard: favorites and history" title="Your dashboard">'+ICON_STAR+'</a>'+
    '<button class="aop-icon-btn" id="aopSearchBtn" type="button" aria-label="Search tools">'+ICON_SEARCH+'</button>'+
@@ -67,12 +67,12 @@ function renderFooter(){
   var yt=CFG.youtube?'<li><a href="'+esc(CFG.youtube)+'" rel="noopener" target="_blank">YouTube</a></li>':'';
   host.outerHTML='<footer class="aop-footer"><div class="wrap">'+
    '<div class="foot-cols">'+
-    '<div><div class="fh">All in One Place</div><p style="margin:0;max-width:30ch">Practical tools for work, business, creativity and everyday life.</p></div>'+
+    '<div><div class="fh">Free Tool Hubs</div><p style="margin:0;max-width:30ch">Practical tools for work, business, creativity and everyday life.</p></div>'+
     '<div><div class="fh">Tools</div><ul>'+catLinks+'</ul></div>'+
     '<div><div class="fh">More</div><ul>'+more+'<li><a href="/templates.html">Templates</a></li><li><a href="/videos.html">Videos</a></li>'+yt+'</ul></div>'+
     '<div><div class="fh">Company</div><ul><li><a href="/guides/">Guides</a></li><li><a href="/about.html">About</a></li><li><a href="/hire-me/">Hire me</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms &amp; Conditions</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="#" id="adChoices" hidden>Ad choices</a></li></ul></div>'+
    '</div>'+
-   '<div class="foot-note"><span>© '+new Date().getFullYear()+' All in One Place. Results are for general information; verify financial, tax or legal decisions with a qualified professional.</span></div>'+
+   '<div class="foot-note"><span>© '+new Date().getFullYear()+' Free Tool Hubs. Results are for general information; verify financial, tax or legal decisions with a qualified professional.</span></div>'+
   '</div></footer>';
 }
 

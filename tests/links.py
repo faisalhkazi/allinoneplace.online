@@ -1,7 +1,7 @@
 """Static pre-release checks: internal links resolve, sitemap URLs exist, canonicals match, JSON-LD parses, no leftover placeholders."""
 import glob, json, os, re, sys
 from urllib.parse import urlparse
-SITE = 'https://allinoneplace.online'
+SITE = 'https://freetoolhubs.in'
 root = os.path.join(os.path.dirname(__file__), '..'); os.chdir(root)
 pages = glob.glob('*.html') + glob.glob('tools/*/index.html') + glob.glob('dashboard/index.html') + glob.glob('templates/**/*.html', recursive=True)
 bad = []
@@ -35,6 +35,6 @@ for u in re.findall(r"u:'([^']+)'", t):
 for f in glob.glob('*.js') + glob.glob('*.html'):
     if re.search(r'localhost|127\.0\.0\.1|192\.168\.', open(f, encoding='utf-8').read()) and f not in ('file-converter.html',): bad.append('local address in ' + f)
 open_cname = open('CNAME').read().strip()
-if open_cname != 'allinoneplace.online': bad.append('CNAME changed: ' + open_cname)
+if open_cname != 'freetoolhubs.in': bad.append('CNAME changed: ' + open_cname)
 print('\n'.join(bad) if bad else 'links ok', '\nFAILS %s' % (bad if bad else '[]'))
 sys.exit(1 if bad else 0)

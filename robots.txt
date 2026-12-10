@@ -5,4 +5,4 @@ Disallow: /admin/
 Disallow: /backend/
 Disallow: /templates/
 
-Sitemap: https://allinoneplace.online/sitemap.xml
+Sitemap: https://freetoolhubs.in/sitemap.xml

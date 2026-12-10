@@ -2,7 +2,7 @@
 (except downloads/navigation/destructive), then fail on JS errors or NaN/undefined/Infinity in the visible page text."""
 import re, sys
 from playwright.sync_api import sync_playwright
-urls = [u for u in re.findall(r'<loc>https://allinoneplace.online(/[^<]*)</loc>', open('sitemap.xml').read())
+urls = [u for u in re.findall(r'<loc>https://freetoolhubs.in(/[^<]*)</loc>', open('sitemap.xml').read())
         if u.startswith('/tools/') or u in ('/calculator.html','/emi-calculator.html','/age-calculator.html','/bmi-calculator.html','/percentage-calculator.html','/tip-calculator.html','/gst-calculator.html','/invoice-calculator.html','/home-loan.html','/car-loan.html','/personal-loan.html','/education-loan.html','/resume-builder.html','/website-monitor.html','/website-builder.html','/file-converter.html')]
 SKIP = re.compile(r'clear|reset|delete|remove|download|export|print|pdf|theme|menu|search|accept|decline|install|upload|choose|favorite|history|copy|share|enquir|subscribe|youtube', re.I)
 BAD = re.compile(r'\bNaN\b|\bundefined\b|\bInfinity\b|\[object Object\]|\bnull\b')

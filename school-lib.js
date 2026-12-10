@@ -1,4 +1,4 @@
-/* All in One Place: shared helpers for the Teacher Toolkit.
+/* Free Tool Hubs: shared helpers for the Teacher Toolkit.
    CSV and Excel (.xlsx) reading, ZIP and PDF writing, printing, image resizing and safe local storage.
    Everything runs in the browser. Nothing is uploaded. */
 (function(){

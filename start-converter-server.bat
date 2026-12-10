@@ -4,7 +4,7 @@ cd /d "%~dp0"
 
 echo.
 echo ==================================================
-echo  All in One Place - Professional File Converter
+echo  Free Tool Hubs - Professional File Converter
 echo ==================================================
 echo.
 
@@ -37,7 +37,7 @@ if errorlevel 1 (
 
 echo.
 echo Starting converter server...
-start "All in One Place Converter Server" /min cmd /c "%PYTHON% converter-server.py"
+start "Free Tool Hubs Converter Server" /min cmd /c "%PYTHON% converter-server.py"
 
 set "READY=0"
 for /l %%I in (1,1,40) do (

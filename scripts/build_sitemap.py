@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerates sitemap.xml from the pages that exist. Run from the repo root."""
 import datetime, glob, os, re
-SITE = 'https://allinoneplace.online'
+SITE = 'https://freetoolhubs.in'
 EXCLUDE = {'404.html'}
 today = datetime.date.today().isoformat()
 urls = [SITE + '/']

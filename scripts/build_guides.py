@@ -3,7 +3,7 @@
 import html, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from guides_data import GUIDES
-SITE = 'https://allinoneplace.online'
+SITE = 'https://freetoolhubs.in'
 UPDATED = '2026-12-10'
 SNIP = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script>'
 FOOT = '<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>'
@@ -15,18 +15,18 @@ def head(title, desc, url, ld):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>%s | All in One Place</title>
+<title>%s | Free Tool Hubs</title>
 <meta name="description" content="%s">
 <link rel="canonical" href="%s">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="article">
-<meta property="og:title" content="%s | All in One Place">
+<meta property="og:title" content="%s | Free Tool Hubs">
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
-<meta property="og:site_name" content="All in One Place">
-<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
@@ -43,7 +43,7 @@ def article(g):
     url = '%s/guides/%s/' % (SITE, g['slug'])
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g['title'], "description": g['desc'],
            "dateModified": UPDATED, "datePublished": UPDATED, "mainEntityOfPage": url,
-           "publisher": {"@type": "Organization", "name": "All in One Place", "url": SITE}},
+           "publisher": {"@type": "Organization", "name": "Free Tool Hubs", "url": SITE}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
            {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
@@ -62,7 +62,7 @@ def article(g):
 <p class="eyebrow">%s guide</p>
 <h1>%s</h1>
 <p class="lede">%s</p>
-<p class="guide-meta">By the All in One Place team &middot; Updated %s</p>
+<p class="guide-meta">By the Free Tool Hubs team &middot; Updated %s</p>
 %s
 <section class="guide-tools"><h2>Try the tools</h2><ul>%s</ul></section>
 <section class="guide-more"><h2>More guides</h2><ul>%s</ul><p><a href="/guides/">See all guides &rarr;</a></p></section>

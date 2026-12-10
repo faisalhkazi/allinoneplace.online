@@ -8,25 +8,25 @@ from tool_specs import SPECS, CATEGORY_NAMES
 import tool_specs_inline  # appends inline specs to SPECS
 import tool_specs_rebuilt  # appends rebuilt tools
 
-SITE = 'https://allinoneplace.online'
+SITE = 'https://freetoolhubs.in'
 
 SHELL = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>%%TITLE%% | All in One Place</title>
+<title>%%TITLE%% | Free Tool Hubs</title>
 <meta name="description" content="%%DESC%%">
 <link rel="canonical" href="%%URL%%">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="%%TITLE%% | All in One Place">
+<meta property="og:title" content="%%TITLE%% | Free Tool Hubs">
 <meta property="og:description" content="%%DESC%%">
 <meta property="og:url" content="%%URL%%">
-<meta property="og:site_name" content="All in One Place">
-<meta property="og:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://allinoneplace.online/assets/og-share.jpg">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
 <meta name="google-adsense-account" content="ca-pub-4992792502210826">
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">

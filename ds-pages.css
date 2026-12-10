@@ -1,4 +1,4 @@
-/* All in One Place — page and tool components on the design system. Loaded after ds.css. */
+/* Free Tool Hubs — page and tool components on the design system. Loaded after ds.css. */
 .ds main{display:block;padding:0 0 64px}
 .ds .wrap{width:min(100% - 32px,var(--max))}
 .ds h1,.ds h2,.ds h3{font-family:var(--font);color:var(--text);letter-spacing:-.02em}

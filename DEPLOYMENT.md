@@ -1,4 +1,4 @@
-# All in One Place — automatic Office conversion deployment
+# Free Tool Hubs — automatic Office conversion deployment
 
 The browser cannot start Microsoft Word/LibreOffice on a visitor's computer. For automatic DOCX/XLSX/PPTX → PDF conversion, deploy this project as a web application so the conversion engine runs on the server. Visitors then only upload and click **Convert & Download**.
 
@@ -28,7 +28,7 @@ DOCX/XLSX/PPTX → PDF is rendered by LibreOffice on the server. If Microsoft Of
 
 # Releasing the static site (GitHub Pages)
 
-The site is plain static files. `main` is what is live at https://allinoneplace.online (`CNAME` must stay `allinoneplace.online`). All work is done on `staging`.
+The site is plain static files. `main` is what is live at https://freetoolhubs.in (`CNAME` must stay `freetoolhubs.in`). All work is done on `staging`.
 
 ## Before every release
 ```bash

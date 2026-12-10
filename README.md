@@ -1,4 +1,4 @@
-# All in One Place — Professional Functional Build
+# Free Tool Hubs — Professional Functional Build
 
 ## Navigation
 The shared `site.js` injects the same professional navigation on every page:

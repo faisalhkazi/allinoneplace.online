@@ -3,7 +3,7 @@
 The website is prepared for AdSense but does not contain a fake publisher ID.
 
 1. Create/sign in to Google AdSense.
-2. Add `https://allinoneplace.online` under Sites.
+2. Add `https://freetoolhubs.in` under Sites.
 3. Google will provide the site connection/ad code and review the site.
 4. Send the exact AdSense publisher ID (`ca-pub-...`) to the site maintainer so it can be inserted into `site.js`, or paste Google's exact code into the `<head>` of the pages if Google asks for that method.
 5. After Google provides an ads.txt entry, create `/ads.txt` at the site root using the exact line Google provides. Do not use the example file as a real ads.txt file.

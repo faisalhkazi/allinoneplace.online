@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2024-11-01"
 
 [vars]
-ALLOWED_ORIGIN = "https://allinoneplace.online"
+ALLOWED_ORIGIN = "https://freetoolhubs.in"
 # NOTIFY_EMAIL = "you@yourdomain.com"       # where enquiry alerts go (needs RESEND_API_KEY + FROM_EMAIL)
 # FROM_EMAIL = "enquiries@yourdomain.com"   # a sender address verified in Resend
 

@@ -253,7 +253,7 @@ def main():
         print('Install Microsoft Office or LibreOffice, then run this script again.',file=sys.stderr)
         return 2
     server=ThreadingHTTPServer((HOST,PORT),Handler)
-    print(f'All in One Place converter server running at http://{HOST}:{PORT}/')
+    print(f'Free Tool Hubs converter server running at http://{HOST}:{PORT}/')
     print(f'Primary engine: {payload["engine"]}; LibreOffice: {payload["sofficePath"] or "not found"}; Office apps: {", ".join(payload["officeApps"]) or "none"}')
     try: server.serve_forever()
     except KeyboardInterrupt: pass

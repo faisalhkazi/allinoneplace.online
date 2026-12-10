@@ -14,9 +14,9 @@ Receives enquiries from the website form, stores them, optionally emails you, an
    - `wrangler secret put IP_SALT`       (any long random string)
    - Optional spam check: `wrangler secret put TURNSTILE_SECRET`, and put the matching *site key* in `site-content.js` as `turnstileSiteKey`.
    - Optional email alerts: create a Resend account, verify a sender, then `wrangler secret put RESEND_API_KEY` and set `NOTIFY_EMAIL` and `FROM_EMAIL` in `wrangler.toml`.
-6. `wrangler deploy`. Note the URL (for example `https://aop-enquiries.<you>.workers.dev`). A custom route such as `api.allinoneplace.online` is nicer.
+6. `wrangler deploy`. Note the URL (for example `https://aop-enquiries.<you>.workers.dev`). A custom route such as `api.freetoolhubs.in` is nicer.
 7. In `site-content.js` set `contact.formEndpoint` to `<worker URL>/api/enquiry`, and set `email` / `whatsapp`. Commit and push.
-8. Open `https://allinoneplace.online/admin/`, paste the admin token and check a test enquiry appears. **Send yourself a real test enquiry first.**
+8. Open `https://freetoolhubs.in/admin/`, paste the admin token and check a test enquiry appears. **Send yourself a real test enquiry first.**
 
 ## Security notes
 - Only requests from `ALLOWED_ORIGIN` are accepted; inputs are length-limited and validated again on the server; SQL uses bound parameters; IPs are stored only as salted hashes; at most 5 enquiries per IP per hour.

@@ -45,7 +45,7 @@ function svg(){
 ['txt','ec','size','fg','bg'].forEach(i=>$(i).addEventListener('input',build));
 $('dlpng').onclick=()=>{if(!qr)return;const cv=document.createElement('canvas');draw(cv,Math.max(128,Math.min(2048,+$('size').value||512)));cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qr-code.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)})};
 $('dlsvg').onclick=()=>{if(qr)download('qr-code.svg',svg(),'image/svg+xml')};
-$('txt').value='https://allinoneplace.online';build();
+$('txt').value='https://freetoolhubs.in';build();
 ''',
     about='<p>Type or paste any text, press nothing, and the code updates as you type. Pick an error-correction level (higher levels survive more damage but need a denser pattern), choose colours and a size, then download a PNG for screens and print or an SVG that scales to any size.</p><p>The code is produced by a small open-source library (qrcode-generator, MIT) served from this site. Your text is never sent anywhere, which makes it safe for private links and Wi-Fi details.</p>',
     faq=[('Is my text uploaded?','No. The QR code is drawn in your browser and nothing leaves your device.'),

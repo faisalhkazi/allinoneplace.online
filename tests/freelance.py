@@ -8,7 +8,7 @@ def check(n,c,i=''):
 def patched(ctx,email='',endpoint='',wa=''):
     def r(route):
         resp=route.fetch(); b=resp.text()
-        b=b.replace("email: 'faisaltech.kazi@gmail.com',","email: '%s',"%email,1).replace("formEndpoint: '',","formEndpoint: '%s',"%endpoint,1).replace("whatsapp: '',","whatsapp: '%s',"%wa,1)
+        b=b.replace("email: 'support@freetoolhubs.in',","email: '%s',"%email,1).replace("formEndpoint: '',","formEndpoint: '%s',"%endpoint,1).replace("whatsapp: '',","whatsapp: '%s',"%wa,1)
         route.fulfill(response=resp,body=b)
     ctx.route('**/site-content.js',r)
 FILL=lambda pg,root: (pg.fill(root+' [name=name]','Test User'),pg.fill(root+' [name=email]','test@example.com'),pg.select_option(root+' [name=type]',index=1),pg.fill(root+' [name=description]','I need a custom invoicing dashboard for my small business.'),pg.check(root+' [name=consent]'))

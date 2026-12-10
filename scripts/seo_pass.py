@@ -3,7 +3,7 @@
 og:image, large twitter card, BreadcrumbList / WebApplication JSON-LD, visible breadcrumbs, title fixes.
 Run from the repo root: python3 scripts/seo_pass.py"""
 import glob, html, json, re
-SITE = 'https://allinoneplace.online'
+SITE = 'https://freetoolhubs.in'
 reg = {}
 t = open('tools-data.js', encoding='utf-8').read()
 for m in re.finditer(r"\{n:'([^']+)'.*?c:'([a-z]+)', u:'([^']+)'", t):
@@ -15,10 +15,10 @@ APPS = {'calculator.html', 'percentage-calculator.html', 'emi-calculator.html', 
         'gst-calculator.html', 'profit-margin-calculator.html', 'markup-calculator.html', 'break-even-calculator.html', 'invoice-calculator.html',
         'file-converter.html', 'website-monitor.html', 'resume-builder.html', 'website-builder.html'}
 SKIP = {'index.html', '404.html'}
-TITLES = {'bmi-calculator.html': 'BMI Calculator: Metric and Imperial | All in One Place',
-          'education.html': 'Live Test and Marks Sheet Tool | All in One Place',
-          'emi-calculator.html': 'Loan EMI Calculator: Monthly Payment | All in One Place',
-          'resume-builder.html': 'ATS Resume Builder: Free Resume Maker | All in One Place'}
+TITLES = {'bmi-calculator.html': 'BMI Calculator: Metric and Imperial | Free Tool Hubs',
+          'education.html': 'Live Test and Marks Sheet Tool | Free Tool Hubs',
+          'emi-calculator.html': 'Loan EMI Calculator: Monthly Payment | Free Tool Hubs',
+          'resume-builder.html': 'ATS Resume Builder: Free Resume Maker | Free Tool Hubs'}
 DESCS = {'break-even-calculator.html': 'Find the number of units and the revenue you need to sell to cover your fixed costs and break even. Free and instant.'}
 IMG = SITE + '/assets/og-share.jpg'
 

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Trimmer &amp; Ringtone Cutter: Cut MP3, WAV Online (Free) | Free Tool Hubs</title>
+<meta name="description" content="Cut MP3, WAV, M4A and OGG audio in your browser. See the waveform, drag the start and end handles, preview the clip, add a fade and save it as a WAV file. Nothing is uploaded.">
+<link rel="canonical" href="https://freetoolhubs.in/tools/audio-trimmer-ringtone-cutter/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audio Trimmer &amp; Ringtone Cutter: Cut MP3, WAV Online (Free) | Free Tool Hubs">
+<meta property="og:description" content="Cut MP3, WAV, M4A and OGG audio in your browser. See the waveform, drag the start and end handles, preview the clip, add a fade and save it as a WAV file. Nothing is uploaded.">
+<meta property="og:url" content="https://freetoolhubs.in/tools/audio-trimmer-ringtone-cutter/">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Audio Trimmer & Ringtone Cutter", "url": "https://freetoolhubs.in/tools/audio-trimmer-ringtone-cutter/", "description": "Cut MP3, WAV, M4A and OGG audio in your browser. See the waveform, drag the start and end handles, preview the clip, add a fade and save it as a WAV file. Nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Media", "item": "https://freetoolhubs.in/?c=media"}, {"@type": "ListItem", "position": 3, "name": "Audio Trimmer & Ringtone Cutter", "item": "https://freetoolhubs.in/tools/audio-trimmer-ringtone-cutter/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-tool="audio-trimmer-ringtone-cutter">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=media#browse">Media</a></li><li aria-current="page">Audio Trimmer &amp; Ringtone Cutter</li></ol>
+<h1>Audio Trimmer &amp; Ringtone Cutter</h1>
+<p class="lede">Open an audio file from your device, drag the handles on the waveform to choose the part you want, preview it, and save the clip. The file never leaves your device.</p>
+<section class="tool-panel" aria-label="Audio Trimmer &amp; Ringtone Cutter">
+<div class="field"><label for="file">Choose an audio file (MP3, WAV, M4A, OGG, FLAC, AAC)</label><input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.opus"></div>
+<div id="work" hidden>
+<div class="stat-grid"><div class="stat"><b id="dur">0:00.00</b><span>total length</span></div><div class="stat"><b id="sel">0:00.00</b><span>selected clip</span></div><div class="stat"><b id="info">-</b><span>decoded sample rate, channels</span></div></div>
+<canvas id="wave" style="width:100%;height:150px;border-radius:12px;background:var(--bg-alt);touch-action:none;margin-top:14px;cursor:ew-resize" aria-label="Audio waveform. Drag the left and right handles to choose the clip."></canvas>
+<div class="field-row" style="margin-top:12px">
+<div class="field"><label for="st">Start (seconds)</label><input id="st" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+<div class="field"><label for="en">End (seconds)</label><input id="en" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="fi">Fade in (seconds)</label><input id="fi" type="number" min="0" step="0.1" value="0" inputmode="decimal"></div>
+<div class="field"><label for="fo">Fade out (seconds)</label><input id="fo" type="number" min="0" step="0.1" value="0" inputmode="decimal"></div>
+</div>
+<div class="toggle-row" id="quick"><button type="button" data-l="15">Clip of 15 s</button><button type="button" data-l="30">Ringtone of 30 s</button><button type="button" data-l="40">Clip of 40 s</button></div>
+<div class="action-row"><button type="button" class="primary-btn" id="play">Play selection</button><button type="button" class="secondary-btn" id="dl">Download WAV</button></div>
+</div>
+<div class="err" id="err" role="alert"></div><div class="mini-note" id="msg" role="status"></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Choose an audio file and the page decodes it in your browser and draws its waveform. Drag the amber handles to pick the start and end of the clip, or type exact times. Press Play selection to hear only that part, add a short fade in or fade out if you want a smoother start or ending, and save the result.</p>
+<p>The clip is saved as a WAV file, which keeps the full quality and plays on every phone, computer and editing app. For a ringtone, use the 30 second button, then copy the file to your phone and choose it in the sound settings. Some phones need a specific format: Android accepts WAV, while an iPhone needs an .m4r file, which you can make by converting the WAV in a free app. Your audio is processed only on your device and is never uploaded.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Which file types can I open?</summary><p>Anything your browser can play: usually MP3, WAV, M4A, AAC, OGG, OPUS and FLAC. If a format fails, your browser does not support it.</p></details><details><summary>Why is the saved file a WAV and not an MP3?</summary><p>WAV can be written exactly and instantly in the browser. It is larger than an MP3, but it keeps all of the quality and works in all players.</p></details><details><summary>How do I make a ringtone?</summary><p>Open your song, drag the handles around the part you like (the 30 second button helps), add a fade out, and download the WAV. Then copy it to your phone and select it as your ringtone. iPhones need an .m4r file, so convert it first.</p></details><details><summary>Is there a size limit?</summary><p>Files up to 200 MB are accepted, but very long files use a lot of memory because the whole track is decoded.</p></details><details><summary>Is my audio uploaded?</summary><p>No. Everything happens in your browser. Close the tab and it is gone.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="media"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+function encodeWav(chs,rate){
+  const nc=chs.length,len=chs[0].length,buf=new ArrayBuffer(44+len*nc*2),v=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  ws(0,'RIFF');v.setUint32(4,36+len*nc*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,nc,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*nc*2,true);v.setUint16(32,nc*2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,len*nc*2,true);
+  let o=44;for(let i=0;i<len;i++)for(let c=0;c<nc;c++){const s=Math.max(-1,Math.min(1,chs[c][i]));v.setInt16(o,s<0?s*0x8000:s*0x7fff,true);o+=2}
+  return new Blob([buf],{type:'audio/wav'});
+}
+function saveBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+const decode=(c,ab)=>new Promise((ok,no)=>{const pr=c.decodeAudioData(ab,ok,no);if(pr&&pr.catch)pr.catch(()=>{})});
+const tfmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+(s-m*60).toFixed(2).padStart(5,'0')};
+
+let buf=null,name='audio',ac=null,src=null,startedAt=0,raf=0,st=0,en=0,drag=null,playing=false;
+const cv=$('wave'),cx=cv.getContext('2d');
+function getAC(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();return ac}
+$('file').addEventListener('change',async()=>{
+  const f=$('file').files[0];if(!f)return;
+  $('err').textContent='';$('msg').textContent='Reading the file...';stop();
+  try{
+    if(f.size>200*1024*1024)throw new Error('big');
+    const ab=await f.arrayBuffer();buf=await decode(getAC(),ab);
+  }catch(e){buf=null;$('work').hidden=true;$('msg').textContent='';$('err').textContent='That file could not be opened. Try an MP3, WAV, M4A or OGG file under 200 MB.';return}
+  name=f.name.replace(/\.[^.]+$/,'')||'audio';st=0;en=buf.duration;$('work').hidden=false;$('msg').textContent='';
+  $('dur').textContent=tfmt(buf.duration);$('info').textContent=(buf.sampleRate/1000).toFixed(1)+' kHz, '+(buf.numberOfChannels===1?'mono':buf.numberOfChannels+' ch');
+  peaks();syncInputs();draw();
+});
+let PK=null;
+function peaks(){
+  const W=Math.max(300,Math.floor(cv.clientWidth)||600);cv.width=W*(window.devicePixelRatio||1);cv.height=150*(window.devicePixelRatio||1);
+  const d=buf.getChannelData(0),step=Math.max(1,Math.floor(d.length/W));PK=new Float32Array(W);
+  for(let x=0;x<W;x++){let m=0;const a=x*step,b=Math.min(d.length,a+step);for(let i=a;i<b;i+=Math.max(1,Math.floor(step/200)))m=Math.max(m,Math.abs(d[i]));PK[x]=m}
+}
+const tx=t=>t/buf.duration*cv.width,xt=x=>Math.max(0,Math.min(buf.duration,x/cv.width*buf.duration));
+function draw(ph){
+  if(!buf)return;const W=cv.width,H=cv.height,dpr=window.devicePixelRatio||1;
+  cx.clearRect(0,0,W,H);const css=getComputedStyle(document.body);
+  const a=tx(st),b=tx(en);
+  cx.fillStyle='rgba(10,132,255,.16)';cx.fillRect(a,0,b-a,H);
+  cx.fillStyle='#0a84ff';const n=PK.length;
+  for(let x=0;x<n;x++){const h=Math.max(1,PK[x]*H*.46),px=x/n*W;cx.globalAlpha=(px>=a&&px<=b)?1:.35;cx.fillRect(px,H/2-h,Math.max(1,W/n),h*2)}
+  cx.globalAlpha=1;cx.fillStyle='#f59e0b';cx.fillRect(a-1.5*dpr,0,3*dpr,H);cx.fillRect(b-1.5*dpr,0,3*dpr,H);
+  cx.beginPath();cx.arc(a,H-12*dpr,7*dpr,0,7);cx.arc(b,H-12*dpr,7*dpr,0,7);cx.fill();
+  if(ph!==undefined){cx.fillStyle='#ef4444';cx.fillRect(tx(ph)-1*dpr,0,2*dpr,H)}
+}
+function syncInputs(){$('st').value=st.toFixed(2);$('en').value=en.toFixed(2);$('sel').textContent=tfmt(en-st)}
+function setSel(a,b,fromInput){
+  if(!buf)return;a=Math.max(0,Math.min(a,buf.duration));b=Math.max(0,Math.min(b,buf.duration));
+  if(b-a<0.05){if(drag==='s')a=b-0.05;else b=a+0.05;if(a<0){a=0;b=.05}if(b>buf.duration){b=buf.duration;a=b-.05}}
+  st=a;en=b;if(!fromInput)syncInputs();else $('sel').textContent=tfmt(en-st);draw();
+}
+function pos(e){const r=cv.getBoundingClientRect();return xt((e.clientX-r.left)/r.width*cv.width)}
+cv.addEventListener('pointerdown',e=>{if(!buf)return;const t=pos(e),ds=Math.abs(t-st),de=Math.abs(t-en);drag=ds<=de?'s':'e';cv.setPointerCapture(e.pointerId);move(e)});
+function move(e){if(!drag)return;const t=pos(e);if(drag==='s')setSel(t,en);else setSel(st,t)}
+cv.addEventListener('pointermove',move);
+cv.addEventListener('pointerup',()=>{drag=null});cv.addEventListener('pointercancel',()=>{drag=null});
+$('st').addEventListener('input',()=>{drag='s';setSel(parseFloat($('st').value)||0,en,true);drag=null});
+$('en').addEventListener('input',()=>{drag='e';setSel(st,parseFloat($('en').value)||0,true);drag=null});
+document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{if(!buf)return;const l=+b.dataset.l;drag='e';setSel(st,Math.min(buf.duration,st+l));drag=null}));
+function stop(){if(src){try{src.onended=null;src.stop()}catch(e){}src=null}cancelAnimationFrame(raf);playing=false;$('play').textContent='Play selection';if(buf)draw()}
+$('play').addEventListener('click',async()=>{
+  if(!buf)return;if(playing){stop();return}
+  const c=getAC();if(c.state==='suspended')await c.resume();
+  src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);const len=en-st;src.start(0,st,len);startedAt=c.currentTime;playing=true;$('play').textContent='Stop';
+  src.onended=()=>{stop()};
+  (function loop(){if(!playing)return;draw(st+(c.currentTime-startedAt));raf=requestAnimationFrame(loop)})();
+});
+$('dl').addEventListener('click',()=>{
+  if(!buf)return;const rate=buf.sampleRate,a=Math.floor(st*rate),b=Math.min(buf.length,Math.floor(en*rate)),n=b-a;
+  if(n<=0){$('err').textContent='The selection is empty.';return}
+  const fi=Math.max(0,parseFloat($('fi').value)||0)*rate,fo=Math.max(0,parseFloat($('fo').value)||0)*rate,chs=[];
+  for(let c=0;c<buf.numberOfChannels;c++){
+    const out=new Float32Array(n);out.set(buf.getChannelData(c).subarray(a,b));
+    for(let i=0;i<n;i++){let g=1;if(fi>0&&i<fi)g=i/fi;if(fo>0&&i>n-fo)g=Math.min(g,(n-i)/fo);out[i]*=g}
+    chs.push(out);
+  }
+  $('err').textContent='';saveBlob(name+'-clip.wav',encodeWav(chs,rate));$('msg').textContent='Saved '+tfmt(n/rate)+' as '+name+'-clip.wav';
+});
+window.addEventListener('resize',()=>{if(buf){peaks();draw()}});
+
+</script>
+</body>
+</html>

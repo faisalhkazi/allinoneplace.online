@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from tool_specs import SPECS, CATEGORY_NAMES
 import tool_specs_inline  # appends inline specs to SPECS
 import tool_specs_rebuilt  # appends rebuilt tools
+import tool_specs_hub  # appends Career, Health, Text, Converters and Media tools
 
 SITE = 'https://freetoolhubs.in'
 

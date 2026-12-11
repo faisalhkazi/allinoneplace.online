@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTC to In-Hand Salary Calculator India (FY 2026-27) | Free Tool Hubs</title>
+<meta name="description" content="Convert your annual CTC to monthly in-hand salary. See Basic, HRA, PF, professional tax and income tax under the New or Old Tax Regime for FY 2026-27. Free and private.">
+<link rel="canonical" href="https://freetoolhubs.in/tools/ctc-to-in-hand-salary-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CTC to In-Hand Salary Calculator India (FY 2026-27) | Free Tool Hubs">
+<meta property="og:description" content="Convert your annual CTC to monthly in-hand salary. See Basic, HRA, PF, professional tax and income tax under the New or Old Tax Regime for FY 2026-27. Free and private.">
+<meta property="og:url" content="https://freetoolhubs.in/tools/ctc-to-in-hand-salary-calculator/">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "CTC to In-Hand Salary Calculator", "url": "https://freetoolhubs.in/tools/ctc-to-in-hand-salary-calculator/", "description": "Convert your annual CTC to monthly in-hand salary. See Basic, HRA, PF, professional tax and income tax under the New or Old Tax Regime for FY 2026-27. Free and private.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Career", "item": "https://freetoolhubs.in/?c=career"}, {"@type": "ListItem", "position": 3, "name": "CTC to In-Hand Salary Calculator", "item": "https://freetoolhubs.in/tools/ctc-to-in-hand-salary-calculator/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-tool="ctc-to-in-hand-salary-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=career#browse">Career</a></li><li aria-current="page">CTC to In-Hand Salary Calculator</li></ol>
+<h1>CTC to In-Hand Salary Calculator (India)</h1>
+<p class="lede">Enter your annual CTC and see your monthly take-home pay with a full breakdown of Basic, HRA, PF, professional tax and income tax. Compare the New and Old tax regimes side by side.</p>
+<section class="tool-panel" aria-label="CTC to In-Hand Salary Calculator">
+<div class="field-row">
+<div class="field"><label for="ctc">Annual CTC (&#8377;)</label><input id="ctc" type="number" min="0" step="any" value="1200000" inputmode="decimal"></div>
+<div class="field"><label for="var">Variable / bonus (&#8377; per year, part of CTC)</label><input id="var" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="basicp">Basic pay (% of fixed pay)</label><input id="basicp" type="number" min="1" max="100" step="any" value="40" inputmode="decimal"></div>
+<div class="field"><label for="hrap">HRA (% of basic)</label><input id="hrap" type="number" min="0" max="100" step="any" value="50" inputmode="decimal"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="pf">Provident Fund</label><select id="pf"><option value="cap">12% of basic, capped at &#8377;15,000 wage ceiling (&#8377;1,800 a month)</option><option value="full">12% of full basic</option><option value="none">No PF</option></select></div>
+<div class="field"><label for="pt">Professional tax</label><select id="pt"><option value="2500">Maharashtra, Tamil Nadu (about &#8377;2,500 a year)</option><option value="2400">Karnataka, Telangana, Andhra Pradesh, Gujarat, West Bengal (about &#8377;2,400)</option><option value="0">None (Delhi, UP, Haryana, Rajasthan, etc.)</option><option value="custom">Custom amount</option></select></div>
+</div>
+<div class="field" id="ptc" hidden><label for="ptcv">Professional tax per year (&#8377;)</label><input id="ptcv" type="number" min="0" step="any" value="2400" inputmode="decimal"></div>
+<div class="toggle-row" id="reg" role="group" aria-label="Tax regime"><button type="button" data-r="new" class="active" aria-pressed="true">New Tax Regime</button><button type="button" data-r="old" aria-pressed="false">Old Tax Regime</button></div>
+<div id="oldbox" hidden>
+<p class="mini-note">Old regime only: enter the deductions you will claim. The New regime ignores these.</p>
+<div class="field-row">
+<div class="field"><label for="rent">Rent paid (&#8377; per month)</label><input id="rent" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+<div class="field"><label for="metro">City for HRA</label><select id="metro"><option value="0.5">Metro: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad (50%)</option><option value="0.4">Other cities (40%)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="c80">80C investments other than PF (&#8377; per year)</label><input id="c80" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+<div class="field"><label for="d80">Health insurance, 80D (&#8377;)</label><input id="d80" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="hl">Home loan interest, self-occupied (&#8377;, max 2,00,000)</label><input id="hl" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+<div class="field"><label for="oth">Other deductions, e.g. NPS 80CCD(1B) (&#8377;)</label><input id="oth" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+</div>
+</div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Your CTC (cost to company) is not what lands in your bank account. Your employer's PF contribution is part of the CTC, your own PF and professional tax are deducted from your salary, and income tax is deducted as TDS. This calculator works from the fixed part of your CTC: it splits it into Basic, HRA and a balancing special allowance, subtracts PF, professional tax and tax, and shows what is left each month.</p>
+<p>Tax is worked out for FY 2026-27 (assessment year 2027-28) with the 4% health and education cess and the standard deduction (&#8377;75,000 in the New regime, &#8377;50,000 in the Old regime). The New regime uses slabs of 0, 5, 10, 15, 20, 25 and 30 percent in steps of &#8377;4 lakh and a Section 87A rebate that makes income up to &#8377;12 lakh tax free. The Old regime uses 0, 5, 20 and 30 percent slabs and lets you claim HRA, 80C, 80D and home loan interest, which you can enter above. Variable pay is taxed in the year you receive it, so the calculator shows it separately.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Is the New or Old Tax Regime better for me?</summary><p>The page shows your in-hand salary under both. The Old regime usually wins only when your deductions (HRA, 80C, home loan interest, 80D and others) are large. For many people with modest deductions the New regime gives more take-home pay.</p></details><details><summary>What is the PF wage ceiling?</summary><p>Many employers calculate PF on a wage ceiling of &#8377;15,000 a month, so PF is &#8377;1,800 a month. Others contribute 12% of the full basic. Pick the option that matches your offer letter.</p></details><details><summary>Why is my real payslip different?</summary><p>Employers differ in how they split the CTC, and may include gratuity, insurance, meal cards or NPS. Tax deducted each month also depends on declarations and when variable pay is paid. Treat this as a close estimate.</p></details><details><summary>Does this handle surcharge?</summary><p>Yes. Surcharge for income above &#8377;50 lakh is included with marginal relief, and the New regime surcharge is capped at 25%.</p></details><details><summary>Is my salary data stored or uploaded?</summary><p>No. Everything is calculated in your browser and nothing is sent anywhere.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="career"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)&&v>0?v:0};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+let regime='new';
+const NEW=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+const OLD=[[250000,0],[500000,.05],[1000000,.20],[Infinity,.30]];
+function slabTax(inc,slabs){let t=0,prev=0;for(const [lim,r] of slabs){if(inc>prev)t+=(Math.min(inc,lim)-prev)*r;prev=lim;if(inc<=lim)break}return t}
+const SUR=[[5e6,.10],[1e7,.15],[2e7,.25],[5e7,.37]];
+function baseTax(ti,rg){
+  let t=slabTax(ti,rg==='new'?NEW:OLD);
+  if(rg==='new'){if(ti<=1200000)t=0;else t=Math.min(t,ti-1200000)}
+  else if(ti<=500000)t=0;
+  return t;
+}
+function totalTax(ti,rg){
+  if(ti<=0)return 0;
+  const cap=rg==='new'?.25:.37,rate=th=>{let r=0;for(const [l,s] of SUR)if(th>l)r=Math.min(s,cap);return r};
+  const t=baseTax(ti,rg);let r=rate(ti),total=t*(1+r);
+  if(r>0){let th=0;for(const [l] of SUR)if(ti>l)th=l;const rb=rate(th);total=Math.min(total,baseTax(th,rg)*(1+rb)+(ti-th))}
+  return total*1.04;
+}
+function compute(rg,o){
+  const fixed=o.ctc-o.vr,basic=fixed*o.basicp/100,hra=basic*o.hrap/100;
+  let epf=0;if(o.pf==='cap')epf=Math.min(basic/12,15000)*.12*12;else if(o.pf==='full')epf=basic*.12;
+  const special=fixed-basic-hra-epf,grossFixed=fixed-epf;
+  const taxable=g=>{
+    let ti=g;
+    if(rg==='new')return Math.max(0,ti-75000);
+    const hraEx=Math.max(0,Math.min(hra,o.rent*12-.1*basic,o.metro*basic));
+    const c80=Math.min(150000,epf+o.c80);
+    return Math.max(0,ti-50000-o.pt-hraEx-c80-o.d80-Math.min(200000,o.hl)-o.oth);
+  };
+  const tFixed=totalTax(taxable(grossFixed),rg),tAll=totalTax(taxable(grossFixed+o.vr),rg);
+  const hraEx=rg==='old'?Math.max(0,Math.min(hra,o.rent*12-.1*basic,o.metro*basic)):0;
+  const fixedNet=grossFixed-epf-o.pt-tFixed,varNet=o.vr-(tAll-tFixed);
+  return {fixed,basic,hra,epf,special,grossFixed,tFixed,tAll,fixedNet,varNet,annual:fixedNet+varNet,hraEx,ti:taxable(grossFixed+o.vr),pt:o.pt,vr:o.vr};
+}
+function read(){
+  const ptSel=$('pt').value,pt=ptSel==='custom'?num('ptcv'):parseFloat(ptSel);
+  return {ctc:num('ctc'),vr:num('var'),basicp:num('basicp'),hrap:num('hrap'),pf:$('pf').value,pt:pt,rent:num('rent'),metro:parseFloat($('metro').value),c80:num('c80'),d80:num('d80'),hl:num('hl'),oth:num('oth')};
+}
+function run(){
+  const err=$('err'),out=$('out');err.textContent='';out.innerHTML='';
+  $('ptc').hidden=$('pt').value!=='custom';$('oldbox').hidden=regime!=='old';
+  const o=read();
+  if(o.ctc<=0){err.textContent='Enter your annual CTC.';return}
+  if(o.vr>o.ctc){err.textContent='Variable pay cannot be more than the CTC.';return}
+  if(o.basicp<=0||o.basicp>100){err.textContent='Basic pay percentage must be between 1 and 100.';return}
+  const r=compute(regime,o),other=compute(regime==='new'?'old':'new',o);
+  if(r.special<0){err.textContent='Basic, HRA and employer PF add up to more than your fixed pay. Lower the basic or HRA percentage.';return}
+  const m=x=>inr(x/12),row=(l,a,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td>'+m(a)+'</td><td>'+inr(a)+'</td></tr>';
+  const diff=(other.fixedNet-r.fixedNet)/12,on=regime==='new'?'Old':'New';
+  out.innerHTML='<div class="result-row primary"><span class="label">Monthly in-hand salary</span><span class="value">'+m(r.fixedNet)+'</span></div>'+
+   (r.vr>0?'<p class="mini-note">From fixed pay, before your variable. Your variable pay after tax is about '+inr(r.varNet)+' a year. Spread over 12 months, your average take-home is '+m(r.annual)+'.</p>':'')+
+   '<div style="overflow:auto"><table class="tbl num" style="margin-top:14px"><thead><tr><th>Component</th><th>Monthly</th><th>Annual</th></tr></thead><tbody>'+
+   row('Basic salary',r.basic)+row('HRA',r.hra)+row('Special allowance (balancing)',r.special)+row('Employer PF (part of CTC)',r.epf)+
+   (r.vr>0?row('Variable / bonus',r.vr):'')+
+   row('Total CTC',o.ctc,'primary')+
+   row('Less: employer PF',-r.epf)+row('Less: employee PF',-r.epf)+row('Less: professional tax',-r.pt)+row('Less: income tax on fixed pay (TDS)',-r.tFixed)+
+   row('In-hand from fixed pay',r.fixedNet,'primary')+
+   (r.vr>0?row('Variable after tax',r.varNet)+row('Total take-home incl. variable',r.annual,'primary'):'')+
+   '</tbody></table></div>'+
+   '<div class="stat-grid"><div class="stat"><b>'+inr(r.ti)+'</b><span>Taxable income ('+(regime==='new'?'New':'Old')+' regime)</span></div><div class="stat"><b>'+inr(r.tAll)+'</b><span>Total income tax with 4% cess</span></div>'+(regime==='old'&&r.hraEx>0?'<div class="stat"><b>'+inr(r.hraEx)+'</b><span>HRA exemption</span></div>':'')+'</div>'+
+   '<p class="mini-note">Under the '+on+' regime your monthly in-hand would be '+m(other.fixedNet)+' ('+(diff>=0?'+':'-')+inr(Math.abs(diff))+' a month '+(diff>=0?'more':'less')+').</p>'+
+   '<p class="mini-note">An estimate for a salaried individual under age 60, FY 2026-27. Real payslips can differ because of employer gratuity, insurance and other CTC items, rounding and TDS timing.</p>';
+}
+document.querySelectorAll('#reg button').forEach(b=>b.addEventListener('click',()=>{regime=b.dataset.r;document.querySelectorAll('#reg button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});run()}));
+document.querySelectorAll('.tool-panel input,.tool-panel select').forEach(el=>el.addEventListener('input',run));
+run();
+
+</script>
+</body>
+</html>

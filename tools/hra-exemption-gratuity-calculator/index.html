@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRA Exemption &amp; Gratuity Calculator India | Free Tool Hubs</title>
+<meta name="description" content="Calculate your HRA tax exemption (metro or non-metro) and your gratuity payout from years of service, last drawn basic and DA. Free, private and instant.">
+<link rel="canonical" href="https://freetoolhubs.in/tools/hra-exemption-gratuity-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HRA Exemption &amp; Gratuity Calculator India | Free Tool Hubs">
+<meta property="og:description" content="Calculate your HRA tax exemption (metro or non-metro) and your gratuity payout from years of service, last drawn basic and DA. Free, private and instant.">
+<meta property="og:url" content="https://freetoolhubs.in/tools/hra-exemption-gratuity-calculator/">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "HRA Exemption & Gratuity Calculator", "url": "https://freetoolhubs.in/tools/hra-exemption-gratuity-calculator/", "description": "Calculate your HRA tax exemption (metro or non-metro) and your gratuity payout from years of service, last drawn basic and DA. Free, private and instant.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Career", "item": "https://freetoolhubs.in/?c=career"}, {"@type": "ListItem", "position": 3, "name": "HRA Exemption & Gratuity Calculator", "item": "https://freetoolhubs.in/tools/hra-exemption-gratuity-calculator/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-tool="hra-exemption-gratuity-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=career#browse">Career</a></li><li aria-current="page">HRA Exemption &amp; Gratuity Calculator</li></ol>
+<h1>HRA Exemption &amp; Gratuity Calculator</h1>
+<p class="lede">Two Indian salary calculators in one place: the HRA exemption you can claim on rent, and the gratuity you will receive when you leave a job.</p>
+<section class="tool-panel" aria-label="HRA Exemption &amp; Gratuity Calculator">
+<div class="toggle-row" id="mode" role="group" aria-label="Calculator"><button type="button" data-m="hra" class="active" aria-pressed="true">HRA exemption</button><button type="button" data-m="grat" aria-pressed="false">Gratuity</button></div>
+<div id="p-hra">
+<div class="field-row">
+<div class="field"><label for="hb">Basic salary + DA (&#8377; per month)</label><input id="hb" type="number" min="0" step="any" value="50000" inputmode="decimal"></div>
+<div class="field"><label for="hh">HRA received (&#8377; per month)</label><input id="hh" type="number" min="0" step="any" value="20000" inputmode="decimal"></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="hr">Rent paid (&#8377; per month)</label><input id="hr" type="number" min="0" step="any" value="18000" inputmode="decimal"></div>
+<div class="field"><label for="hc">City</label><select id="hc"><option value="0.5">Metro (50%): Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad</option><option value="0.4">Non-metro (40%): every other city</option></select></div>
+</div>
+</div>
+<div id="p-grat" hidden>
+<div class="field-row">
+<div class="field"><label for="gb">Last drawn basic + DA (&#8377; per month)</label><input id="gb" type="number" min="0" step="any" value="50000" inputmode="decimal"></div>
+<div class="field"><label for="gc">Employer covered by the Gratuity Act?</label><select id="gc"><option value="yes">Yes (formula: 15 / 26)</option><option value="no">No (formula: 15 / 30)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="gy">Years of service</label><input id="gy" type="number" min="0" max="60" step="1" value="8" inputmode="numeric"></div>
+<div class="field"><label for="gm">Extra months</label><input id="gm" type="number" min="0" max="11" step="1" value="3" inputmode="numeric"></div>
+</div>
+<label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" id="gx"> Fixed-term employee, or leaving because of death or disability (no five-year minimum)</label>
+</div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p><strong>HRA exemption.</strong> If you pay rent and receive HRA, the exempt part is the lowest of three amounts: the HRA you actually receive, your rent minus 10% of basic salary plus DA, and 50% of basic plus DA in a metro or 40% in other cities. Whatever is left of your HRA is taxed as salary. The 50% rate applies to Delhi, Mumbai, Kolkata and Chennai, and from FY 2026-27 also to Bengaluru, Hyderabad, Pune and Ahmedabad under the Income-tax Rules, 2026. HRA exemption can be claimed only under the Old tax regime.</p>
+<p><strong>Gratuity.</strong> For an employer covered by the Payment of Gratuity Act, gratuity is last drawn basic plus DA, times 15, divided by 26, times the years of service (more than six months in the final year rounds up). Where the Act does not apply, the divisor is 30 and only completed years count. Gratuity is normally payable after five years of continuous service, and the statutory ceiling is &#8377;20 lakh. Under the new labour codes, fixed-term employees can become eligible after one year.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Do I need rent receipts for HRA?</summary><p>Keep rent receipts or a rent agreement, and your landlord's PAN if you pay more than &#8377;1,00,000 rent in a year. Your employer may ask for proof when you declare your investments.</p></details><details><summary>Is HRA exemption available in the New Tax Regime?</summary><p>No. HRA exemption, 80C and most other deductions are available only under the Old tax regime.</p></details><details><summary>Which salary counts for gratuity?</summary><p>Last drawn basic salary plus dearness allowance. HRA, bonus and other allowances are not included under the traditional definition. Check with your employer how the new labour codes affect your wage definition.</p></details><details><summary>Why does this say I am not eligible for gratuity?</summary><p>Gratuity normally needs five years of continuous service. The exceptions are death or disability, and fixed-term employment, where a shorter period can qualify. Tick the box if one of these applies.</p></details><details><summary>Is my data sent anywhere?</summary><p>No. Both calculators run in your browser and nothing is stored or uploaded.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="career"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)&&v>0?v:0};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+let mode='hra';
+function hra(){
+  const b=num('hb'),h=num('hh'),r=num('hr'),f=parseFloat($('hc').value);
+  const a=h,c=Math.max(0,r-.1*b),d=f*b,ex=Math.min(a,c,d),tx=h-ex;
+  const lim=ex===a?'the HRA you actually receive':(ex===c?'rent paid minus 10% of basic':(f===.5?'50% of basic (metro)':'40% of basic (non-metro)'));
+  return '<div class="result-row primary"><span class="label">HRA exemption per month</span><span class="value">'+inr(ex)+'</span></div>'+
+   '<div class="result-row"><span class="label">Exempt per year</span><span class="value">'+inr(ex*12)+'</span></div>'+
+   '<div class="result-row"><span class="label">Taxable HRA per year</span><span class="value">'+inr(tx*12)+'</span></div>'+
+   '<div style="overflow:auto"><table class="tbl num" style="margin-top:12px"><thead><tr><th>Rule (the lowest applies)</th><th>Monthly</th><th>Annual</th></tr></thead><tbody>'+
+   '<tr><td>1. Actual HRA received</td><td>'+inr(a)+'</td><td>'+inr(a*12)+'</td></tr>'+
+   '<tr><td>2. Rent paid minus 10% of basic + DA</td><td>'+inr(c)+'</td><td>'+inr(c*12)+'</td></tr>'+
+   '<tr><td>3. '+(f===.5?'50%':'40%')+' of basic + DA</td><td>'+inr(d)+'</td><td>'+inr(d*12)+'</td></tr></tbody></table></div>'+
+   '<p class="mini-note">The exemption is limited by '+lim+'.'+(r*12>100000?' Rent above &#8377;1,00,000 a year needs your landlord\'s PAN.':'')+' HRA exemption is available only under the Old tax regime.</p>';
+}
+function grat(){
+  const b=num('gb'),y=Math.floor(num('gy')),mo=Math.floor(num('gm')),cov=$('gc').value==='yes',ex=$('gx').checked;
+  const totalMonths=y*12+mo;
+  let yrs=cov?(mo>6?y+1:y):y;
+  const amt=cov?b*15/26*yrs:b*15/30*yrs,CAP=2000000,pay=Math.min(amt,CAP);
+  const elig=ex||y>=5;
+  let h='<div class="result-row primary"><span class="label">Gratuity payable</span><span class="value">'+(elig?inr(pay):'Not yet eligible')+'</span></div>';
+  if(!elig)h+='<p class="mini-note">The usual condition is five years of continuous service. On the formula alone you would be due '+inr(pay)+' if you were eligible.</p>';
+  h+='<div class="result-row"><span class="label">Years counted</span><span class="value">'+yrs+(cov&&mo>6?' (rounded up)':'')+'</span></div>'+
+   '<div class="result-row"><span class="label">Formula</span><span class="value" style="font-size:15px">'+inr(b)+' &times; 15 &divide; '+(cov?'26':'30')+' &times; '+yrs+'</span></div>';
+  if(amt>CAP)h+='<p class="mini-note">The formula gives '+inr(amt)+', but the statutory ceiling is '+inr(CAP)+'.</p>';
+  h+='<p class="mini-note">'+(cov?'For an employer covered by the Act, service of more than six months in the last year counts as a full year. ':'Only completed years of service count when the Act does not apply. ')+'Gratuity received on retirement or leaving is exempt from tax up to &#8377;20 lakh for private-sector employees.</p>';
+  return h;
+}
+function run(){
+  $('err').textContent='';$('p-hra').hidden=mode!=='hra';$('p-grat').hidden=mode!=='grat';
+  if(mode==='hra'&&num('hb')<=0){$('out').innerHTML='';$('err').textContent='Enter your basic salary.';return}
+  if(mode==='grat'&&num('gb')<=0){$('out').innerHTML='';$('err').textContent='Enter your last drawn basic salary.';return}
+  $('out').innerHTML=mode==='hra'?hra():grat();
+}
+document.querySelectorAll('#mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});run()}));
+document.querySelectorAll('.tool-panel input,.tool-panel select').forEach(el=>el.addEventListener('input',run));
+run();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Intake &amp; Ideal Weight Calculator (Devine, Robinson) | Free Tool Hubs</title>
+<meta name="description" content="Find how much water to drink each day from your weight, activity and climate, and your ideal body weight with the Devine and Robinson formulas. Free and private.">
+<link rel="canonical" href="https://freetoolhubs.in/tools/water-intake-ideal-weight-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Water Intake &amp; Ideal Weight Calculator (Devine, Robinson) | Free Tool Hubs">
+<meta property="og:description" content="Find how much water to drink each day from your weight, activity and climate, and your ideal body weight with the Devine and Robinson formulas. Free and private.">
+<meta property="og:url" content="https://freetoolhubs.in/tools/water-intake-ideal-weight-calculator/">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Water Intake & Ideal Weight Calculator", "url": "https://freetoolhubs.in/tools/water-intake-ideal-weight-calculator/", "description": "Find how much water to drink each day from your weight, activity and climate, and your ideal body weight with the Devine and Robinson formulas. Free and private.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Health & Daily Life", "item": "https://freetoolhubs.in/?c=health"}, {"@type": "ListItem", "position": 3, "name": "Water Intake & Ideal Weight Calculator", "item": "https://freetoolhubs.in/tools/water-intake-ideal-weight-calculator/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-tool="water-intake-ideal-weight-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=health#browse">Health &amp; Daily Life</a></li><li aria-current="page">Water Intake &amp; Ideal Weight Calculator</li></ol>
+<h1>Water Intake &amp; Ideal Weight Calculator</h1>
+<p class="lede">Two quick health calculators: a daily water target based on your weight, activity and climate, and your ideal body weight from your height.</p>
+<section class="tool-panel" aria-label="Water Intake &amp; Ideal Weight Calculator">
+<div class="toggle-row" id="mode" role="group" aria-label="Calculator"><button type="button" data-m="water" class="active" aria-pressed="true">Water intake</button><button type="button" data-m="ibw" aria-pressed="false">Ideal weight</button></div>
+<div id="p-water">
+<div class="field-row">
+<div class="field"><label for="ww">Body weight (kg)</label><input id="ww" type="number" min="20" max="300" step="any" value="70" inputmode="decimal"></div>
+<div class="field"><label for="wa">Exercise level</label><select id="wa"><option value="0">Little or none</option><option value="350">Light: about 30 minutes a day</option><option value="700" selected>Moderate: about 1 hour a day</option><option value="1100">Heavy: 2 hours or more</option></select></div>
+</div>
+<div class="field"><label for="wc">Climate</label><select id="wc"><option value="1">Cool or temperate</option><option value="1.1" selected>Warm</option><option value="1.2">Hot and humid</option></select></div>
+</div>
+<div id="p-ibw" hidden>
+<div class="field-row">
+<div class="field"><label for="is">Sex</label><select id="is"><option value="m">Male</option><option value="f">Female</option></select></div>
+<div class="field"><label for="iu">Height unit</label><select id="iu"><option value="cm">Centimetres</option><option value="in">Feet and inches</option></select></div>
+</div>
+<div class="field" id="ihc"><label for="ih">Height (cm)</label><input id="ih" type="number" min="100" max="250" step="any" value="170" inputmode="decimal"></div>
+<div class="field" id="ihf" hidden><label for="ift">Height (feet and inches)</label><div style="display:flex;gap:8px"><input id="ift" type="number" min="3" max="8" value="5" inputmode="numeric" aria-label="Feet"><input id="iin" type="number" min="0" max="11" step="any" value="7" inputmode="decimal" aria-label="Inches"></div></div>
+</div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p><strong>Water intake.</strong> A common rule of thumb is about 30 to 35 ml of water per kilogram of body weight a day. This calculator uses 33 ml per kg, then adds water for exercise and scales it up for warm or hot weather, when you lose more fluid through sweat. Water from tea, milk, fruit and food counts toward the total.</p>
+<p><strong>Ideal weight.</strong> The Devine formula gives 50 kg for men and 45.5 kg for women at 5 feet (152.4 cm), plus 2.3 kg per extra inch. The Robinson formula gives 52 kg for men and 49 kg for women, plus 1.9 kg (men) or 1.7 kg (women) per extra inch. The page shows both and their average. Healthy weight varies from person to person, so use the figure as a guide.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Do I need 8 glasses a day?</summary><p>The old eight-glass rule is only a rough guide. Your need depends on body size, activity, climate and diet. This calculator gives a personal estimate.</p></details><details><summary>Can I drink too much water?</summary><p>Yes, though it is rare. Drinking very large amounts quickly can dilute blood sodium. Spread your water through the day and drink to thirst and urine colour.</p></details><details><summary>Why do the two ideal weight formulas differ?</summary><p>They were developed from different data sets for dosing drugs. Both give a similar range, so the page shows each and the average.</p></details><details><summary>Is ideal weight the same as healthy weight?</summary><p>No. A healthy range is wider and depends on muscle, frame and health. Use the BMI calculator and your doctor's advice alongside this.</p></details><details><summary>Is my data stored?</summary><p>No. Everything is calculated in your browser.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="health"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const n=id=>parseFloat($(id).value);
+let mode='water';
+function water(){
+  const w=n('ww');if(!(w>=20&&w<=300)){$('err').textContent='Enter a weight between 20 and 300 kg.';return ''}
+  const base=w*33,total=(base+parseFloat($('wa').value))*parseFloat($('wc').value),l=total/1000;
+  return '<div class="result-row primary"><span class="label">Daily water target</span><span class="value">'+l.toFixed(1)+' L</span></div>'+
+   '<div class="stat-grid"><div class="stat"><b>'+Math.round(total/250)+'</b><span>glasses of 250 ml</span></div><div class="stat"><b>'+Math.round(total/500)+'</b><span>bottles of 500 ml</span></div></div>'+
+   '<p class="mini-note">Base need is about 33 ml per kg of body weight ('+(base/1000).toFixed(1)+' L), plus extra for exercise and warm climate. Food and other drinks supply part of this. Drink more if your urine is dark. People with kidney, heart or liver conditions, or on fluid limits, should follow their doctor\'s advice.</p>';
+}
+function ibw(){
+  let cm=$('iu').value==='cm'?n('ih'):n('ift')*30.48+n('iin')*2.54;
+  if(!(cm>=100&&cm<=250)){$('err').textContent='Enter a height between 100 and 250 cm.';return ''}
+  const inch=cm/2.54,over=Math.max(0,inch-60),m=$('is').value==='m';
+  const dev=(m?50:45.5)+2.3*over,rob=(m?52:49)+(m?1.9:1.7)*over,avg=(dev+rob)/2;
+  const lb=x=>(x*2.20462).toFixed(1);
+  return '<div class="result-row primary"><span class="label">Ideal weight (average of both)</span><span class="value">'+avg.toFixed(1)+' kg</span></div>'+
+   '<div style="overflow:auto"><table class="tbl num" style="margin-top:12px"><thead><tr><th>Formula</th><th>Kilograms</th><th>Pounds</th></tr></thead><tbody>'+
+   '<tr><td>Devine (1974)</td><td>'+dev.toFixed(1)+' kg</td><td>'+lb(dev)+' lb</td></tr>'+
+   '<tr><td>Robinson (1983)</td><td>'+rob.toFixed(1)+' kg</td><td>'+lb(rob)+' lb</td></tr></tbody></table></div>'+
+   '<p class="mini-note">Both formulas start from a base weight at 5 feet and add a fixed amount for every inch above that. They ignore muscle, bone structure and age, so treat the result as a rough reference, not a target. For a fuller picture use BMI together with waist size and advice from your doctor.</p>';
+}
+function run(){
+  $('err').textContent='';$('p-water').hidden=mode!=='water';$('p-ibw').hidden=mode!=='ibw';
+  $('ihc').hidden=$('iu').value!=='cm';$('ihf').hidden=$('iu').value==='cm';
+  $('out').innerHTML=mode==='water'?water():ibw();
+}
+document.querySelectorAll('#mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});run()}));
+document.querySelectorAll('.tool-panel input,.tool-panel select').forEach(el=>el.addEventListener('input',run));
+run();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Speed Test: WPM &amp; Accuracy (1, 3, 5 Minute + SSC Mode) | Free Tool Hubs</title>
+<meta name="description" content="Free typing speed test with live WPM and accuracy in 1, 3 and 5 minute tests. Includes an SSC and government exam mode with backspace lock and error-penalty scoring.">
+<link rel="canonical" href="https://freetoolhubs.in/tools/typing-speed-test/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Typing Speed Test: WPM &amp; Accuracy (1, 3, 5 Minute + SSC Mode) | Free Tool Hubs">
+<meta property="og:description" content="Free typing speed test with live WPM and accuracy in 1, 3 and 5 minute tests. Includes an SSC and government exam mode with backspace lock and error-penalty scoring.">
+<meta property="og:url" content="https://freetoolhubs.in/tools/typing-speed-test/">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Typing Speed Test", "url": "https://freetoolhubs.in/tools/typing-speed-test/", "description": "Free typing speed test with live WPM and accuracy in 1, 3 and 5 minute tests. Includes an SSC and government exam mode with backspace lock and error-penalty scoring.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Career", "item": "https://freetoolhubs.in/?c=career"}, {"@type": "ListItem", "position": 3, "name": "Typing Speed Test", "item": "https://freetoolhubs.in/tools/typing-speed-test/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-tool="typing-speed-test">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=career#browse">Career</a></li><li aria-current="page">Typing Speed Test</li></ol>
+<h1>Typing Speed Test</h1>
+<p class="lede">Test your typing speed and accuracy in 1, 3 or 5 minutes. Wrong words are highlighted as you type, and Exam mode adds a backspace lock and error-penalty scoring for SSC-style typing tests.</p>
+<section class="tool-panel" aria-label="Typing Speed Test">
+<style>
+.tw{padding:1px 2px;border-radius:4px}.tw.ok{color:#15803d}.tw.bad{color:#b91c1c;background:rgba(220,38,38,.12)}.tw.cur{background:rgba(59,130,246,.22);outline:1px solid rgba(59,130,246,.45)}
+[data-theme=dark] .tw.ok{color:#4ade80}[data-theme=dark] .tw.bad{color:#fca5a5}
+#words{text-align:left;position:relative;height:148px;overflow:hidden;border:1px solid var(--line-strong);border-radius:14px;padding:14px 16px;font-size:20px;line-height:2;background:var(--bg-alt);cursor:text;user-select:none}
+.ty-stats{display:flex;gap:22px;flex-wrap:wrap;margin:12px 0;font-size:15px;color:var(--text-2)}.ty-stats b{font-size:24px;color:var(--text);margin-right:4px;font-variant-numeric:tabular-nums}
+</style>
+<div class="field-row">
+<div class="field"><label for="dur">Test length</label><select id="dur"><option value="60">1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></div>
+<div class="field"><label for="type">Text</label><select id="type"><option value="passages">Sentences and paragraphs</option><option value="words">Common words</option></select></div>
+</div>
+<label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="exam"> SSC / Govt Exam mode</label>
+<div id="exbox" hidden>
+<label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="lock" checked> Lock backspace (you cannot go back to fix an earlier word)</label>
+<div class="field-row"><div class="field"><label for="target">Target net speed (WPM)</label><input id="target" type="number" min="1" max="200" value="35" inputmode="numeric"></div><div class="field"><label for="allow">Allowed mistakes (% of words)</label><input id="allow" type="number" min="0" max="100" step="any" value="5" inputmode="decimal"></div></div>
+</div>
+<div class="ty-stats" aria-live="off"><span><b id="ltime">60s</b>left</span><span><b id="lwpm">0</b>WPM</span><span><b id="lacc">100%</b>accuracy</span><span id="best"></span></div>
+<div id="words" aria-label="Text to type"></div>
+<div class="field" style="margin-top:12px"><label for="inp">Start typing here. The timer starts with your first key.</label><textarea id="inp" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div>
+<div class="action-row"><button type="button" class="primary-btn" id="again">Restart</button><button type="button" class="secondary-btn" id="fresh">New text</button></div>
+<div class="result"><div id="out" aria-live="polite"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Type the words shown above into the box. A word counts as correct when it matches exactly, including capital letters and punctuation. <strong>Gross WPM</strong> is every character you typed divided by five, per minute. <strong>Net WPM</strong> is gross WPM minus the wrong words per minute, and <strong>accuracy</strong> is the share of typed characters that were correct.</p>
+<p><strong>SSC / Govt Exam mode</strong> adds what government typing tests care about. The backspace lock stops you from going back to fix a finished word, the same way many exam software tools behave. Mistakes are split into full mistakes (a wrong, missing or extra word) and half mistakes (the right word with only a capital letter or punctuation wrong). A half mistake counts as 0.5 in the error penalty. You can set your own target speed and mistake limit, because exact rules change between exams and years. Always check the official notification for the exam you are taking.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>What is a good typing speed?</summary><p>The average adult types around 40 words per minute. Office jobs often ask for 35 to 40, data entry roles 40 to 60, and professional typists type above 70, all with high accuracy.</p></details><details><summary>How is WPM calculated?</summary><p>Every five characters, including spaces, count as one word. Gross WPM is characters typed divided by five, per minute. Net WPM subtracts the wrong words per minute, so accuracy matters as much as speed.</p></details><details><summary>Does Exam mode match the real SSC test?</summary><p>It follows the common approach of a backspace lock, full and half mistakes, and a target speed with a mistake limit. Exact rules, passage style and key-depression counts differ by exam, so use the numbers as practice, not as a guarantee.</p></details><details><summary>Why can I not use backspace in Exam mode?</summary><p>Backspace lock is on by default so that you practise like an exam where finished words cannot be corrected. You can still fix the word you are typing, and you can turn the lock off.</p></details><details><summary>Is my score saved?</summary><p>Your settings and best score for each test length are saved only in your browser on this device. Nothing is uploaded.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="career"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const PASSAGES=["Every morning the market opens before the sun is fully up. Vendors arrange fruit in neat pyramids, shopkeepers sweep the steps, and the smell of fresh bread drifts down the lane. By nine o'clock the street is crowded, and the noise of bargaining rises like a wave. Those who arrive early get the best prices, and the patient ones usually leave with a smile.", "A good habit is built slowly, one small action at a time. You do not need a perfect plan or a large amount of free time. Choose something simple, do it at the same hour each day, and keep a record of your progress. After a few weeks the habit starts to feel natural, and you will wonder why it ever seemed difficult.", "The library on our street is old, but it has a calm that no new building can match. Tall shelves stand in straight rows, and the wooden tables are worn smooth by many years of homework. Students come in after school, open their books, and slowly forget the world outside. When the lamps are switched on at dusk, the whole room glows like a lantern.", "Technology has changed the way we learn, work and stay in touch with each other. A student can now watch a lecture from another country, and a small shop can reach customers in distant cities. Yet the basics remain the same: curiosity, practice and honest effort. Tools can save time, but they cannot replace the habit of paying attention.", "When the monsoon arrives, the city changes its mood. Dust settles, the air turns cool, and children run outside to jump in the first puddles. Traffic slows down, umbrellas bloom on every corner, and tea stalls are suddenly the busiest places in town. For a few weeks, everything seems greener and a little more patient.", "Typing is a skill that rewards regular practice. At first you look at the keys and move slowly, but with time your fingers learn where each letter lives. Keep your wrists relaxed, sit with a straight back, and look at the screen instead of the keyboard. Accuracy comes first, and speed follows naturally once the mistakes become rare.", "A train journey across the country is a lesson in patience and in watching. Fields roll past in shades of green and gold, small stations appear and vanish, and strangers share food as if they were old friends. By the time the train reaches its final stop, the passengers have traded stories, addresses and a few recipes.", "Good communication begins with listening. Before you reply to a message, read it twice and think about what the other person really needs. Keep your sentences short, use simple words, and check your spelling before you send. A clear message saves time for everyone and prevents small misunderstandings from growing larger.", "The village well was once the centre of daily life. Women gathered there in the early hours to draw water and exchange news, and children waited their turn with brass pots almost as big as themselves. Today there are taps in every home, but older residents still remember the sound of the rope sliding over the wooden beam.", "Planning a budget does not have to be complicated. Write down what you earn, list what you must spend each month, and set aside a small amount for savings before anything else. Review the numbers every week, adjust where you can, and celebrate when you reach a goal. Small, steady steps are better than sudden, drastic changes."],WORDS=["the", "of", "and", "to", "in", "is", "you", "that", "it", "he", "was", "for", "on", "are", "as", "with", "his", "they", "at", "be", "this", "from", "have", "or", "by", "one", "had", "not", "but", "what", "all", "were", "when", "we", "there", "can", "an", "your", "which", "their", "said", "if", "do", "will", "each", "about", "how", "up", "out", "them", "then", "she", "many", "some", "so", "these", "would", "other", "into", "has", "more", "her", "two", "like", "him", "see", "time", "could", "no", "make", "than", "first", "been", "its", "who", "now", "people", "my", "made", "over", "did", "down", "only", "way", "find", "use", "may", "water", "long", "little", "very", "after", "words", "called", "just", "where", "most", "know", "get", "through", "back", "much", "before", "go", "good", "new", "write", "our", "me", "man", "too", "any", "day", "same", "right", "look", "think", "also", "around", "another", "came", "come", "work", "three", "word", "must", "because", "does", "part", "even", "place", "well", "such", "here", "take", "why", "help", "put", "different", "away", "again", "off", "went", "old", "number", "great", "tell", "men", "say", "small", "every", "found", "still", "between", "name", "should", "home", "big", "give", "air", "line", "set", "own", "under", "read", "last", "never", "us", "left", "end", "along", "while", "might", "next", "sound", "below", "saw", "something", "thought", "both", "few", "those", "always", "show", "large", "often", "together", "asked", "house", "don't", "world", "going", "want", "school", "important", "until", "form", "food", "keep", "children", "feet", "land", "side", "without", "boy", "once", "animal", "life", "enough", "took", "sometimes", "four", "head", "above", "kind", "began", "almost", "live", "page", "got", "earth", "need", "far", "hand", "high", "year", "mother", "light", "country", "father", "let", "night", "picture", "being", "study", "second", "soon", "story", "since", "white", "ever", "paper", "hard", "near", "sentence", "better", "best", "across", "during", "today", "however", "sure", "knew", "try", "told", "young", "sun", "thing", "whole", "hear", "example", "heard", "several", "change", "answer", "room", "sea", "against", "top", "turned", "learn", "point", "city", "play", "toward", "five", "using", "himself", "usually"];
+const KEY='aop-typing-v1';
+let st={dur:60,type:'passages',exam:false,lock:true,target:35,allow:5};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}').s||{})}catch(e){}
+let best={};try{best=JSON.parse(localStorage.getItem(KEY)||'{}').b||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({s:st,b:best}))}catch(e){}}
+let ref=[],started=false,done=false,t0=0,timer=0,left=0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeText(){
+  const need=Math.max(200,st.dur/60*160);let out=[];
+  if(st.type==='passages'){while(out.length<need){shuffle(PASSAGES.slice()).forEach(p=>{if(out.length<need)out=out.concat(p.split(' '))})}}
+  else{let last='';while(out.length<need){let w=WORDS[Math.floor(Math.random()*WORDS.length)];if(w!==last){out.push(w);last=w}}}
+  return out;
+}
+function norm(w){return w.toLowerCase().replace(/[^a-z0-9]/g,'')}
+function judge(typed,exp){ /* 0 right, 1 half mistake (case or punctuation only), 2 full mistake */
+  if(typed===exp)return 0;
+  if(st.exam&&norm(typed)===norm(exp)&&norm(exp)!=='')return 1;
+  return 2;
+}
+function typedWords(){const v=$('inp').value;return v===''?[]:v.split(' ')}
+function render(){
+  const tw=typedWords(),cur=Math.max(0,tw.length-1),box=$('words');let h='';
+  for(let i=0;i<ref.length;i++){
+    let c='tw';
+    if(i<cur)c+=judge(tw[i],ref[i])===0?' ok':' bad';
+    else if(i===cur){c+=' cur';if(tw[i]!==undefined&&tw[i]!==''&&ref[i].indexOf(tw[i])!==0)c+=' bad'}
+    h+='<span class="'+c+'">'+esc(ref[i])+'</span> ';
+  }
+  box.innerHTML=h;
+  const el=box.querySelector('.cur');if(el){const top=el.offsetTop;if(top>box.clientHeight-60||top<box.scrollTop)box.scrollTop=Math.max(0,top-34)}
+}
+function stats(mins){
+  const tw=typedWords(),total=tw.length;let full=0,half=0,corr=0,typed=0,wrongs=[];
+  tw.forEach((w,i)=>{
+    const last=i===tw.length-1;typed+=w.length+(last?0:1);
+    if(w===''&&last)return;
+    const j=judge(w,ref[i]||'');
+    if(j===0)corr+=w.length+(last?0:1);else{wrongs.push([ref[i]||'',w]);if(j===1)half++;else full++;
+      for(let k=0;k<Math.min(w.length,(ref[i]||'').length);k++)if(w[k]===ref[i][k])corr++}
+  });
+  const words=tw.filter(w=>w!=='').length,pen=full+half*.5;
+  const gross=typed/5/mins,net=Math.max(0,gross-pen/mins),acc=typed?Math.max(0,Math.min(100,corr/typed*100)):0;
+  return {gross,net,acc,full,half,pen,words,wrongs,mist:words?pen/words*100:0,typed};
+}
+function liveStats(){
+  const el=(performance.now()-t0)/1000,mins=Math.max(el,1)/60,s=stats(mins);
+  $('lwpm').textContent=Math.round(s.net);$('lacc').textContent=Math.round(s.acc)+'%';
+}
+function tick(){
+  left=st.dur-(performance.now()-t0)/1000;
+  $('ltime').textContent=Math.max(0,Math.ceil(left))+'s';
+  if(left<=0){finish();return}
+  liveStats();
+}
+function finish(){
+  if(done)return;done=true;clearInterval(timer);$('inp').disabled=true;
+  const s=stats(st.dur/60),k=st.dur+(st.exam?'x':'');
+  const isBest=!(best[k]>=Math.round(s.net));if(isBest&&s.words>0){best[k]=Math.round(s.net);save()}
+  let h='<div class="result-row primary"><span class="label">Net speed</span><span class="value">'+s.net.toFixed(1)+' WPM</span></div>'+
+   '<div class="stat-grid"><div class="stat"><b>'+s.gross.toFixed(1)+'</b><span>Gross WPM</span></div><div class="stat"><b>'+s.acc.toFixed(1)+'%</b><span>Accuracy</span></div><div class="stat"><b>'+(st.exam?s.pen:s.full)+'</b><span>'+(st.exam?'Error penalty (words)':'Wrong words')+'</span></div><div class="stat"><b>'+s.words+'</b><span>Words typed</span></div></div>';
+  if(st.exam){
+    const ok=s.net>=st.target&&s.mist<=st.allow;
+    h+='<p class="mini-note"><strong>'+(ok?'Pass':'Not yet')+'</strong> against your targets: '+st.target+' net WPM and at most '+st.allow+'% mistakes. You made '+s.full+' full and '+s.half+' half mistakes ('+s.mist.toFixed(1)+'% of words).</p>';
+  }
+  if(s.wrongs.length)h+='<details><summary>Show wrong words ('+s.wrongs.length+')</summary><p>'+s.wrongs.slice(0,40).map(w=>'<code>'+esc(w[0])+'</code> &rarr; <code>'+esc(w[1]||'(blank)')+'</code>').join(' &nbsp; ')+'</p></details>';
+  h+='<p class="mini-note">Your best for '+Math.round(st.dur/60)+' min'+(st.exam?' exam mode':'')+': '+(best[k]||0)+' WPM'+(isBest&&s.words>0?' (new best!)':'')+'.</p>';
+  $('out').innerHTML=h;$('ltime').textContent='0s';
+}
+function reset(newText){
+  clearInterval(timer);started=false;done=false;
+  if(newText!==false||!ref.length)ref=makeText();
+  $('inp').value='';$('inp').disabled=false;$('out').innerHTML='';
+  $('ltime').textContent=st.dur+'s';$('lwpm').textContent='0';$('lacc').textContent='100%';
+  $('words').scrollTop=0;render();
+}
+function begin(){if(started)return;started=true;t0=performance.now();timer=setInterval(tick,200)}
+function sync(){
+  $('dur').value=String(st.dur);$('type').value=st.type;$('exam').checked=st.exam;$('exbox').hidden=!st.exam;
+  $('lock').checked=st.lock;$('target').value=st.target;$('allow').value=st.allow;
+  const b=best[st.dur+(st.exam?'x':'')];$('best').textContent=b?('Your best: '+b+' WPM'):'';
+}
+$('dur').addEventListener('change',()=>{st.dur=+$('dur').value;save();sync();reset(true)});
+$('type').addEventListener('change',()=>{st.type=$('type').value;save();reset(true)});
+$('exam').addEventListener('change',()=>{st.exam=$('exam').checked;save();sync();reset(false)});
+$('lock').addEventListener('change',()=>{st.lock=$('lock').checked;save()});
+$('target').addEventListener('input',()=>{st.target=Math.max(1,+$('target').value||35);save()});
+$('allow').addEventListener('input',()=>{st.allow=Math.max(0,+$('allow').value||0);save()});
+$('again').addEventListener('click',()=>{reset(false);$('inp').focus()});
+$('fresh').addEventListener('click',()=>{reset(true);$('inp').focus()});
+const inp=$('inp');
+inp.addEventListener('keydown',e=>{
+  if(done)return;
+  const lock=st.exam&&st.lock;
+  if(lock&&inp.selectionStart!==inp.value.length){inp.setSelectionRange(inp.value.length,inp.value.length)}
+  if(e.key==='Enter'){e.preventDefault();return}
+  if(e.key===' '&&(inp.value===''||inp.value.slice(-1)===' ')){e.preventDefault();return}
+  if(lock&&e.key==='Backspace'){const v=inp.value;if(v===''||v.slice(-1)===' '){e.preventDefault();return}}
+  if(lock&&(e.key==='Delete'||((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='x')))){e.preventDefault();return}
+});
+['paste','cut','drop'].forEach(n=>inp.addEventListener(n,e=>e.preventDefault()));
+inp.addEventListener('input',()=>{
+  if(done)return;
+  inp.value=inp.value.replace(/\s+/g,' ').replace(/^ /,'');
+  if(!started&&inp.value!=='')begin();
+  render();
+  if(started&&typedWords().length>=ref.length){finish()}
+});
+$('words').addEventListener('click',()=>inp.focus());
+sync();reset(true);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDEE, Calorie &amp; Macro Calculator: BMR and Daily Calories | Free Tool Hubs</title>
+<meta name="description" content="Work out your BMR, TDEE and daily calories for fat loss, maintenance or muscle gain, with a custom protein, carb and fat split in grams. Free and private.">
+<link rel="canonical" href="https://freetoolhubs.in/tools/tdee-calorie-macro-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TDEE, Calorie &amp; Macro Calculator: BMR and Daily Calories | Free Tool Hubs">
+<meta property="og:description" content="Work out your BMR, TDEE and daily calories for fat loss, maintenance or muscle gain, with a custom protein, carb and fat split in grams. Free and private.">
+<meta property="og:url" content="https://freetoolhubs.in/tools/tdee-calorie-macro-calculator/">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "TDEE, Calorie & Macro Calculator", "url": "https://freetoolhubs.in/tools/tdee-calorie-macro-calculator/", "description": "Work out your BMR, TDEE and daily calories for fat loss, maintenance or muscle gain, with a custom protein, carb and fat split in grams. Free and private.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Health & Daily Life", "item": "https://freetoolhubs.in/?c=health"}, {"@type": "ListItem", "position": 3, "name": "TDEE, Calorie & Macro Calculator", "item": "https://freetoolhubs.in/tools/tdee-calorie-macro-calculator/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-tool="tdee-calorie-macro-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=health#browse">Health &amp; Daily Life</a></li><li aria-current="page">TDEE, Calorie &amp; Macro Calculator</li></ol>
+<h1>TDEE, Calorie &amp; Macro Calculator</h1>
+<p class="lede">Find how many calories your body burns each day, then get a calorie target and a protein, carb and fat plan for fat loss, maintenance or muscle gain.</p>
+<section class="tool-panel" aria-label="TDEE, Calorie &amp; Macro Calculator">
+<div class="field-row">
+<div class="field"><label for="units">Units</label><select id="units"><option value="m">Metric (kg, cm)</option><option value="i">Imperial (lb, ft and in)</option></select></div>
+<div class="field"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="age">Age (years)</label><input id="age" type="number" min="15" max="100" value="30" inputmode="numeric"></div>
+<div class="field"><label for="wt" id="wtl">Weight (kg)</label><input id="wt" type="number" min="20" step="any" value="70" inputmode="decimal"></div>
+</div>
+<div class="field-row">
+<div class="field" id="hm"><label for="ht">Height (cm)</label><input id="ht" type="number" min="100" max="250" step="any" value="170" inputmode="decimal"></div>
+<div class="field" id="hi" hidden><label for="hft">Height (feet and inches)</label><div style="display:flex;gap:8px"><input id="hft" type="number" min="3" max="8" value="5" inputmode="numeric" aria-label="Feet"><input id="hin" type="number" min="0" max="11" step="any" value="7" inputmode="decimal" aria-label="Inches"></div></div>
+<div class="field"><label for="act">Activity level</label><select id="act"><option value="1.2">Sedentary: desk job, little exercise</option><option value="1.375">Light: exercise 1 to 3 days a week</option><option value="1.55" selected>Moderate: exercise 3 to 5 days a week</option><option value="1.725">Very active: hard exercise 6 to 7 days</option><option value="1.9">Extra active: physical job and training</option></select></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="goal">Goal</label><select id="goal"><option value="loss">Fat loss (about 20% below TDEE)</option><option value="keep" selected>Maintenance</option><option value="gain">Muscle gain (about 10% above TDEE)</option></select></div>
+<div class="field"><label for="split">Macro split (protein / carbs / fat)</label><select id="split"><option value="30,40,30">Balanced 30 / 40 / 30</option><option value="35,40,25">High protein 35 / 40 / 25</option><option value="40,30,30">Very high protein 40 / 30 / 30</option><option value="30,25,45">Lower carb 30 / 25 / 45</option><option value="custom">Custom</option></select></div>
+</div>
+<div id="cust" hidden class="field-row">
+<div class="field"><label for="cp">Protein %</label><input id="cp" type="number" min="0" max="100" value="30" inputmode="numeric"></div>
+<div class="field"><label for="cc">Carbs %</label><input id="cc" type="number" min="0" max="100" value="40" inputmode="numeric"></div>
+<div class="field"><label for="cf">Fat %</label><input id="cf" type="number" min="0" max="100" value="30" inputmode="numeric"></div>
+</div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Your <strong>BMR</strong> (basal metabolic rate) is the energy your body uses at rest. It is estimated here with the Mifflin-St Jeor equation, which is widely used for healthy adults. Multiplying BMR by an activity factor gives your <strong>TDEE</strong> (total daily energy expenditure), the calories you burn in a typical day. Eating around your TDEE keeps your weight steady, eating less leads to fat loss over time, and eating more supports muscle gain when you train.</p>
+<p>The calorie targets use a 20% deficit for fat loss and a 10% surplus for muscle gain, which are moderate, sustainable steps. Macros convert your target into grams using 4 calories per gram of protein and carbs and 9 per gram of fat. Pick a preset split or set your own percentages.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>How accurate is the TDEE estimate?</summary><p>It is a starting point, usually within about 10% for healthy adults. Track your weight for two to three weeks while eating at the estimate, then adjust up or down by 100 to 200 calories.</p></details><details><summary>How much protein should I eat?</summary><p>Common guidance for active people is roughly 1.4 to 2.2 g per kg of body weight. The page shows your protein per kg so you can compare.</p></details><details><summary>Why is my target below my BMR?</summary><p>A 20% deficit from a low TDEE can land below BMR. Very low intakes are not recommended without medical supervision.</p></details><details><summary>Is this medical advice?</summary><p>No. It is a general estimate for healthy adults. If you are pregnant, under 18, or have a medical condition, speak to a doctor or dietitian first.</p></details><details><summary>Is my data stored?</summary><p>No. All calculations happen in your browser and nothing is uploaded.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="health"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const n=id=>parseFloat($(id).value);
+const f0=x=>Math.round(x).toLocaleString('en-IN');
+function run(){
+  const imp=$('units').value==='i';
+  $('wtl').textContent=imp?'Weight (lb)':'Weight (kg)';$('hm').hidden=imp;$('hi').hidden=!imp;$('cust').hidden=$('split').value!=='custom';
+  const err=$('err'),out=$('out');err.textContent='';out.innerHTML='';
+  const age=n('age');let w=n('wt'),h=imp?n('hft')*30.48+n('hin')*2.54:n('ht');if(imp)w=w*0.45359237;
+  if(!(age>=15&&age<=100)||!(w>=20&&w<=400)||!(h>=100&&h<=250)){err.textContent='Enter an age of 15 to 100, a weight, and a height between 100 and 250 cm (3 ft 3 in to 8 ft 2 in).';return}
+  const bmr=10*w+6.25*h-5*age+($('sex').value==='m'?5:-161),tdee=bmr*parseFloat($('act').value);
+  const t={loss:tdee*.8,keep:tdee,gain:tdee*1.1},g=$('goal').value;
+  let p,c,fa;
+  if($('split').value==='custom'){p=n('cp')||0;c=n('cc')||0;fa=n('cf')||0;if(Math.round(p+c+fa)!==100){err.textContent='Protein, carbs and fat must add up to 100%. Now: '+(p+c+fa)+'%.';return}}
+  else[p,c,fa]=$('split').value.split(',').map(Number);
+  const cal=t[g],gp=cal*p/100/4,gc=cal*c/100/4,gf=cal*fa/100/9;
+  let warn='';if(cal<bmr)warn='<p class="mini-note"><strong>Heads up:</strong> this target is below your BMR. Very low calorie intake should be supervised by a doctor or dietitian.</p>';
+  else if(cal<1200)warn='<p class="mini-note"><strong>Heads up:</strong> targets under about 1,200 calories a day are hard to sustain safely without professional advice.</p>';
+  out.innerHTML='<div class="result-row primary"><span class="label">Daily calorie target</span><span class="value">'+f0(cal)+' kcal</span></div>'+
+   '<div class="stat-grid"><div class="stat"><b>'+f0(bmr)+'</b><span>BMR (kcal a day at rest)</span></div><div class="stat"><b>'+f0(tdee)+'</b><span>TDEE (kcal a day)</span></div></div>'+warn+
+   '<div style="overflow:auto"><table class="tbl num" style="margin-top:14px"><thead><tr><th>Goal</th><th>Calories a day</th><th>Per week</th></tr></thead><tbody>'+
+   '<tr><td>Fat loss (-20%)</td><td>'+f0(t.loss)+'</td><td>about '+(Math.round((tdee-t.loss)*7/7700*100)/100)+' kg lost</td></tr>'+
+   '<tr><td>Maintenance</td><td>'+f0(t.keep)+'</td><td>weight stays steady</td></tr>'+
+   '<tr><td>Muscle gain (+10%)</td><td>'+f0(t.gain)+'</td><td>about '+(Math.round((t.gain-tdee)*7/7700*100)/100)+' kg gained</td></tr></tbody></table></div>'+
+   '<h2 style="margin-top:18px;font-size:20px">Macros for your target</h2>'+
+   '<div class="stat-grid"><div class="stat"><b>'+f0(gp)+' g</b><span>Protein ('+p+'%)</span></div><div class="stat"><b>'+f0(gc)+' g</b><span>Carbs ('+c+'%)</span></div><div class="stat"><b>'+f0(gf)+' g</b><span>Fat ('+fa+'%)</span></div></div>'+
+   '<p class="mini-note">Protein is about '+(gp/w).toFixed(1)+' g per kg of body weight. Estimates only. They do not replace advice from a doctor or dietitian.</p>';
+}
+document.querySelectorAll('.tool-panel input,.tool-panel select').forEach(el=>el.addEventListener('input',run));
+$('units').addEventListener('change',()=>{ /* convert the visible values so the person stays the same */
+  const imp=$('units').value==='i',w=n('wt'),h=n('ht');
+  if(imp){$('wt').value=Math.round(w/0.45359237*10)/10;const inch=(h||170)/2.54;$('hft').value=Math.floor(inch/12);$('hin').value=Math.round((inch%12)*10)/10}
+  else{$('wt').value=Math.round(n('wt')*0.45359237*10)/10;$('ht').value=Math.round((n('hft')*30.48+n('hin')*2.54)*10)/10}
+  run();
+});
+run();
+
+</script>
+</body>
+</html>

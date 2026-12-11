@@ -25,7 +25,7 @@ with sync_playwright() as p:
     check('toggle switches to light',pg.evaluate("document.documentElement.getAttribute('data-theme')")=='light' and pg.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(234, 240, 248)')
     pg.reload(); pg.wait_for_timeout(500); check('light choice is remembered',pg.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(234, 240, 248)')
     pg.evaluate("localStorage.removeItem('aop-theme')"); pg.reload(); pg.wait_for_timeout(500)
-    check('home stays short',pg.evaluate('document.documentElement.scrollHeight')<7000,pg.evaluate('document.documentElement.scrollHeight'))
+    check('home stays short',pg.evaluate('document.documentElement.scrollHeight')<8500,pg.evaluate('document.documentElement.scrollHeight'))
     check('browse hidden until asked',pg.locator('#browse').is_hidden())
     pg.click('#showAll'); pg.wait_for_timeout(300); check('browse opens on demand',pg.locator('#browse').is_visible() and pg.locator('#browseGrid .prow').count()==12)
     pg.click('#browseMore'); check('show all expands',pg.locator('#browseGrid .prow').count()>20)

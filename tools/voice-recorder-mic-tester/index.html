@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Voice Recorder &amp; Microphone Test (Level Meter, Free) | Free Tool Hubs</title>
+<meta name="description" content="Test your microphone with a live level meter and waveform, then record your voice and download it as WAV or the original file. Nothing is uploaded.">
+<link rel="canonical" href="https://freetoolhubs.in/tools/voice-recorder-mic-tester/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Online Voice Recorder &amp; Microphone Test (Level Meter, Free) | Free Tool Hubs">
+<meta property="og:description" content="Test your microphone with a live level meter and waveform, then record your voice and download it as WAV or the original file. Nothing is uploaded.">
+<meta property="og:url" content="https://freetoolhubs.in/tools/voice-recorder-mic-tester/">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Voice Recorder & Mic Tester", "url": "https://freetoolhubs.in/tools/voice-recorder-mic-tester/", "description": "Test your microphone with a live level meter and waveform, then record your voice and download it as WAV or the original file. Nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Media", "item": "https://freetoolhubs.in/?c=media"}, {"@type": "ListItem", "position": 3, "name": "Voice Recorder & Mic Tester", "item": "https://freetoolhubs.in/tools/voice-recorder-mic-tester/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-tool="voice-recorder-mic-tester">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=media#browse">Media</a></li><li aria-current="page">Voice Recorder &amp; Mic Tester</li></ol>
+<h1>Voice Recorder &amp; Mic Tester</h1>
+<p class="lede">Check that your microphone works with a live level meter, then record your voice, play it back and download it. It all happens in your browser.</p>
+<section class="tool-panel" aria-label="Voice Recorder &amp; Mic Tester">
+<div class="field-row">
+<div class="field"><label for="dev">Microphone</label><select id="dev"><option value="">Default microphone</option></select></div>
+<div class="field"><label>Options</label>
+<label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" id="ns" checked> Noise suppression</label>
+<label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" id="ec" checked> Echo cancellation</label></div>
+</div>
+<div class="action-row"><button type="button" class="primary-btn" id="test">Start mic test</button><button type="button" class="secondary-btn" id="rec" disabled>Start recording</button><button type="button" class="secondary-btn" id="pause" disabled>Pause</button></div>
+<div id="meterbox" hidden>
+<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Level</span><span id="db">-inf dB</span></div><div role="meter" aria-label="Microphone level" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60" id="meter" style="height:16px;border-radius:8px;background:var(--bg-alt);overflow:hidden;margin-top:5px"><div id="bar" style="height:100%;width:0;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);transition:width .06s"></div></div></div>
+<canvas id="scope" style="width:100%;height:90px;border-radius:12px;background:var(--bg-alt);margin-top:12px" aria-label="Live waveform"></canvas>
+<div class="stat-grid"><div class="stat"><b id="peak">-</b><span>peak (dB)</span></div><div class="stat"><b id="timer">0:00</b><span id="state">Listening</span></div></div>
+<div class="mini-note" id="verdict" role="status"></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="mon"> Play my voice through the speakers (use headphones to avoid echo)</label>
+</div>
+<div id="result"></div>
+<div class="err" id="err" role="alert"></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Press Start mic test and allow microphone access. The level bar and waveform move as you speak, and the page tells you whether your microphone is working, too quiet or too loud. Aim for a level that peaks between about -18 and -6 dB. If nothing moves, check that the microphone is not muted, choose the right device in the list, and make sure your browser is allowed to use it.</p>
+<p>To record, press Start recording while the test is running, then Stop. You can play the recording right away and download it either in the format your browser records (WebM, OGG or M4A) or as a WAV file, which opens in every audio app. Noise suppression and echo cancellation make speech clearer but can change the sound of music or instruments, so switch them off for those. Nothing is uploaded: the audio stays in your browser until you save it.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>Why does the browser ask for microphone permission?</summary><p>A web page cannot hear your microphone unless you allow it. The permission is only used while this page is open, and you can revoke it in the address bar at any time.</p></details><details><summary>My mic test shows no sound. What should I check?</summary><p>Make sure the microphone is plugged in and not muted, pick the right device in the list, check the input volume in your system sound settings, and confirm the browser has permission for this site.</p></details><details><summary>What is a good microphone level?</summary><p>Speech that peaks between -18 and -6 dB is clear without distortion. Peaks near 0 dB can clip and sound harsh.</p></details><details><summary>Can I record without headphones?</summary><p>Yes, but do not turn on Play my voice through the speakers without headphones, because the sound will feed back into the microphone.</p></details><details><summary>Is my voice recording uploaded?</summary><p>No. It is recorded and stored in your browser and is only saved to your device if you press Download.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="media"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+function encodeWav(chs,rate){
+  const nc=chs.length,len=chs[0].length,buf=new ArrayBuffer(44+len*nc*2),v=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  ws(0,'RIFF');v.setUint32(4,36+len*nc*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,nc,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*nc*2,true);v.setUint16(32,nc*2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,len*nc*2,true);
+  let o=44;for(let i=0;i<len;i++)for(let c=0;c<nc;c++){const s=Math.max(-1,Math.min(1,chs[c][i]));v.setInt16(o,s<0?s*0x8000:s*0x7fff,true);o+=2}
+  return new Blob([buf],{type:'audio/wav'});
+}
+function saveBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+const decode=(c,ab)=>new Promise((ok,no)=>{const pr=c.decodeAudioData(ab,ok,no);if(pr&&pr.catch)pr.catch(()=>{})});
+const tfmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+(s-m*60).toFixed(2).padStart(5,'0')};
+
+let stream=null,ac=null,an=null,srcN=null,monG=null,raf=0,rec=null,chunks=[],t0=0,acc=0,paused=false,peakMax=-100,heard=false,startT=0,url='',tmr=0;
+const buf=new Float32Array(2048);
+const cv=$('scope'),cx=cv.getContext('2d');
+const mt=()=>['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].filter(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))[0]||'';
+const hm=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const dbOf=v=>v<=1e-5?-100:20*Math.log10(v);
+async function devices(){
+  try{const l=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'),cur=$('dev').value;
+    $('dev').innerHTML='<option value="">Default microphone</option>'+l.map((d,i)=>'<option value="'+esc(d.deviceId)+'">'+esc(d.label||('Microphone '+(i+1)))+'</option>').join('');$('dev').value=cur}catch(e){}
+}
+async function openMic(){
+  $('err').textContent='';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('err').textContent='This browser does not allow microphone access on this page. Use a recent browser over HTTPS.';return false}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:$('dev').value?{exact:$('dev').value}:undefined,noiseSuppression:$('ns').checked,echoCancellation:$('ec').checked}})}
+  catch(e){$('err').textContent=(e&&e.name==='NotAllowedError')?'The microphone is blocked. Allow access in your browser\'s address bar and try again.':((e&&e.name==='NotFoundError')?'No microphone was found. Plug one in and try again.':'The microphone could not be opened.');return false}
+  ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=2048;srcN=ac.createMediaStreamSource(stream);srcN.connect(an);
+  monG=ac.createGain();monG.gain.value=0;srcN.connect(monG);monG.connect(ac.destination);
+  await devices();return true;
+}
+function loop(){
+  an.getFloatTimeDomainData(buf);let sum=0,pk=0;for(let i=0;i<buf.length;i++){const a=Math.abs(buf[i]);sum+=a*a;if(a>pk)pk=a}
+  const rms=Math.sqrt(sum/buf.length),db=dbOf(rms),pdb=dbOf(pk);if(pdb>peakMax)peakMax=pdb;
+  const pct=Math.max(0,Math.min(100,(db+60)/60*100));$('bar').style.width=pct+'%';$('meter').setAttribute('aria-valuenow',Math.round(Math.max(-60,db)));
+  $('db').textContent=db<=-99?'-inf dB':db.toFixed(1)+' dB';$('peak').textContent=peakMax<=-99?'-':peakMax.toFixed(1);
+  if(pdb>-45)heard=true;
+  const el=(performance.now()-startT)/1000;
+  $('verdict').textContent=heard?(peakMax>-3?'Working, but the level is very loud and may distort. Move back or lower the input volume.':peakMax<-30?'Working, but quiet. Speak closer to the microphone or raise the input volume.':'Your microphone is working well.'):(el>3?'No sound detected yet. Check that the microphone is not muted, that the right device is selected and that your browser is allowed to use it.':'Say something...');
+  const dpr=window.devicePixelRatio||1,W=cv.width=cv.clientWidth*dpr,H=cv.height=90*dpr;cx.clearRect(0,0,W,H);cx.strokeStyle='#0a84ff';cx.lineWidth=2*dpr;cx.beginPath();
+  for(let i=0;i<buf.length;i+=4){const x=i/buf.length*W,y=H/2+buf[i]*H*.45;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+  raf=requestAnimationFrame(loop);
+}
+async function startTest(){
+  if(!(await openMic()))return;
+  $('meterbox').hidden=false;peakMax=-100;heard=false;startT=performance.now();$('test').textContent='Stop mic test';$('rec').disabled=false;$('state').textContent='Listening';loop();
+}
+function stopTest(){cancelAnimationFrame(raf);clearInterval(tmr);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(ac){try{ac.close()}catch(e){}ac=null}$('test').textContent='Start mic test';$('rec').disabled=true;$('rec').textContent='Start recording';$('pause').disabled=true;$('meterbox').hidden=true;rec=null}
+$('test').addEventListener('click',()=>{stream?stopTest():startTest()});
+$('mon').addEventListener('input',()=>{if(monG)monG.gain.value=$('mon').checked?1:0});
+$('dev').addEventListener('change',async()=>{if(stream){stopTest();await startTest()}});
+const el=()=>acc+(paused?0:(performance.now()-t0)/1000);
+$('rec').addEventListener('click',()=>{
+  if(!stream)return;
+  if(rec&&rec.state!=='inactive'){rec.stop();return}
+  if(!window.MediaRecorder){$('err').textContent='Recording is not supported in this browser.';return}
+  const type=mt();chunks=[];rec=new MediaRecorder(stream,type?{mimeType:type}:{});
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=async()=>{
+    clearInterval(tmr);const secs=el(),mime=rec.mimeType||type||'audio/webm',ext=/mp4/.test(mime)?'m4a':/ogg/.test(mime)?'ogg':'webm',blob=new Blob(chunks,{type:mime});
+    $('rec').textContent='Start recording';$('pause').disabled=true;$('state').textContent='Listening';
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+    const nm='voice-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+    $('result').innerHTML='<h2 style="font-size:18px;margin:18px 0 8px">Your recording</h2><audio id="play" controls src="'+url+'" style="width:100%"></audio><p class="mini-note">'+hm(secs)+' long, '+(blob.size/1024).toFixed(0)+' KB, '+ext.toUpperCase()+'</p><div class="action-row"><button type="button" class="primary-btn" id="dlo">Download '+ext.toUpperCase()+'</button><button type="button" class="secondary-btn" id="dlw">Download WAV</button></div>';
+    $('dlo').addEventListener('click',()=>saveBlob(nm+'.'+ext,blob));
+    $('dlw').addEventListener('click',async()=>{try{const ab=await blob.arrayBuffer(),c=new (window.AudioContext||window.webkitAudioContext)(),b=await decode(c,ab);const chs=[];for(let i=0;i<b.numberOfChannels;i++)chs.push(b.getChannelData(i));saveBlob(nm+'.wav',encodeWav(chs,b.sampleRate));c.close()}catch(e){$('err').textContent='This recording could not be converted to WAV. Download the original file instead.'}});
+  };
+  rec.start(500);acc=0;t0=performance.now();paused=false;$('rec').textContent='Stop recording';$('pause').disabled=false;$('result').innerHTML='';$('state').textContent='Recording';
+  tmr=setInterval(()=>{$('timer').textContent=hm(el())},250);
+});
+$('pause').addEventListener('click',()=>{
+  if(!rec||rec.state==='inactive')return;
+  if(!paused){rec.pause();acc+=(performance.now()-t0)/1000;paused=true;$('pause').textContent='Resume';$('state').textContent='Paused'}
+  else{rec.resume();t0=performance.now();paused=false;$('pause').textContent='Pause';$('state').textContent='Recording'}
+});
+window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop())});
+
+</script>
+</body>
+</html>

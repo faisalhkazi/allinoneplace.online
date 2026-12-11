@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QR Code Generator: Free, Private, PNG &amp; SVG | Free Tool Hubs</title>
-<meta name="description" content="Create a QR code for any link or text and download it as PNG or SVG. Generated entirely in your browser, nothing is sent to a server.">
+<title>QR Code Generator: URL, Wi-Fi, vCard &amp; UPI Payment QR (PNG, SVG) | Free Tool Hubs</title>
+<meta name="description" content="Create QR codes for links, Wi-Fi login, contact vCards and UPI payments. Custom colours, optional centre logo, and PNG or SVG download. Generated in your browser, nothing is uploaded.">
 <link rel="canonical" href="https://freetoolhubs.in/tools/qr-code-generator/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="QR Code Generator: Free, Private, PNG &amp; SVG | Free Tool Hubs">
-<meta property="og:description" content="Create a QR code for any link or text and download it as PNG or SVG. Generated entirely in your browser, nothing is sent to a server.">
+<meta property="og:title" content="QR Code Generator: URL, Wi-Fi, vCard &amp; UPI Payment QR (PNG, SVG) | Free Tool Hubs">
+<meta property="og:description" content="Create QR codes for links, Wi-Fi login, contact vCards and UPI payments. Custom colours, optional centre logo, and PNG or SVG download. Generated in your browser, nothing is uploaded.">
 <meta property="og:url" content="https://freetoolhubs.in/tools/qr-code-generator/">
 <meta property="og:site_name" content="Free Tool Hubs">
 <meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
@@ -19,17 +19,33 @@
 <script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
 <script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR Code Generator", "url": "https://freetoolhubs.in/tools/qr-code-generator/", "description": "Create a QR code for any link or text and download it as PNG or SVG. Generated entirely in your browser, nothing is sent to a server.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Website Tools", "item": "https://freetoolhubs.in/?c=website"}, {"@type": "ListItem", "position": 3, "name": "QR Code Generator", "item": "https://freetoolhubs.in/tools/qr-code-generator/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR Code Generator", "url": "https://freetoolhubs.in/tools/qr-code-generator/", "description": "Create QR codes for links, Wi-Fi login, contact vCards and UPI payments. Custom colours, optional centre logo, and PNG or SVG download. Generated in your browser, nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Text & Social", "item": "https://freetoolhubs.in/?c=text"}, {"@type": "ListItem", "position": 3, "name": "QR Code Generator", "item": "https://freetoolhubs.in/tools/qr-code-generator/"}]}]</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
 <body class="ds" data-tool="qr-code-generator">
 <a class="sr-only" href="#main">Skip to content</a>
 <header id="aop-header"></header>
 <main id="main"><div class="wrap narrow">
-<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=website#browse">Website Tools</a></li><li aria-current="page">QR Code Generator</li></ol>
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=text#browse">Text &amp; Social</a></li><li aria-current="page">QR Code Generator</li></ol>
 <h1>QR Code Generator</h1>
-<p class="lede">Make a QR code for a link, text, Wi-Fi details or anything else. It is created on your device and never uploaded.</p>
+<p class="lede">Make a QR code for a link, Wi-Fi network, contact card or UPI payment. Pick your colours, add a logo if you like, and download it as PNG or SVG. It is created on your device and never uploaded.</p>
 <section class="tool-panel" aria-label="QR Code Generator">
-<div class="field"><label for="txt">Text or URL</label><textarea id="txt" rows="3" placeholder="https://example.com"></textarea></div>
+<div class="toggle-row" id="tabs" role="group" aria-label="QR type"><button type="button" data-t="url" class="active" aria-pressed="true">URL / Text</button><button type="button" data-t="wifi" aria-pressed="false">Wi-Fi</button><button type="button" data-t="vcard" aria-pressed="false">vCard</button><button type="button" data-t="upi" aria-pressed="false">UPI payment</button></div>
+<div id="t-url"><div class="field"><label for="txt">Text or URL</label><textarea id="txt" rows="3" placeholder="https://example.com"></textarea></div></div>
+<div id="t-wifi" hidden>
+<div class="field-row"><div class="field"><label for="ws">Network name (SSID)</label><input id="ws" autocomplete="off"></div><div class="field"><label for="wp">Password</label><input id="wp" autocomplete="off"></div></div>
+<div class="field-row"><div class="field"><label for="wt">Security</label><select id="wt"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></div><div class="field"><label for="wh">Hidden network</label><select id="wh"><option value="">No</option><option value="true">Yes</option></select></div></div>
+</div>
+<div id="t-vcard" hidden>
+<div class="field-row"><div class="field"><label for="vf">First name</label><input id="vf" autocomplete="off"></div><div class="field"><label for="vl">Last name</label><input id="vl" autocomplete="off"></div></div>
+<div class="field-row"><div class="field"><label for="vo">Company</label><input id="vo" autocomplete="off"></div><div class="field"><label for="vt">Job title</label><input id="vt" autocomplete="off"></div></div>
+<div class="field-row"><div class="field"><label for="vp">Phone</label><input id="vp" type="tel" autocomplete="off"></div><div class="field"><label for="ve">Email</label><input id="ve" type="email" autocomplete="off"></div></div>
+<div class="field"><label for="vw">Website</label><input id="vw" type="url" autocomplete="off" placeholder="https://"></div>
+</div>
+<div id="t-upi" hidden>
+<div class="field-row"><div class="field"><label for="ua">UPI ID</label><input id="ua" autocomplete="off" placeholder="name@bank"></div><div class="field"><label for="un">Payee name</label><input id="un" autocomplete="off"></div></div>
+<div class="field-row"><div class="field"><label for="um">Amount in &#8377; (optional)</label><input id="um" type="number" min="0" step="0.01" inputmode="decimal"></div><div class="field"><label for="uo">Note (optional)</label><input id="uo" maxlength="50" autocomplete="off"></div></div>
+<p class="mini-note">This makes a standard UPI payment QR that opens in any UPI app. It does not move money. Scan it with your own UPI app and check the name before sharing it.</p>
+</div>
 <div class="field-row">
 <div class="field"><label for="ec">Error correction</label><select id="ec"><option value="L">Low (7%)</option><option value="M" selected>Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H">High (30%)</option></select></div>
 <div class="field"><label for="size">Size (px)</label><input id="size" type="number" min="128" max="2048" step="16" value="512"></div>
@@ -38,17 +54,19 @@
 <div class="field"><label for="fg">Foreground</label><input id="fg" type="color" value="#000000"></div>
 <div class="field"><label for="bg">Background</label><input id="bg" type="color" value="#ffffff"></div>
 </div>
-<div class="result"><canvas id="cv" width="256" height="256" style="max-width:100%;height:auto;border-radius:12px;background:#fff" aria-label="QR code preview"></canvas><div class="err" id="err" role="alert"></div></div>
+<div class="field"><label for="logo">Centre logo (optional, PNG, JPG or SVG)</label><input id="logo" type="file" accept="image/*"><button type="button" class="secondary-btn" id="nologo" hidden style="margin-top:6px">Remove logo</button></div>
+<div class="result"><canvas id="cv" width="256" height="256" style="max-width:100%;height:auto;border-radius:12px;background:#fff" aria-label="QR code preview"></canvas><div class="err" id="err" role="alert"></div><div class="mini-note" id="warn" role="status"></div></div>
 <div class="action-row"><button type="button" class="primary-btn" id="dlpng">Download PNG</button><button type="button" class="secondary-btn" id="dlsvg">Download SVG</button></div>
-<p class="mini-note">For best scanning keep strong contrast between the two colours and leave the white margin in place.</p>
+<p class="mini-note">For best scanning keep strong contrast, a dark code on a light background, and leave the white margin in place. Always test the finished code with your phone.</p>
 </section>
 <section class="tool-section"><h2>How it works</h2>
-<p>Type or paste any text, press nothing, and the code updates as you type. Pick an error-correction level (higher levels survive more damage but need a denser pattern), choose colours and a size, then download a PNG for screens and print or an SVG that scales to any size.</p><p>The code is produced by a small open-source library (qrcode-generator, MIT) served from this site. Your text is never sent anywhere, which makes it safe for private links and Wi-Fi details.</p>
+<p>Pick what the code should contain: a link or text, Wi-Fi login details, a contact card (vCard), or a UPI payment request. The code updates as you type. Choose an error-correction level (higher levels survive more damage but need a denser pattern), set the colours and size, optionally add a logo, and download it as PNG or SVG.</p>
+<p>A Wi-Fi code lets guests join your network by scanning it. A vCard code saves your contact details to their phone. A UPI code opens a payment screen in any UPI app with your UPI ID, name and optional amount filled in. A logo covers part of the middle of the code, so the page switches error correction to High to keep it scannable. Always test the finished code with a phone before you print it.</p>
 </section>
 <section class="tool-section faq"><h2>Frequently asked questions</h2>
-<details><summary>Is my text uploaded?</summary><p>No. The QR code is drawn in your browser and nothing leaves your device.</p></details><details><summary>Do the codes expire?</summary><p>No. These are static codes: the data is stored in the pattern itself, so they work forever and have no tracking or redirect.</p></details><details><summary>Which error-correction level should I use?</summary><p>Medium suits most uses. Choose High if the code will be printed small or may get scuffed, or if you plan to add a logo over the centre.</p></details>
+<details><summary>Is my text, Wi-Fi password or UPI ID uploaded?</summary><p>No. The QR code is drawn in your browser and nothing leaves your device.</p></details><details><summary>Do the codes expire?</summary><p>No. These are static codes: the data is stored in the pattern itself, so they work forever and have no tracking or redirect.</p></details><details><summary>Does the UPI QR work with every UPI app?</summary><p>It uses the standard UPI payment link that apps such as Google Pay, PhonePe and Paytm read. Test it with your own app and confirm the payee name before sharing it. Merchant accepting-payments QR codes issued by a bank or payment provider may carry extra fields that this generator does not add.</p></details><details><summary>Will my logo block scanning?</summary><p>A small logo in the middle is fine because the code has built-in error correction. This tool keeps the logo to about a fifth of the width and uses High error correction. Test it before printing.</p></details><details><summary>Which error-correction level should I use?</summary><p>Medium suits most uses. High is used automatically with a logo, and is also best if the code will be printed small or may get scuffed.</p></details>
 </section>
-<section class="tool-section" id="related" data-cat="website"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+<section class="tool-section" id="related" data-cat="text"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
 </div></main>
 <footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
 <script src="/vendor/qrcode.min.js"></script>
@@ -66,27 +84,71 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 
 
 qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
-let qr=null;
-function build(){
-  const t=$('txt').value, err=$('err'), cv=$('cv'); err.textContent='';
-  const ctx=cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height); qr=null;
-  if(!t){err.textContent='Enter some text or a URL.';return}
-  try{qr=qrcode(0,$('ec').value);qr.addData(t);qr.make()}catch(e){err.textContent='That is too long for a QR code at this error-correction level. Shorten it or choose Low.';qr=null;return}
-  draw(cv,Math.max(128,Math.min(2048,+$('size').value||512)));
-  cv.style.width=Math.min(cv.width,320)+'px';
+let qr=null,tab='url',logoImg=null,logoURL='';
+const V=id=>$(id).value.trim();
+const wesc=s=>s.replace(/([\;,:"])/g,'\\$1');
+const vesc=s=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([;,])/g,'\\$1');
+function payload(){
+  $('err').textContent='';
+  if(tab==='url'){if(!$('txt').value){$('err').textContent='Enter some text or a URL.';return null}return $('txt').value}
+  if(tab==='wifi'){
+    if(!V('ws')){$('err').textContent='Enter the network name.';return null}
+    const sec=$('wt').value;if(sec!=='nopass'&&!$('wp').value){$('err').textContent='Enter the Wi-Fi password, or choose No password.';return null}
+    return 'WIFI:T:'+sec+';S:'+wesc($('ws').value)+';'+(sec!=='nopass'?'P:'+wesc($('wp').value)+';':'')+($('wh').value?'H:true;':'')+';';
+  }
+  if(tab==='vcard'){
+    if(!V('vf')&&!V('vl')&&!V('vo')){$('err').textContent='Enter at least a name or a company.';return null}
+    const L=['BEGIN:VCARD','VERSION:3.0','N:'+vesc(V('vl'))+';'+vesc(V('vf'))+';;;','FN:'+vesc((V('vf')+' '+V('vl')).trim()||V('vo'))];
+    if(V('vo'))L.push('ORG:'+vesc(V('vo')));if(V('vt'))L.push('TITLE:'+vesc(V('vt')));
+    if(V('vp'))L.push('TEL;TYPE=CELL:'+vesc(V('vp')));if(V('ve'))L.push('EMAIL:'+vesc(V('ve')));if(V('vw'))L.push('URL:'+V('vw'));
+    L.push('END:VCARD');return L.join('\n');
+  }
+  const id=V('ua'),nm=V('un'),am=V('um');
+  if(!/^[A-Za-z0-9._-]{2,}@[A-Za-z][A-Za-z0-9.-]{1,}$/.test(id)){$('err').textContent='Enter a valid UPI ID such as name@bank.';return null}
+  if(am!==''&&!(parseFloat(am)>0&&/^\d+(\.\d{1,2})?$/.test(am))){$('err').textContent='Enter an amount above 0 with at most two decimals, or leave it blank.';return null}
+  let u='upi://pay?pa='+encodeURIComponent(id).replace('%40','@');if(nm)u+='&pn='+encodeURIComponent(nm);if(am!=='')u+='&am='+parseFloat(am).toFixed(2);u+='&cu=INR';if(V('uo'))u+='&tn='+encodeURIComponent(V('uo'));
+  return u;
 }
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function build(){
+  const cv=$('cv'),warn=$('warn');warn.textContent='';qr=null;
+  const t=payload();cv.getContext('2d').clearRect(0,0,cv.width,cv.height);if(t===null)return;
+  let ec=$('ec').value;if(logoImg&&ec!=='H'){ec='H';warn.textContent='Error correction was set to High so the code still scans with a logo in the middle.'}
+  try{qr=qrcode(0,ec);qr.addData(t);qr.make()}catch(e){$('err').textContent='That is too long for a QR code at this error-correction level. Shorten it or choose Low.';qr=null;return}
+  draw(cv,Math.max(128,Math.min(2048,+$('size').value||512)));cv.style.width=Math.min(cv.width,320)+'px';
+  const a=lum($('fg').value),b=lum($('bg').value),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+  if(r<3)warn.textContent='Low contrast between the colours. This code may not scan. Use a darker foreground on a lighter background.';
+  else if(a>b)warn.textContent=(warn.textContent?warn.textContent+' ':'')+'Light code on a dark background does not scan on some older apps.';
+}
+function logoBox(full){const s=full*.22;return {s:s,x:(full-s)/2,y:(full-s)/2}}
 function draw(cv,px){
   const n=qr.getModuleCount(),m=4,cell=Math.floor(px/(n+2*m))||1,full=cell*(n+2*m);
   cv.width=full;cv.height=full;const c=cv.getContext('2d');
   c.fillStyle=$('bg').value;c.fillRect(0,0,full,full);c.fillStyle=$('fg').value;
   for(let r=0;r<n;r++)for(let q=0;q<n;q++)if(qr.isDark(r,q))c.fillRect((q+m)*cell,(r+m)*cell,cell,cell);
+  if(logoImg){const b=logoBox(full),pad=b.s*.12;c.fillStyle=$('bg').value;c.fillRect(b.x-pad,b.y-pad,b.s+2*pad,b.s+2*pad);
+    const k=Math.min(b.s/logoImg.width,b.s/logoImg.height),w=logoImg.width*k,h=logoImg.height*k;c.drawImage(logoImg,b.x+(b.s-w)/2,b.y+(b.s-h)/2,w,h)}
 }
 function svg(){
   const n=qr.getModuleCount(),m=4,s=n+2*m;let d='';
   for(let r=0;r<n;r++)for(let q=0;q<n;q++)if(qr.isDark(r,q))d+='M'+(q+m)+','+(r+m)+'h1v1h-1z';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="'+$('bg').value+'"/><path d="'+d+'" fill="'+$('fg').value+'"/></svg>';
+  let logo='';
+  if(logoImg){const b=logoBox(s),pad=b.s*.12,k=Math.min(b.s/logoImg.width,b.s/logoImg.height),w=logoImg.width*k,h=logoImg.height*k;
+    logo='<rect x="'+(b.x-pad)+'" y="'+(b.y-pad)+'" width="'+(b.s+2*pad)+'" height="'+(b.s+2*pad)+'" fill="'+$('bg').value+'"/><image href="'+logoURL+'" x="'+(b.x+(b.s-w)/2)+'" y="'+(b.y+(b.s-h)/2)+'" width="'+w+'" height="'+h+'"/>'}
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="'+$('bg').value+'"/><path d="'+d+'" fill="'+$('fg').value+'"/>'+logo+'</svg>';
 }
-['txt','ec','size','fg','bg'].forEach(i=>$(i).addEventListener('input',build));
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
+  tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});
+  ['url','wifi','vcard','upi'].forEach(t=>$('t-'+t).hidden=t!==tab);build();
+}));
+document.querySelector('.tool-panel').addEventListener('input',e=>{if(e.target.id!=='logo')build()});
+$('logo').addEventListener('change',()=>{
+  const f=$('logo').files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){$('err').textContent='Choose an image file.';return}
+  if(f.size>2*1024*1024){$('err').textContent='Choose a logo smaller than 2 MB.';return}
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{logoImg=im;logoURL=r.result;$('nologo').hidden=false;build()};im.onerror=()=>{$('err').textContent='That image could not be read.'};im.src=r.result};r.readAsDataURL(f);
+});
+$('nologo').addEventListener('click',()=>{logoImg=null;logoURL='';$('logo').value='';$('nologo').hidden=true;build()});
 $('dlpng').onclick=()=>{if(!qr)return;const cv=document.createElement('canvas');draw(cv,Math.max(128,Math.min(2048,+$('size').value||512)));cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qr-code.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)})};
 $('dlsvg').onclick=()=>{if(qr)download('qr-code.svg',svg(),'image/svg+xml')};
 $('txt').value='https://freetoolhubs.in';build();

@@ -5,6 +5,7 @@ var CATS=window.AOP_CATEGORIES||[], TOOLS=window.AOP_TOOLS||[], CFG=window.AOP_C
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var U=function(u){return /^(\/|https?:)/.test(u)?u:'/'+u};
 var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
+CATS=CATS.filter(function(c){return TOOLS.some(function(t){return t.c===c.id})});
 var catName={};CATS.forEach(function(c){catName[c.id]=c.name});
 TOOLS.forEach(function(t){t.id=t.u.replace(/\.html/,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')});
 var byId={};TOOLS.forEach(function(t){byId[t.id]=t});
@@ -23,6 +24,10 @@ var P={
  teacher:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
  career:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',
  gaming:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15.5 11h.01M18 14h.01"/>',
+ text:'<path d="M4 6h16M4 11h10M4 16h16M4 21h8"/>',
+ media:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+ health:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.600-7 10-7 10z"/>',
+ converters:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
  islamic:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
  create:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>'
 };
@@ -37,11 +42,14 @@ function isDark(){var t=document.documentElement.getAttribute('data-theme');retu
 applyTheme(store.get('aop-theme',null));
 
 /* Header / footer */
-var NAV_CATS=['calculators','business','developer','career'];
+var NAV_CATS=['calculators','business','developer','career'].filter(function(id){return catName[id]});
+var NAV_MORE=['text','health','converters','media'].filter(function(id){return catName[id]});
 function renderHeader(){
   var host=$('#aop-header');if(!host)return;
   var page=(/^\/(index\.html)?$/.test(location.pathname)?'index.html':'x');
   var links=NAV_CATS.map(function(id){return '<a href="/?c='+id+'#browse">'+esc(catName[id])+'</a>'}).join('');
+  var mlink=function(id,c){return '<a'+(c?' class="'+c+'"':'')+' href="/?c='+id+'#browse">'+esc(catName[id])+'</a>'};
+  if(NAV_MORE.length)links+=NAV_MORE.map(function(id){return mlink(id,'aop-xc')}).join('')+'<details class="aop-more"><summary>More</summary><div class="aop-mm">'+NAV_MORE.map(function(id){return mlink(id)}).join('')+'</div></details>';
   host.outerHTML='<header class="aop-header"><div class="wrap">'+
    '<a class="aop-brand" href="/" aria-label="Free Tool Hubs home"><img src="/assets/favicon.svg" alt="" width="28" height="28"><span>Free Tool Hubs</span></a>'+
    '<nav class="aop-nav" id="aopNav" aria-label="Primary"><a href="/#browse" '+(page==='index.html'?'aria-current="page"':'')+'>All tools</a>'+links+'<a class="aop-hl" href="/resume-builder.html">Free ATS Resume</a><a class="aop-tt" href="/teacher-toolkit/">Teacher Toolkit</a><a class="aop-gm" href="/gaming/">Gaming Tools</a>'+(CFG.youtube?'<a class="aop-yt" href="'+esc(CFG.youtube)+'" target="_blank" rel="noopener">&#9654; YouTube</a>':'')+'</nav>'+
@@ -55,6 +63,7 @@ function renderHeader(){
   paint();
   tb.addEventListener('click',function(){var next=isDark()?'light':'dark';store.set('aop-theme',next);applyTheme(next);paint()});
   var mb=$('#aopMenu'),nav=$('#aopNav');
+  document.addEventListener('click',function(e){var d=$('.aop-more');if(d&&d.open&&!d.contains(e.target))d.open=false});
   mb.addEventListener('click',function(){var o=mb.getAttribute('aria-expanded')==='true';mb.setAttribute('aria-expanded',String(!o));nav.classList.toggle('open',!o)});
   $('#aopSearchBtn').addEventListener('click',function(){
     var i=$('#toolSearch');
@@ -185,7 +194,7 @@ function renderBrowse(){
   $$('#chips .chip').forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-c')===activeCat))});
   var cnt=$('#browseCount');if(cnt)cnt.textContent=list.length+' tool'+(list.length===1?'':'s');
 }
-var CAT_IMG={calculators:'calculators',business:'business',finance:'loans',developer:'developer',website:'website-tools',qa:'testing',career:'career',teacher:'teacher',gaming:'developer',islamic:'islamic',create:'templates'};
+var CAT_IMG={calculators:'calculators',business:'business',finance:'loans',developer:'developer',website:'website-tools',qa:'testing',career:'career',teacher:'teacher',gaming:'developer',islamic:'islamic',create:'templates',text:'website-tools',media:'templates',health:'calculators',converters:'business'};
 var expanded=false,LIMIT=12;
 function showBrowse(scroll){var b=$('#browse');if(!b)return;b.hidden=false;if(scroll)b.scrollIntoView({behavior:'smooth'})}
 function initHome(){
@@ -217,6 +226,8 @@ function renderRelated(here){
   var cur=TOOLS.filter(function(t){return t.u===here})[0];
   var cat=(cur&&cur.c)||host.getAttribute('data-cat');
   var list=TOOLS.filter(function(t){return t.c===cat&&t!==cur}).sort(function(a,b){return (b.added||'')<(a.added||'')?-1:1}).slice(0,4);
+  var partner=cur&&cur.r?TOOLS.filter(function(t){return t.u===cur.r})[0]:null;
+  if(partner&&list.indexOf(partner)<0&&partner!==cur){list=list.slice(0,3);list.push(partner)}
   if(!list.length){host.hidden=true;return}
   var rg=$('#relatedGrid');rg.className='plist';rg.removeAttribute('style');rg.innerHTML=list.map(function(t){return row(t)}).join('');wireFavs(host);
 }

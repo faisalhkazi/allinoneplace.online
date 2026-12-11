@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Bill &amp; Appliance Cost Calculator India (kWh, ₹ per unit) | Free Tool Hubs</title>
+<meta name="description" content="Add your appliances with watts, quantity and daily hours, set your rate per unit, and see the daily, monthly and yearly kWh and rupee cost. Presets for AC, cooler, fan, geyser, TV and fridge.">
+<link rel="canonical" href="https://freetoolhubs.in/tools/electricity-bill-appliance-cost-calculator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Electricity Bill &amp; Appliance Cost Calculator India (kWh, ₹ per unit) | Free Tool Hubs">
+<meta property="og:description" content="Add your appliances with watts, quantity and daily hours, set your rate per unit, and see the daily, monthly and yearly kWh and rupee cost. Presets for AC, cooler, fan, geyser, TV and fridge.">
+<meta property="og:url" content="https://freetoolhubs.in/tools/electricity-bill-appliance-cost-calculator/">
+<meta property="og:site_name" content="Free Tool Hubs">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Electricity Bill & Appliance Cost Calculator (India)", "url": "https://freetoolhubs.in/tools/electricity-bill-appliance-cost-calculator/", "description": "Add your appliances with watts, quantity and daily hours, set your rate per unit, and see the daily, monthly and yearly kWh and rupee cost. Presets for AC, cooler, fan, geyser, TV and fridge.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhubs.in/"}, {"@type": "ListItem", "position": 2, "name": "Health & Daily Life", "item": "https://freetoolhubs.in/?c=health"}, {"@type": "ListItem", "position": 3, "name": "Electricity Bill & Appliance Cost Calculator (India)", "item": "https://freetoolhubs.in/tools/electricity-bill-appliance-cost-calculator/"}]}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-tool="electricity-bill-appliance-cost-calculator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap narrow">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/?c=health#browse">Health &amp; Daily Life</a></li><li aria-current="page">Electricity Bill &amp; Appliance Cost Calculator (India)</li></ol>
+<h1>Electricity Bill &amp; Appliance Cost Calculator (India)</h1>
+<p class="lede">List your appliances, set your tariff in rupees per unit, and see how many units each appliance uses and what it adds to your monthly electricity bill.</p>
+<section class="tool-panel" aria-label="Electricity Bill &amp; Appliance Cost Calculator (India)">
+<div class="field-row">
+<div class="field"><label for="rate">Electricity rate (&#8377; per unit / kWh)</label><input id="rate" type="number" min="0" step="any" value="8" inputmode="decimal"></div>
+<div class="field"><label for="days">Days in the billing month</label><input id="days" type="number" min="1" max="31" value="30" inputmode="numeric"></div>
+</div>
+<div class="field"><label for="fixed">Fixed monthly charge (&#8377;, optional)</label><input id="fixed" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+<p class="mini-note" style="margin-bottom:6px">Quick add:</p>
+<div class="toggle-row" id="presets"></div>
+<div style="overflow:auto"><table class="tbl num" id="tb"><thead><tr><th>Appliance</th><th>Watts</th><th>Qty</th><th>Hours/day</th><th>kWh/month</th><th>&#8377;/month</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="action-row"><button type="button" class="secondary-btn" id="addrow">Add a blank row</button></div>
+<div class="result"><div id="out" aria-live="polite"></div><div class="err" id="err" role="alert"></div></div>
+</section>
+<section class="tool-section"><h2>How it works</h2>
+<p>Electricity is billed in units, and one unit is one kilowatt-hour (kWh): a 1,000 watt appliance running for one hour. For each appliance this calculator multiplies watts by quantity and hours per day, divides by 1,000 to get kWh per day, and multiplies by the days in the month and your rate per unit.</p>
+<p>Look at your last bill for the rate. Many states in India charge a lower rate for the first units and a higher rate as use rises, so a good estimate is your total bill (without fixed charges) divided by the units used. The wattage is printed on the appliance label or the star rating label. Heavy loads such as an air conditioner, geyser and iron usually make the biggest difference, so check those hours first.</p>
+</section>
+<section class="tool-section faq"><h2>Frequently asked questions</h2>
+<details><summary>How many units does a 1.5 ton AC use?</summary><p>A 1.5 ton AC draws roughly 1,200 to 1,800 watts while the compressor runs. At 8 hours a day that is about 12 kWh a day if it ran non-stop, but the compressor cycles, so real use is often lower. Use your own hours as an estimate.</p></details><details><summary>Why is the fridge at 8 hours?</summary><p>A fridge is plugged in all day, but its compressor runs only part of the time. About 8 hours at 150 watts is a common estimate. You can change the hours.</p></details><details><summary>What rate should I enter?</summary><p>Use the average rate from your bill: energy charges divided by units used. Slab rates and extra charges such as fuel adjustment make this differ by state and provider.</p></details><details><summary>Is this the exact bill?</summary><p>No. It is an estimate from the wattage and hours you enter. Use it to compare appliances and find where your units go.</p></details><details><summary>Is my data stored?</summary><p>No. Everything is calculated in your browser.</p></details>
+</section>
+<section class="tool-section" id="related" data-cat="health"><h2>Related tools</h2><div class="plist" id="relatedGrid"></div></section>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyText(text,btn){
+  const done=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback())}else fallback();
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const src=$(b.getAttribute('data-copy'));if(src)copyText(src.value!==undefined&&src.tagName!=='CODE'?src.value:src.textContent,b)}});
+
+
+const PRE=[['AC (1.5 ton)',1500,1,8],['Cooler',200,1,8],['Ceiling fan',75,1,10],['Geyser',2000,1,1],['TV (LED)',100,1,5],['Fridge (running about 8 h)',150,1,8],['LED bulb',9,4,6],['Washing machine',500,1,1],['Laptop',65,1,8],['Iron',1000,1,0.5]];
+const tb=document.querySelector('#tb tbody');
+const inr=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const nv=v=>{v=parseFloat(v);return Number.isFinite(v)&&v>0?v:0};
+function addRow(name,w,q,h){
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><input type="text" class="nm" aria-label="Appliance name" value="'+esc(name||'')+'" style="min-width:130px"></td><td><input type="number" class="w" aria-label="Watts" min="0" step="any" value="'+(w||'')+'" style="width:84px"></td><td><input type="number" class="q" aria-label="Quantity" min="0" step="1" value="'+(q||1)+'" style="width:64px"></td><td><input type="number" class="h" aria-label="Hours per day" min="0" max="24" step="any" value="'+(h||'')+'" style="width:76px"></td><td class="kw">0</td><td class="rs">0</td><td><button type="button" class="secondary-btn rm" aria-label="Remove row" style="padding:4px 10px">&times;</button></td>';
+  tb.appendChild(tr);run();
+}
+function run(){
+  const rate=nv($('rate').value),days=Math.min(31,nv($('days').value)||30),fx=nv($('fixed').value);
+  $('err').textContent='';let dk=0;
+  tb.querySelectorAll('tr').forEach(tr=>{
+    const w=nv(tr.querySelector('.w').value),q=nv(tr.querySelector('.q').value),h=Math.min(24,nv(tr.querySelector('.h').value));
+    const day=w*q*h/1000;dk+=day;
+    tr.querySelector('.kw').textContent=(day*days).toFixed(1);tr.querySelector('.rs').textContent=inr(day*days*rate);
+  });
+  const mk=dk*days,cost=mk*rate;
+  if(!tb.children.length){$('out').innerHTML='<p class="mini-note">Add an appliance to see the cost.</p>';return}
+  $('out').innerHTML='<div class="result-row primary"><span class="label">Estimated monthly bill</span><span class="value">'+inr(cost+fx)+'</span></div>'+
+   '<div class="stat-grid"><div class="stat"><b>'+dk.toFixed(2)+' kWh</b><span>Per day ('+inr(dk*rate)+')</span></div><div class="stat"><b>'+mk.toFixed(1)+' kWh</b><span>Per month ('+inr(cost)+')</span></div><div class="stat"><b>'+(dk*365).toFixed(0)+' kWh</b><span>Per year ('+inr(dk*365*rate+fx*12)+')</span></div></div>'+
+   (fx>0?'<p class="mini-note">Monthly total includes your fixed charge of '+inr(fx)+'.</p>':'')+
+   '<p class="mini-note">Estimate from wattage and hours. Real use varies, for example an AC or fridge cycles on and off. Many states charge higher rates for higher slabs, so enter an average rate from your own bill.</p>';
+}
+PRE.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='+ '+p[0].replace(/ \(.*/,'');b.addEventListener('click',()=>addRow(p[0],p[1],p[2],p[3]));$('presets').appendChild(b)});
+$('addrow').addEventListener('click',()=>addRow('',0,1,0));
+tb.addEventListener('click',e=>{if(e.target.closest('.rm')){e.target.closest('tr').remove();run()}});
+document.querySelector('.tool-panel').addEventListener('input',run);
+addRow(PRE[0][0],PRE[0][1],PRE[0][2],PRE[0][3]);addRow(PRE[2][0],PRE[2][1],PRE[2][2],PRE[2][3]);addRow(PRE[5][0],PRE[5][1],PRE[5][2],PRE[5][3]);
+
+</script>
+</body>
+</html>

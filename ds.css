@@ -349,5 +349,17 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 @media(max-width:700px){.ds .tiles .tile{min-height:200px;padding:26px 20px;margin-bottom:18px;top:calc(var(--header-h,64px) + 10px + var(--i,0)*8px)}.ds .tiles .tile-ico{display:none}.ds .tiles .tile-blurb{font-size:14px}}
 
 /* Header fits one more pill (Gaming Tools) on mid-size screens */
-@media(min-width:901px) and (max-width:1320px){.aop-nav{gap:2px}.aop-nav a{padding-left:9px;padding-right:9px;font-size:13.5px;white-space:nowrap}}
+@media(min-width:901px) and (max-width:1560px){.aop-nav{gap:0}.aop-nav a,.aop-more summary{padding-left:8px;padding-right:8px;font-size:13px;white-space:nowrap}.aop-nav a.aop-hl,.aop-nav a.aop-tt,.aop-nav a.aop-gm,.aop-nav a.aop-yt{padding-left:11px;padding-right:11px}}
 @media(min-width:901px) and (max-width:1120px){.aop-nav a[href^="/?c="]{display:none}}
+
+/* extra category tabs: inline on wide screens, a plain More menu on mid-size screens */
+.aop-more{display:none;position:relative}
+.aop-more summary{list-style:none;cursor:pointer;font-size:14px;color:var(--text-2);padding:8px 12px;border-radius:var(--r-pill);white-space:nowrap}
+.aop-more summary::-webkit-details-marker{display:none}
+.aop-more summary::after{content:" \25BE"}
+.aop-more summary:hover,.aop-more[open] summary{color:var(--text);background:var(--bg-alt)}
+.aop-mm{position:absolute;top:calc(100% + 6px);left:0;min-width:190px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md,12px);padding:6px;box-shadow:var(--shadow-sm,0 8px 24px rgba(0,0,0,.25))}
+.aop-mm a{white-space:nowrap}
+@media(min-width:901px){.aop-nav a.aop-xc{display:none}.aop-more{display:block}.aop-nav a{white-space:nowrap}}
+@media(min-width:901px) and (max-width:1240px){.aop-more{display:none}}
+@media(min-width:901px) and (max-width:1390px){.aop-nav a,.aop-more summary{padding-left:6px;padding-right:6px}.aop-nav a.aop-hl,.aop-nav a.aop-tt,.aop-nav a.aop-gm,.aop-nav a.aop-yt{padding-left:9px;padding-right:9px}}

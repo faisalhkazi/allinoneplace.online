@@ -190,3 +190,8 @@
 .guide-tools,.guide-more{margin-top:34px;padding:18px 20px;border-radius:16px;background:rgba(127,140,160,.1)}.guide-tools h2,.guide-more h2{margin-top:0;font-size:1.15rem}
 .guide-link{margin:18px 0 28px;padding:14px 18px;border-radius:14px;background:rgba(127,140,160,.12)}
 .tile-pill-s{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:rgba(127,140,160,.18);margin-bottom:8px}
+
+/* numeric result tables (calculators) */
+.ds .tbl.num th,.ds .tbl.num td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line,rgba(127,140,160,.25))}
+.ds .tbl.num th:not(:first-child),.ds .tbl.num td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;padding-right:0;padding-left:10px}
+.ds .tbl.num tr.primary td{font-weight:700}

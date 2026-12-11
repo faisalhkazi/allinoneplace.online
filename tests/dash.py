@@ -28,11 +28,11 @@ with sync_playwright() as p:
     pg.click('#recGrid [data-fav] >> nth=0'); pg.wait_for_timeout(200); check('favorite from recents',pg.locator('#favGrid .prow-wrap').count()==1)
     # export / clear / import
     with pg.expect_download() as d: pg.click('#export')
-    path=d.value.path(); data=json.load(open(path)); check('export content',data['app']=='allinoneplace' and len(data['favs'])==1 and len(data['history'])>=2,data)
+    path=d.value.path(); data=json.load(open(path)); check('export content',data['app']=='freetoolhubs' and len(data['favs'])==1 and len(data['history'])>=2,data)
     pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(300); check('cleared',pg.is_visible('#favEmpty'))
     pg.set_input_files('#import',path); pg.wait_for_timeout(300); check('import restores',pg.locator('#favGrid .prow-wrap').count()==1 and 'Imported' in pg.inner_text('#dataMsg'),pg.inner_text('#dataMsg'))
     open('/tmp/bad.json','w').write(json.dumps({'app':'other'})); pg.set_input_files('#import','/tmp/bad.json'); pg.wait_for_timeout(200); check('bad import rejected','not a Free Tool Hubs export' in pg.inner_text('#dataMsg'))
-    open('/tmp/evil.json','w').write(json.dumps({'app':'allinoneplace','version':1,'favs':['<img src=x onerror=alert(1)>','tools-hash-generator'],'recents':[],'history':[{'id':'nope','t':1}],'theme':'javascript:1'})); pg.set_input_files('#import','/tmp/evil.json'); pg.wait_for_timeout(500); print('evil msg:',pg.inner_text('#dataMsg'),'| favs:',pg.locator('#favGrid .pn').all_inner_texts())
+    open('/tmp/evil.json','w').write(json.dumps({'app':'freetoolhubs','version':1,'favs':['<img src=x onerror=alert(1)>','tools-hash-generator'],'recents':[],'history':[{'id':'nope','t':1}],'theme':'javascript:1'})); pg.set_input_files('#import','/tmp/evil.json'); pg.wait_for_timeout(500); print('evil msg:',pg.inner_text('#dataMsg'),'| favs:',pg.locator('#favGrid .pn').all_inner_texts())
     check('import sanitises unknown ids',pg.locator('#favGrid .prow-wrap').count()==1 and pg.evaluate("localStorage.getItem('aop-theme')")!='"javascript:1"')
     # theme
     pg.click('#themeRow button[data-t=dark]'); check('theme dark applied',pg.evaluate("document.documentElement.getAttribute('data-theme')")=='dark')

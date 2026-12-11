@@ -1,4 +1,4 @@
-# Google AdSense setup for All In One Place
+# Google AdSense setup for Free Tool Hubs
 
 The website is prepared for AdSense but does not contain a fake publisher ID.
 

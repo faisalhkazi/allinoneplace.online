@@ -1,7 +1,7 @@
 services:
-  all-in-one-place:
+  free-tool-hubs:
     build: .
-    container_name: all-in-one-place
+    container_name: free-tool-hubs
     restart: unless-stopped
     ports:
       - "8765:8765"

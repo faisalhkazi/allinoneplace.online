@@ -26,7 +26,7 @@ function start(){
     if(t==='system'){try{localStorage.removeItem('aop-theme')}catch(x){}A.applyTheme(null)}else{A.store.set('aop-theme',t);A.applyTheme(t)}
     var tb=document.getElementById('aopTheme');render()});
   $('#export').onclick=function(){
-    var data={app:'allinoneplace',version:1,exported:new Date().toISOString(),theme:A.store.get('aop-theme',null),favs:A.favs(),recents:A.recents(),history:A.history()};
+    var data={app:'freetoolhubs',version:1,exported:new Date().toISOString(),theme:A.store.get('aop-theme',null),favs:A.favs(),recents:A.recents(),history:A.history()};
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='freetoolhubs-data.json';document.body.appendChild(a);a.click();a.remove();
     $('#dataMsg').textContent='Exported.';
   };
@@ -35,7 +35,7 @@ function start(){
     if(file.size>200000){msg.textContent='That file is too large to be a valid export.';return}
     var rd=new FileReader();rd.onload=function(){
       var d;try{d=JSON.parse(rd.result)}catch(x){msg.textContent='That file is not valid JSON.';return}
-      if(!d||d.app!=='allinoneplace'||d.version!==1){msg.textContent='This is not a Free Tool Hubs export.';return}
+      if(!d||d.app!=='freetoolhubs'||d.version!==1){msg.textContent='This is not a Free Tool Hubs export.';return}
       var ids=function(a){return Array.isArray(a)?a.filter(function(i){return typeof i==='string'&&A.byId[i]}).filter(function(v,i,s){return s.indexOf(v)===i}):[]};
       var hist=Array.isArray(d.history)?d.history.filter(function(x){return x&&typeof x.id==='string'&&A.byId[x.id]&&typeof x.t==='number'&&isFinite(x.t)}).slice(0,60).map(function(x){return{id:x.id,t:x.t}}):[];
       A.setState({favs:ids(d.favs).slice(0,200),recents:ids(d.recents).slice(0,8),history:hist});

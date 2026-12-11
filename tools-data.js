@@ -131,6 +131,11 @@ window.AOP_TOOLS = [
   {n:'Mouse Polling Rate & Double-Click Tester', d:'Estimate polling rate in Hz and detect accidental double-clicks.', c:'gaming', u:'gaming/mouse-tester/', k:'mouse polling rate hz double click test hardware', added:'2026-12-11'},
   {n:'Keyboard Ghosting & Rollover Test', d:'See every key you press and the most keys that register at once.', c:'gaming', u:'gaming/keyboard-test/', k:'keyboard test ghosting rollover key tester nkro', added:'2026-12-11'},
 
+  {n:'BGMI & Free Fire Sensitivity Generator', d:'Starting camera, ADS and gyroscope values for your phone and play style.', c:'gaming', u:'gaming/bgmi-freefire-sensitivity/', k:'bgmi free fire sensitivity gyroscope gyro settings mobile pubg battlegrounds', added:'2026-12-11', pop:1},
+  {n:'Stylish Gaming Name Generator', d:'25+ fancy nicknames and clan tags with character count and one-click copy.', c:'gaming', u:'gaming/gaming-name-generator/', k:'gaming name nickname generator clan tag stylish font unicode bgmi free fire discord', added:'2026-12-11', pop:1},
+  {n:'Browser Aim Trainer', d:'Gridshot and Tracking modes with accuracy, score and a saved high score.', c:'gaming', u:'gaming/aim-trainer/', k:'aim trainer gridshot tracking flick practice mouse', added:'2026-12-11'},
+  {n:'Tier List Maker', d:'Drag and drop your own images or text into S to F rows and export a PNG.', c:'gaming', u:'gaming/tier-list-maker/', k:'tier list maker ranking drag drop png export', added:'2026-12-11'},
+
   // Create & Learn
   {n:'Website Builder', d:'Start a site from a ready-made template.', c:'create', u:'website-builder.html', k:'template html', added:'2026-09-27'},
   {n:'Website Templates', d:'Free multi-page templates to download.', c:'create', u:'templates.html', k:'download zip', added:'2026-09-27'},

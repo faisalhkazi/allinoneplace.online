@@ -75,13 +75,13 @@ var dur=10,state='idle',clicks=0,t0=0,tim=null,lock=0,pb=GM.get(KEY,{});
 function rank(c){return c<4?'Beginner':c<6?'Casual':c<8?'Skilled':c<10?'Fast':c<12?'Elite':'Extreme'}
 function showBest(){$('sBest').textContent=pb[dur]?GM.fmt(pb[dur],2):'-'}
 function reset(){
-  clearInterval(tim);state='idle';clicks=0;$('sCps').textContent='0.0';$('sClicks').textContent='0';$('sTime').textContent=GM.fmt(dur,1);
+  clearInterval(tim);state='idle';clicks=0;$('sCps').textContent='0.0';$('sClicks').textContent='0';$('sTime').textContent=dur.toFixed(1);
   $('result').innerHTML='';txt.textContent='Click here to start';zone.className='gm-click';showBest();
 }
 function tick(){
   var el=(performance.now()-t0)/1000;
   if(el>=dur){finish();return}
-  $('sTime').textContent=GM.fmt(dur-el,1);
+  $('sTime').textContent=(dur-el).toFixed(1);
   $('sCps').textContent=el>0.15?GM.fmt(clicks/el,1):'0.0';
 }
 function finish(){

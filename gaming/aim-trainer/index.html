@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Browser Aim Trainer: Gridshot and Tracking | Free Tool Hubs</title>
+<meta name="description" content="Free browser aim trainer with Gridshot and Tracking modes. 30 and 60 second runs, live accuracy and score, targets per second and a high score saved on your device.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/aim-trainer/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Browser Aim Trainer: Gridshot and Tracking | Free Tool Hubs">
+<meta property="og:description" content="Free browser aim trainer with Gridshot and Tracking modes. 30 and 60 second runs, live accuracy and score, targets per second and a high score saved on your device.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/aim-trainer/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Browser Aim Trainer: Gridshot and Tracking", "url": "https://freetoolhubs.in/gaming/aim-trainer/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "In Gridshot you earn 100 points for each target you hit, and accuracy is hits divided by all clicks. In Tracking you earn points for the time your cursor stays on the target, and accuracy is the share of time you stayed on it."}}, {"@type": "Question", "name": "Does this match my game's sensitivity?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your system pointer speed sets how the mouse feels in the browser. It is good practice for control and speed, but it does not copy any game's sensitivity."}}, {"@type": "Question", "name": "Can I play on a phone or tablet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with touch, but a mouse is the better way to train aim for PC shooters."}}, {"@type": "Question", "name": "Where is my high score stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only on this device in your browser, one best score per mode and length. Clearing browser data removes it."}}, {"@type": "Question", "name": "Why is there space around the play area?", "acceptedAnswer": {"@type": "Answer", "text": "The play area has generous margins so fast clicking never lands on anything else on the page."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"Browser Aim Trainer: Gridshot and Tracking","item":"https://freetoolhubs.in/gaming/aim-trainer/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-aim-trainer">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">Browser Aim Trainer: Gridshot and Tracking</li></ol>
+<h1>Browser Aim Trainer: Gridshot and Tracking</h1>
+<p>Warm up your aim in your browser. Gridshot shows three targets at once, and you click each one as fast and accurately as you can. Tracking gives you a moving target to follow with your cursor. Pick 30 or 60 seconds, and your best score for each mode is saved on this device.</p>
+<p class="gm-note">Best on a desktop or laptop with a mouse. It also works on touch screens, but the measurements are most useful with the hardware you play on.</p>
+<div class="tt-card gm-tool">
+  <div class="tt-btns" style="margin-top:0">
+    <div class="tt-seg" id="modes" role="group" aria-label="Mode"><button type="button" data-m="grid" class="on" aria-pressed="true">Gridshot</button><button type="button" data-m="track" aria-pressed="false">Tracking</button></div>
+    <div class="tt-seg" id="lens" role="group" aria-label="Length"><button type="button" data-s="30" class="on" aria-pressed="true">30 seconds</button><button type="button" data-s="60" aria-pressed="false">60 seconds</button></div>
+  </div>
+  <div class="gm-stats" aria-live="off">
+    <div><b id="aScore">0</b><span>Score</span></div>
+    <div><b id="aAcc">-</b><span>Accuracy</span></div>
+    <div><b id="aTps">-</b><span id="aTpsL">Targets per second</span></div>
+    <div><b id="aTime">30.0</b><span>Seconds left</span></div>
+  </div>
+  <div class="gm-zone gm-zone-wide">
+    <canvas id="cv" class="gm-canvas gm-aim" width="800" height="500" role="img" aria-label="Aim trainer play area"></canvas>
+  </div>
+  <div class="tt-btns"><button type="button" class="tt-btn pri" id="start">Start</button><button type="button" class="tt-btn" id="stop">Stop</button><span class="tt-note" id="best"></span></div>
+  <div id="result" class="gm-result" aria-live="polite"></div>
+</div>
+
+<h2>How to use it</h2>
+<ol><li>Choose a mode (Gridshot or Tracking) and a length (30 or 60 seconds).</li><li>Press Start. In Gridshot, click each target. In Tracking, keep your cursor on the moving target.</li><li>Watch your score, accuracy and targets per second while you play.</li><li>When time runs out you see your results. Beat your saved high score and repeat.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>How is the score calculated?</summary><p>In Gridshot you earn 100 points for each target you hit, and accuracy is hits divided by all clicks. In Tracking you earn points for the time your cursor stays on the target, and accuracy is the share of time you stayed on it.</p></details><details><summary>Does this match my game&#x27;s sensitivity?</summary><p>No. Your system pointer speed sets how the mouse feels in the browser. It is good practice for control and speed, but it does not copy any game&#x27;s sensitivity.</p></details><details><summary>Can I play on a phone or tablet?</summary><p>Yes, with touch, but a mouse is the better way to train aim for PC shooters.</p></details><details><summary>Where is my high score stored?</summary><p>Only on this device in your browser, one best score per mode and length. Clearing browser data removes it.</p></details><details><summary>Why is there space around the play area?</summary><p>The play area has generous margins so fast clicking never lands on anything else on the page.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/sensitivity-converter/"><b>FPS Sensitivity Converter &amp; eDPI Calculator</b><span>Convert mouse sensitivity between Valorant, CS2, Apex, Fortnite, Marvel Rivals and Warzone. See eDPI and cm/360.</span></a><a class="gm-rel" href="/gaming/crosshair-generator/"><b>Valorant &amp; CS2 Crosshair Generator</b><span>Design a crosshair with a live preview, then copy the Valorant settings list or the CS2 console commands.</span></a><a class="gm-rel" href="/gaming/cps-test/"><b>CPS Test: Click Speed Test</b><span>Measure clicks per second in 1, 5, 10 or 60 second tests. Keeps your personal best on this device.</span></a><a class="gm-rel" href="/gaming/reaction-time-test/"><b>Reaction Time Test</b><span>Click when the box turns green. Five rounds, average in milliseconds, and false-start detection.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+var KEY='gm-aim-v1',W=800,H=500;
+var cv=$('cv'),cx=cv.getContext('2d');
+var mode='grid',dur=30,run=false,t0=0,raf=0;
+var targets=[],hits=0,misses=0,onT=0,lastT=0,mx=-1,my=-1,tgt=null;
+var hs=GM.get(KEY,{});
+function R(){return mode==='grid'?26:34}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function free(x,y){return targets.every(function(t){var dx=t.x-x,dy=t.y-y;return dx*dx+dy*dy>(R()*2.6)*(R()*2.6)})}
+function spawn(){
+  var r=R(),x,y,n=0;
+  do{x=rnd(r+10,W-r-10);y=rnd(r+10,H-r-10);n++}while(!free(x,y)&&n<60);
+  targets.push({x:x,y:y});
+}
+GM.aimState=function(){return {targets:targets,run:run,hits:hits,misses:misses,mode:mode,tgt:tgt,onT:onT}};
+function best(){var k=mode+dur;return hs[k]||0}
+function showBest(){$('best').textContent=best()?'Your best for this mode and length: '+best():''}
+function label(){$('aTpsL').textContent=mode==='grid'?'Targets per second':'Time on target (s)'}
+function setup(){
+  label();$('aScore').textContent='0';$('aAcc').textContent='-';$('aTps').textContent='-';$('aTime').textContent=dur.toFixed(1);showBest();
+}
+function draw(){
+  cx.fillStyle='#0d1626';cx.fillRect(0,0,W,H);
+  cx.strokeStyle='rgba(255,255,255,.06)';cx.lineWidth=1;
+  for(var i=0;i<=W;i+=50){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,H);cx.stroke()}
+  for(var j=0;j<=H;j+=50){cx.beginPath();cx.moveTo(0,j);cx.lineTo(W,j);cx.stroke()}
+  if(!run){cx.fillStyle='rgba(255,255,255,.75)';cx.font='600 24px system-ui,sans-serif';cx.textAlign='center';cx.fillText('Press Start',W/2,H/2);return}
+  var r=R();
+  if(mode==='grid'){targets.forEach(function(t){cx.fillStyle='#22d3ee';cx.beginPath();cx.arc(t.x,t.y,r,0,7);cx.fill();cx.fillStyle='#0d1626';cx.beginPath();cx.arc(t.x,t.y,r*.55,0,7);cx.fill();cx.fillStyle='#22d3ee';cx.beginPath();cx.arc(t.x,t.y,r*.22,0,7);cx.fill()})}
+  else if(tgt){var on=dist(mx,my,tgt.x,tgt.y)<=r;cx.fillStyle=on?'#4ade80':'#f472b6';cx.beginPath();cx.arc(tgt.x,tgt.y,r,0,7);cx.fill()}
+  if(mx>=0){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(mx-9,my);cx.lineTo(mx+9,my);cx.moveTo(mx,my-9);cx.lineTo(mx,my+9);cx.stroke()}
+}
+function dist(a,b,c,d){return Math.hypot(a-c,b-d)}
+function pos(e){var b=cv.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
+function stats(el){
+  if(mode==='grid'){
+    $('aScore').textContent=hits*100;var tot=hits+misses;$('aAcc').textContent=tot?Math.round(hits/tot*100)+'%':'-';$('aTps').textContent=el>0.3?GM.fmt(hits/el,2):'-';
+  }else{
+    $('aScore').textContent=Math.round(onT*100);$('aAcc').textContent=el>0.3?Math.round(onT/el*100)+'%':'-';$('aTps').textContent=GM.fmt(onT,1);
+  }
+}
+function loop(now){
+  if(!run)return;
+  var el=(now-t0)/1000;
+  if(el>=dur){finish(el);return}
+  if(mode==='track'){
+    var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+    tgt.x+=tgt.vx*dt;tgt.y+=tgt.vy*dt;var r=R();
+    if(tgt.x<r||tgt.x>W-r){tgt.vx*=-1;tgt.x=Math.max(r,Math.min(W-r,tgt.x))}
+    if(tgt.y<r||tgt.y>H-r){tgt.vy*=-1;tgt.y=Math.max(r,Math.min(H-r,tgt.y))}
+    tgt.turn-=dt;if(tgt.turn<=0){var a=rnd(0,6.283),sp=rnd(130,230);tgt.vx=Math.cos(a)*sp;tgt.vy=Math.sin(a)*sp;tgt.turn=rnd(0.6,1.6)}
+    if(mx>=0&&dist(mx,my,tgt.x,tgt.y)<=r)onT+=dt;
+  }
+  $('aTime').textContent=(dur-el).toFixed(1);stats(el);draw();raf=requestAnimationFrame(loop);
+}
+function start(){
+  cancelAnimationFrame(raf);run=true;hits=0;misses=0;onT=0;targets=[];tgt=null;$('result').innerHTML='';
+  if(mode==='grid'){spawn();spawn();spawn()}else{tgt={x:W/2,y:H/2,vx:150,vy:90,turn:1}}
+  t0=performance.now();lastT=t0;raf=requestAnimationFrame(loop);
+}
+function finish(el){
+  run=false;cancelAnimationFrame(raf);el=dur;stats(el);$('aTime').textContent='0.0';draw();
+  var score=mode==='grid'?hits*100:Math.round(onT*100),k=mode+dur,msg;
+  if(mode==='grid'){var tot=hits+misses;msg='<strong>Score '+score+'</strong> &middot; '+hits+' hits &middot; accuracy '+(tot?Math.round(hits/tot*100):0)+'% &middot; '+GM.fmt(hits/dur,2)+' targets per second'}
+  else msg='<strong>Score '+score+'</strong> &middot; '+GM.fmt(onT,1)+' of '+dur+' seconds on target ('+Math.round(onT/dur*100)+'%)';
+  if(score>0&&score>(hs[k]||0)){hs[k]=score;GM.set(KEY,hs);msg+='<br><span class="tt-ok">New high score saved on this device.</span>'}
+  $('result').innerHTML=msg;showBest();
+}
+cv.addEventListener('pointermove',function(e){var p=pos(e);mx=p[0];my=p[1];if(!run)draw()});
+cv.addEventListener('pointerleave',function(){mx=-1;my=-1});
+cv.addEventListener('pointerdown',function(e){
+  if(e.button!==0)return;e.preventDefault();var p=pos(e);mx=p[0];my=p[1];
+  if(!run||mode!=='grid')return;
+  for(var i=0;i<targets.length;i++){if(dist(p[0],p[1],targets[i].x,targets[i].y)<=R()){hits++;targets.splice(i,1);spawn();return}}
+  misses++;
+});
+cv.addEventListener('contextmenu',function(e){e.preventDefault()});
+function pick(group,attr,cb){document.querySelectorAll('#'+group+' button').forEach(function(b){b.addEventListener('click',function(){
+  if(run)return;cb(b.getAttribute(attr));document.querySelectorAll('#'+group+' button').forEach(function(x){var on=x===b;x.className=on?'on':'';x.setAttribute('aria-pressed',String(on))});setup();draw()})})}
+pick('modes','data-m',function(v){mode=v});pick('lens','data-s',function(v){dur=+v});
+$('start').addEventListener('click',start);
+$('stop').addEventListener('click',function(){if(run){run=false;cancelAnimationFrame(raf);$('result').textContent='Stopped. Your score for this run is not saved.';draw()}});
+setup();draw();
+
+});</script>
+</body>
+</html>

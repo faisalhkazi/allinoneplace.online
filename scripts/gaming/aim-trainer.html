@@ -1,0 +1,100 @@
+<div class="tt-card gm-tool">
+  <div class="tt-btns" style="margin-top:0">
+    <div class="tt-seg" id="modes" role="group" aria-label="Mode"><button type="button" data-m="grid" class="on" aria-pressed="true">Gridshot</button><button type="button" data-m="track" aria-pressed="false">Tracking</button></div>
+    <div class="tt-seg" id="lens" role="group" aria-label="Length"><button type="button" data-s="30" class="on" aria-pressed="true">30 seconds</button><button type="button" data-s="60" aria-pressed="false">60 seconds</button></div>
+  </div>
+  <div class="gm-stats" aria-live="off">
+    <div><b id="aScore">0</b><span>Score</span></div>
+    <div><b id="aAcc">-</b><span>Accuracy</span></div>
+    <div><b id="aTps">-</b><span id="aTpsL">Targets per second</span></div>
+    <div><b id="aTime">30.0</b><span>Seconds left</span></div>
+  </div>
+  <div class="gm-zone gm-zone-wide">
+    <canvas id="cv" class="gm-canvas gm-aim" width="800" height="500" role="img" aria-label="Aim trainer play area"></canvas>
+  </div>
+  <div class="tt-btns"><button type="button" class="tt-btn pri" id="start">Start</button><button type="button" class="tt-btn" id="stop">Stop</button><span class="tt-note" id="best"></span></div>
+  <div id="result" class="gm-result" aria-live="polite"></div>
+</div>
+<!--SCRIPT-->
+var KEY='gm-aim-v1',W=800,H=500;
+var cv=$('cv'),cx=cv.getContext('2d');
+var mode='grid',dur=30,run=false,t0=0,raf=0;
+var targets=[],hits=0,misses=0,onT=0,lastT=0,mx=-1,my=-1,tgt=null;
+var hs=GM.get(KEY,{});
+function R(){return mode==='grid'?26:34}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function free(x,y){return targets.every(function(t){var dx=t.x-x,dy=t.y-y;return dx*dx+dy*dy>(R()*2.6)*(R()*2.6)})}
+function spawn(){
+  var r=R(),x,y,n=0;
+  do{x=rnd(r+10,W-r-10);y=rnd(r+10,H-r-10);n++}while(!free(x,y)&&n<60);
+  targets.push({x:x,y:y});
+}
+GM.aimState=function(){return {targets:targets,run:run,hits:hits,misses:misses,mode:mode,tgt:tgt,onT:onT}};
+function best(){var k=mode+dur;return hs[k]||0}
+function showBest(){$('best').textContent=best()?'Your best for this mode and length: '+best():''}
+function label(){$('aTpsL').textContent=mode==='grid'?'Targets per second':'Time on target (s)'}
+function setup(){
+  label();$('aScore').textContent='0';$('aAcc').textContent='-';$('aTps').textContent='-';$('aTime').textContent=dur.toFixed(1);showBest();
+}
+function draw(){
+  cx.fillStyle='#0d1626';cx.fillRect(0,0,W,H);
+  cx.strokeStyle='rgba(255,255,255,.06)';cx.lineWidth=1;
+  for(var i=0;i<=W;i+=50){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,H);cx.stroke()}
+  for(var j=0;j<=H;j+=50){cx.beginPath();cx.moveTo(0,j);cx.lineTo(W,j);cx.stroke()}
+  if(!run){cx.fillStyle='rgba(255,255,255,.75)';cx.font='600 24px system-ui,sans-serif';cx.textAlign='center';cx.fillText('Press Start',W/2,H/2);return}
+  var r=R();
+  if(mode==='grid'){targets.forEach(function(t){cx.fillStyle='#22d3ee';cx.beginPath();cx.arc(t.x,t.y,r,0,7);cx.fill();cx.fillStyle='#0d1626';cx.beginPath();cx.arc(t.x,t.y,r*.55,0,7);cx.fill();cx.fillStyle='#22d3ee';cx.beginPath();cx.arc(t.x,t.y,r*.22,0,7);cx.fill()})}
+  else if(tgt){var on=dist(mx,my,tgt.x,tgt.y)<=r;cx.fillStyle=on?'#4ade80':'#f472b6';cx.beginPath();cx.arc(tgt.x,tgt.y,r,0,7);cx.fill()}
+  if(mx>=0){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(mx-9,my);cx.lineTo(mx+9,my);cx.moveTo(mx,my-9);cx.lineTo(mx,my+9);cx.stroke()}
+}
+function dist(a,b,c,d){return Math.hypot(a-c,b-d)}
+function pos(e){var b=cv.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
+function stats(el){
+  if(mode==='grid'){
+    $('aScore').textContent=hits*100;var tot=hits+misses;$('aAcc').textContent=tot?Math.round(hits/tot*100)+'%':'-';$('aTps').textContent=el>0.3?GM.fmt(hits/el,2):'-';
+  }else{
+    $('aScore').textContent=Math.round(onT*100);$('aAcc').textContent=el>0.3?Math.round(onT/el*100)+'%':'-';$('aTps').textContent=GM.fmt(onT,1);
+  }
+}
+function loop(now){
+  if(!run)return;
+  var el=(now-t0)/1000;
+  if(el>=dur){finish(el);return}
+  if(mode==='track'){
+    var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+    tgt.x+=tgt.vx*dt;tgt.y+=tgt.vy*dt;var r=R();
+    if(tgt.x<r||tgt.x>W-r){tgt.vx*=-1;tgt.x=Math.max(r,Math.min(W-r,tgt.x))}
+    if(tgt.y<r||tgt.y>H-r){tgt.vy*=-1;tgt.y=Math.max(r,Math.min(H-r,tgt.y))}
+    tgt.turn-=dt;if(tgt.turn<=0){var a=rnd(0,6.283),sp=rnd(130,230);tgt.vx=Math.cos(a)*sp;tgt.vy=Math.sin(a)*sp;tgt.turn=rnd(0.6,1.6)}
+    if(mx>=0&&dist(mx,my,tgt.x,tgt.y)<=r)onT+=dt;
+  }
+  $('aTime').textContent=(dur-el).toFixed(1);stats(el);draw();raf=requestAnimationFrame(loop);
+}
+function start(){
+  cancelAnimationFrame(raf);run=true;hits=0;misses=0;onT=0;targets=[];tgt=null;$('result').innerHTML='';
+  if(mode==='grid'){spawn();spawn();spawn()}else{tgt={x:W/2,y:H/2,vx:150,vy:90,turn:1}}
+  t0=performance.now();lastT=t0;raf=requestAnimationFrame(loop);
+}
+function finish(el){
+  run=false;cancelAnimationFrame(raf);el=dur;stats(el);$('aTime').textContent='0.0';draw();
+  var score=mode==='grid'?hits*100:Math.round(onT*100),k=mode+dur,msg;
+  if(mode==='grid'){var tot=hits+misses;msg='<strong>Score '+score+'</strong> &middot; '+hits+' hits &middot; accuracy '+(tot?Math.round(hits/tot*100):0)+'% &middot; '+GM.fmt(hits/dur,2)+' targets per second'}
+  else msg='<strong>Score '+score+'</strong> &middot; '+GM.fmt(onT,1)+' of '+dur+' seconds on target ('+Math.round(onT/dur*100)+'%)';
+  if(score>0&&score>(hs[k]||0)){hs[k]=score;GM.set(KEY,hs);msg+='<br><span class="tt-ok">New high score saved on this device.</span>'}
+  $('result').innerHTML=msg;showBest();
+}
+cv.addEventListener('pointermove',function(e){var p=pos(e);mx=p[0];my=p[1];if(!run)draw()});
+cv.addEventListener('pointerleave',function(){mx=-1;my=-1});
+cv.addEventListener('pointerdown',function(e){
+  if(e.button!==0)return;e.preventDefault();var p=pos(e);mx=p[0];my=p[1];
+  if(!run||mode!=='grid')return;
+  for(var i=0;i<targets.length;i++){if(dist(p[0],p[1],targets[i].x,targets[i].y)<=R()){hits++;targets.splice(i,1);spawn();return}}
+  misses++;
+});
+cv.addEventListener('contextmenu',function(e){e.preventDefault()});
+function pick(group,attr,cb){document.querySelectorAll('#'+group+' button').forEach(function(b){b.addEventListener('click',function(){
+  if(run)return;cb(b.getAttribute(attr));document.querySelectorAll('#'+group+' button').forEach(function(x){var on=x===b;x.className=on?'on':'';x.setAttribute('aria-pressed',String(on))});setup();draw()})})}
+pick('modes','data-m',function(v){mode=v});pick('lens','data-s',function(v){dur=+v});
+$('start').addEventListener('click',start);
+$('stop').addEventListener('click',function(){if(run){run=false;cancelAnimationFrame(raf);$('result').textContent='Stopped. Your score for this run is not saved.';draw()}});
+setup();draw();

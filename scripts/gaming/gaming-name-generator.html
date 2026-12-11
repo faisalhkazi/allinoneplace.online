@@ -1,0 +1,65 @@
+<div class="tt-card gm-tool">
+  <div class="tt-grid">
+    <label class="tt-f"><span>Your name or nickname</span><input id="nm" type="text" maxlength="24" value="Shadow" autocomplete="off" spellcheck="false"></label>
+    <label class="tt-f"><span>Clan tag (optional)</span><input id="tag" type="text" maxlength="6" placeholder="e.g. XD" autocomplete="off" spellcheck="false"></label>
+    <label class="tt-f"><span>Show only results up to</span><select id="lim"><option value="0">Any length</option><option value="12">12 characters</option><option value="14">14 characters</option><option value="20">20 characters</option><option value="32">32 characters (Discord)</option></select></label>
+  </div>
+  <div id="cnt" class="tt-note" aria-live="polite"></div>
+  <div id="list" class="gm-names"></div>
+  <p class="gm-note">Some games reject special symbols or show boxes instead of letters. Always test a name in the game. Plain styles such as Bold and Fullwidth are the most likely to work.</p>
+</div>
+<!--SCRIPT-->
+function range(start,n){var a=[];for(var i=0;i<n;i++)a.push(String.fromCodePoint(start+i));return a}
+function mk(upStart,loStart,dgStart,holes){
+  var up=range(upStart,26),lo=range(loStart,26),dg=dgStart?range(dgStart,10):null;
+  if(holes)Object.keys(holes).forEach(function(k){var c=k.charCodeAt(0);if(c>=65&&c<=90)up[c-65]=holes[k];else lo[c-97]=holes[k]});
+  return {up:up,lo:lo,dg:dg};
+}
+var MAPS={
+ 'Bold':mk(0x1D400,0x1D41A,0x1D7CE),
+ 'Italic':mk(0x1D434,0x1D44E,null,{h:'ℎ'}),
+ 'Bold Italic':mk(0x1D468,0x1D482,0x1D7CE),
+ 'Script':mk(0x1D49C,0x1D4B6,null,{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'}),
+ 'Bold Script':mk(0x1D4D0,0x1D4EA,0x1D7CE),
+ 'Fraktur':mk(0x1D504,0x1D51E,null,{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'}),
+ 'Bold Fraktur':mk(0x1D56C,0x1D586,0x1D7CE),
+ 'Double-struck':mk(0x1D538,0x1D552,0x1D7D8,{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}),
+ 'Sans Bold':mk(0x1D5D4,0x1D5EE,0x1D7EC),
+ 'Sans Bold Italic':mk(0x1D63C,0x1D656,0x1D7EC),
+ 'Monospace':mk(0x1D670,0x1D68A,0x1D7F6),
+ 'Fullwidth':mk(0xFF21,0xFF41,0xFF10),
+ 'Circled':(function(){var m=mk(0x24B6,0x24D0,null);m.dg=['⓪'].concat(range(0x2460,9));return m})(),
+ 'Negative Squared':mk(0x1F170,0x1F170,null),
+ 'Small Caps':(function(){var lo='ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ'.split('');return {up:lo,lo:lo,dg:null}})()
+};
+function conv(txt,map){
+  return Array.from(txt).map(function(ch){
+    var c=ch.charCodeAt(0);
+    if(c>=65&&c<=90)return map.up[c-65];
+    if(c>=97&&c<=122)return map.lo[c-97];
+    if(c>=48&&c<=57&&map.dg)return map.dg[c-48];
+    return ch;
+  }).join('');
+}
+GM.styleName=conv;GM.nameMaps=MAPS;
+var DECOS=[['Javanese flourish','꧁{n}꧂'],['Corner brackets','『{n}』'],['Stars','★彡{n}彡★'],['Katakana tsu','ツ {n}'],['Fancy brackets','༺{n}༻'],['Lenticular','【{n}】'],['Dotted stars','·.·★ {n} ★·.·'],['Skulls','☠ {n} ☠'],['Crown','♛ {n} ♛'],['Lightning','⚡ {n} ⚡']];
+var TAGS=[['Square tag','[{t}] {n}'],['Corner tag','「{t}」{n}'],['Dot tag','{t}•{n}'],['Slash tag','{t} / {n}'],['Underscore tag','{n}_{t}']];
+function build(){
+  var n=$('nm').value.trim(),t=$('tag').value.trim(),lim=+$('lim').value,res=[];
+  if(!n){$('list').innerHTML='';$('cnt').textContent='Type a name to see results.';return res}
+  Object.keys(MAPS).forEach(function(k){res.push({label:k,text:conv(n,MAPS[k])})});
+  var bold=conv(n,MAPS['Bold']),sb=conv(n,MAPS['Sans Bold']);
+  DECOS.forEach(function(d,i){res.push({label:d[0],text:d[1].replace('{n}',i%2?sb:bold)})});
+  if(t){TAGS.forEach(function(d){res.push({label:d[0],text:d[1].replace('{t}',t.toUpperCase()).replace('{n}',n)})});
+    res.push({label:'Bold tag',text:'['+conv(t.toUpperCase(),MAPS['Bold'])+'] '+bold})}
+  res.forEach(function(r){r.len=Array.from(r.text).length});
+  var shown=res.filter(function(r){return !lim||r.len<=lim});
+  $('cnt').textContent=shown.length+' results'+(lim&&shown.length<res.length?' (hidden '+(res.length-shown.length)+' longer than '+lim+' characters)':'')+(t?'':'. Add a clan tag above to get tag templates too.');
+  $('list').innerHTML=shown.map(function(r,i){
+    return '<div class="gm-nm"><div class="gm-nm-t"><span class="gm-nm-s" lang="en">'+esc(r.text)+'</span><small>'+esc(r.label)+' &middot; '+r.len+' characters &middot; '+(r.len<=12?'fits Free Fire (12)':'over 12')+', '+(r.len<=14?'fits BGMI (14)':'over 14')+', '+(r.len<=32?'fits Discord (32)':'over 32')+'</small></div><button type="button" class="tt-btn" data-i="'+i+'" aria-label="Copy '+esc(r.label)+'">Copy</button></div>'}).join('');
+  $('list')._rows=shown;
+  return shown;
+}
+$('list').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;GM.copy($('list')._rows[+b.getAttribute('data-i')].text,b)});
+['nm','tag'].forEach(function(i){$(i).addEventListener('input',build)});$('lim').addEventListener('change',build);
+build();

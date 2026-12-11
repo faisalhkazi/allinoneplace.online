@@ -1,0 +1,65 @@
+<div class="tt-card gm-tool">
+  <div class="tt-seg" role="group" aria-label="Game"><button type="button" id="gB" class="on" aria-pressed="true">BGMI</button><button type="button" id="gF" aria-pressed="false">Free Fire</button></div>
+  <div class="tt-grid">
+    <label class="tt-f"><span>Phone screen size</span><select id="scr"><option value="s">Small (under 6.3 inches)</option><option value="m" selected>Standard (6.3 to 6.8 inches)</option><option value="l">Large or tablet (over 6.8 inches)</option></select></label>
+    <label class="tt-f"><span>Phone RAM</span><select id="ram"><option value="lo">4 GB or less</option><option value="mid" selected>6 to 8 GB</option><option value="hi">12 GB or more</option></select></label>
+    <label class="tt-f"><span>Screen refresh rate</span><select id="hz"><option value="60">60 Hz</option><option value="90" selected>90 Hz</option><option value="120">120 Hz</option></select></label>
+    <label class="tt-f"><span>Play style (fingers)</span><select id="fng"><option value="2">2 fingers (thumbs only)</option><option value="3" selected>3 fingers</option><option value="4">4-finger claw</option></select></label>
+    <label class="tt-f"><span>Gyroscope</span><select id="gyro"><option value="off" selected>Off</option><option value="scope">Scope On (only while aiming)</option><option value="always">Always On</option></select></label>
+  </div>
+  <div class="tt-btns"><button type="button" class="tt-btn pri" id="copyAll">Copy All Settings</button></div>
+  <div class="tt-tw"><table class="tt-t" id="tbl"><thead></thead><tbody></tbody></table></div>
+  <h2>Tips for your phone</h2>
+  <ul id="tips"></ul>
+  <p class="gm-note">These values are a starting profile from simple rules of thumb, not official or pro-verified settings. Fine-tune each value by 5 to 10 in the training ground.</p>
+</div>
+<!--SCRIPT-->
+var KEY='gm-mobile-sens-v1';
+var SCOPES_B=[['tpp','TPP no scope'],['fpp','FPP no scope'],['red','Red dot / Holographic'],['x2','2x scope'],['x3','3x scope'],['x4','4x scope'],['x6','6x scope'],['x8','8x scope']];
+var BASE_B={cam:{tpp:105,fpp:100,red:90,x2:72,x3:56,x4:44,x6:32,x8:24},ads:{tpp:90,fpp:88,red:80,x2:62,x3:50,x4:40,x6:30,x8:22},gyro:{tpp:260,fpp:250,red:230,x2:210,x3:190,x4:170,x6:150,x8:130}};
+var SCOPES_F=[['gen','General'],['red','Red dot'],['x2','2x scope'],['x4','4x scope'],['awm','AWM / sniper scope'],['free','Free look']];
+var BASE_F={sens:{gen:82,red:76,x2:68,x4:60,awm:52,free:62},gyro:{gen:60,red:55,x2:48,x4:42,awm:36}};
+var SCR={s:1.12,m:1,l:0.9},FNG={2:1.1,3:1,4:0.93};
+var st=Object.assign({game:'bgmi',scr:'m',ram:'mid',hz:'90',fng:'3',gyro:'off'},GM.get(KEY,{}));
+var out={};
+function clamp(v,max){return Math.max(1,Math.min(max,Math.round(v)))}
+GM.mobileSens=function(s){
+  var k=SCR[s.scr]*FNG[s.fng],gOn=s.gyro!=='off',rows=[];
+  if(s.game==='bgmi'){
+    SCOPES_B.forEach(function(r){var id=r[0],scoped=id!=='tpp'&&id!=='fpp';
+      var cam=clamp(BASE_B.cam[id]*k,300),ads=clamp(BASE_B.ads[id]*k*(gOn?0.9:1),300);
+      var gy=(!gOn||(s.gyro==='scope'&&!scoped))?null:clamp(BASE_B.gyro[id],300);
+      rows.push({name:r[1],a:cam,b:ads,c:gy})});
+  }else{
+    SCOPES_F.forEach(function(r){var id=r[0],hasGyro=BASE_F.gyro[id]!=null,scoped=id!=='gen'&&id!=='free';
+      var v=clamp(BASE_F.sens[id]*k*(gOn&&scoped?0.92:1),100);
+      var gy=(!gOn||!hasGyro||(s.gyro==='scope'&&!scoped))?null:clamp(BASE_F.gyro[id],100);
+      rows.push({name:r[1],a:v,b:null,c:gy})});
+  }
+  return rows;
+};
+function tips(){
+  var t=[];
+  t.push(st.ram==='lo'?'With 4 GB of RAM or less, use Smooth graphics and a lower frame rate setting, and close other apps. A steady frame rate helps your aim more than prettier graphics.':st.ram==='mid'?'With 6 to 8 GB of RAM, a balanced graphics preset with a high frame rate setting is usually the best mix of smoothness and detail.':'With 12 GB of RAM or more, you can use the highest frame rate your game offers without much trouble.');
+  t.push(st.hz==='60'?'On a 60 Hz screen, keep the game at the matching 60 FPS option for smooth, even movement.':'On a '+st.hz+' Hz screen, choose a '+st.hz+' FPS option in the game if it is offered. The sensitivity values stay the same, but camera movement looks smoother.');
+  t.push(st.fng==='2'?'Two-finger play puts camera and fire on your thumbs, so sensitivity is slightly higher. Practise short, controlled swipes.':st.fng==='3'?'Three fingers is a balanced layout. Use your second index finger for fire or a custom button.':'A four-finger claw frees your thumbs for aiming, so these values are a little lower for steadier control.');
+  t.push(st.gyro==='off'?'Gyroscope is off. If you want to try it later, start with Scope On and keep your elbows supported.':st.gyro==='scope'?'Scope On gyro gives you fine adjustments while aiming without changing how you look around. Sit or lean on something steady while you learn.':'Always On gyro moves the camera with every tilt of the phone. Keep your phone angle consistent and lower the gyro values if the camera feels jumpy.');
+  return t;
+}
+function render(){
+  var rows=GM.mobileSens(st),bgmi=st.game==='bgmi';
+  document.querySelector('#tbl thead').innerHTML=bgmi?'<tr><th>Setting</th><th>Camera</th><th>ADS</th><th>Gyroscope</th></tr>':'<tr><th>Setting</th><th>Sensitivity</th><th>Gyroscope</th></tr>';
+  document.querySelector('#tbl tbody').innerHTML=rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+r.a+'</td>'+(bgmi?'<td>'+r.b+'</td>':'')+'<td>'+(r.c==null?'-':r.c)+'</td></tr>'}).join('');
+  $('tips').innerHTML=tips().map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+  $('gB').className=bgmi?'on':'';$('gF').className=bgmi?'':'on';$('gB').setAttribute('aria-pressed',String(bgmi));$('gF').setAttribute('aria-pressed',String(!bgmi));
+  ['scr','ram','hz','fng','gyro'].forEach(function(i){$(i).value=st[i]});
+  var L=[(bgmi?'BGMI':'Free Fire')+' sensitivity starting profile','Screen: '+$('scr').selectedOptions[0].text+' | RAM: '+$('ram').selectedOptions[0].text+' | '+st.hz+' Hz | '+st.fng+' fingers | Gyro: '+$('gyro').selectedOptions[0].text,''];
+  rows.forEach(function(r){L.push(r.name+': '+(bgmi?'Camera '+r.a+', ADS '+r.b:'Sensitivity '+r.a)+(r.c!=null?', Gyro '+r.c:''))});
+  L.push('','Starting values only. Fine-tune in the training ground.');
+  out.text=L.join('\n');GM.set(KEY,st);
+}
+['scr','ram','hz','fng','gyro'].forEach(function(i){$(i).addEventListener('change',function(){st[i]=this.value;render()})});
+$('gB').addEventListener('click',function(){st.game='bgmi';render()});
+$('gF').addEventListener('click',function(){st.game='ff';render()});
+$('copyAll').addEventListener('click',function(){GM.copy(out.text,this)});
+render();

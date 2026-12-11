@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Tier List Maker with Drag and Drop and PNG Export | Free Tool Hubs</title>
+<meta name="description" content="Free tier list maker. Upload your own images or add text, drag items into S, A, B, C, D and F rows, edit labels and colours, and download your tier list as a PNG.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/tier-list-maker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Tier List Maker with Drag and Drop and PNG Export | Free Tool Hubs">
+<meta property="og:description" content="Free tier list maker. Upload your own images or add text, drag items into S, A, B, C, D and F rows, edit labels and colours, and download your tier list as a PNG.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/tier-list-maker/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Drag-and-Drop Tier List Maker", "url": "https://freetoolhubs.in/gaming/tier-list-maker/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my pictures uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pictures are read and shrunk inside your browser and never leave your device."}}, {"@type": "Question", "name": "Is my tier list saved?", "acceptedAnswer": {"@type": "Answer", "text": "Row names and colours are remembered on this device. Pictures are not saved, so download your PNG before you close the page."}}, {"@type": "Question", "name": "Can I use the keyboard instead of dragging?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Focus an item and press the number keys 1 to 9 to move it to that row, or 0 to send it back to the pool."}}, {"@type": "Question", "name": "Why does my exported PNG look different from the page?", "acceptedAnswer": {"@type": "Answer", "text": "The PNG is drawn separately with a fixed layout so that it looks the same everywhere. Row colours, labels and item order match what you built."}}, {"@type": "Question", "name": "Are there limits on pictures?", "acceptedAnswer": {"@type": "Answer", "text": "Large pictures are shrunk to keep the page fast. Very long lists make a tall PNG, but there is no hard limit on the number of items."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"Drag-and-Drop Tier List Maker","item":"https://freetoolhubs.in/gaming/tier-list-maker/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-tier-list-maker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">Drag-and-Drop Tier List Maker</li></ol>
+<h1>Drag-and-Drop Tier List Maker</h1>
+<p>Rank anything: games, characters, weapons, maps or foods. Upload your own pictures or type text items, then drag them into the tier rows. You can rename and recolour the rows, add or remove tiers, and save the finished list as a PNG image to share.</p>
+
+<div class="tt-card gm-tool">
+  <div class="tt-grid">
+    <label class="tt-f"><span>Title (optional, shown on the PNG)</span><input id="ttl" type="text" maxlength="60" placeholder="e.g. My favourite maps"></label>
+    <label class="tt-f"><span>Upload pictures</span><input id="files" type="file" accept="image/*" multiple></label>
+    <label class="tt-f"><span>Or add a text item</span><input id="txt" type="text" maxlength="30" placeholder="Type a name and press Add"></label>
+  </div>
+  <div class="tt-btns">
+    <button type="button" class="tt-btn" id="addTxt">Add text item</button>
+    <button type="button" class="tt-btn" id="addRow">Add row</button>
+    <button type="button" class="tt-btn" id="reset">Reset tier list</button>
+    <button type="button" class="tt-btn pri" id="dl">Download PNG</button>
+  </div>
+  <p class="tt-note" id="msg" aria-live="polite">Drag items into a row. Keyboard: focus an item, then press 1 to 9 to move it to that row, 0 for the pool, or Delete to remove it.</p>
+  <div id="board" class="tl-board"></div>
+  <h2 style="margin-top:22px">Unranked items</h2>
+  <div id="pool" class="tl-zone tl-pool" data-row="" aria-label="Unranked items"></div>
+</div>
+
+<h2>How to use it</h2>
+<ol><li>Add items: upload pictures from your device, or type a name and press Add text item.</li><li>Drag each item from the pool into a tier row. On a touch screen, press and drag with your finger.</li><li>Rename a row, change its colour, add a new row or remove one you do not need.</li><li>Press Download PNG to save the picture. Add a title first if you want one at the top.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>Are my pictures uploaded?</summary><p>No. Pictures are read and shrunk inside your browser and never leave your device.</p></details><details><summary>Is my tier list saved?</summary><p>Row names and colours are remembered on this device. Pictures are not saved, so download your PNG before you close the page.</p></details><details><summary>Can I use the keyboard instead of dragging?</summary><p>Yes. Focus an item and press the number keys 1 to 9 to move it to that row, or 0 to send it back to the pool.</p></details><details><summary>Why does my exported PNG look different from the page?</summary><p>The PNG is drawn separately with a fixed layout so that it looks the same everywhere. Row colours, labels and item order match what you built.</p></details><details><summary>Are there limits on pictures?</summary><p>Large pictures are shrunk to keep the page fast. Very long lists make a tall PNG, but there is no hard limit on the number of items.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/gaming-name-generator/"><b>Stylish Gaming Name &amp; Clan Tag Generator</b><span>Turn your name into 25+ stylish gaming nicknames and clan tags with a character count and one-click copy.</span></a><a class="gm-rel" href="/gaming/sensitivity-converter/"><b>FPS Sensitivity Converter &amp; eDPI Calculator</b><span>Convert mouse sensitivity between Valorant, CS2, Apex, Fortnite, Marvel Rivals and Warzone. See eDPI and cm/360.</span></a><a class="gm-rel" href="/gaming/crosshair-generator/"><b>Valorant &amp; CS2 Crosshair Generator</b><span>Design a crosshair with a live preview, then copy the Valorant settings list or the CS2 console commands.</span></a><a class="gm-rel" href="/gaming/cps-test/"><b>CPS Test: Click Speed Test</b><span>Measure clicks per second in 1, 5, 10 or 60 second tests. Keeps your personal best on this device.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+var KEY='gm-tier-rows-v1';
+var DEFROWS=[['S','#ff7f7f'],['A','#ffbf7f'],['B','#ffdf7f'],['C','#ffff7f'],['D','#bfff7f'],['F','#7fbfff']];
+var rows=GM.get(KEY,null);
+if(!Array.isArray(rows)||!rows.length)rows=DEFROWS.map(function(r,i){return {id:'r'+i,label:r[0],color:r[1]}});
+var items=[],uid=1,nextRow=rows.length+10,drag=null;
+function saveRows(){GM.set(KEY,rows)}
+function lum(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)/255}
+function render(){
+  $('board').innerHTML=rows.map(function(r,i){
+    var tc=lum(r.color)>0.55?'#111':'#fff';
+    return '<div class="tl-row" data-rid="'+r.id+'"><div class="tl-lab" style="background:'+r.color+';color:'+tc+'"><input type="text" class="tl-name" data-rid="'+r.id+'" value="'+esc(r.label)+'" maxlength="14" aria-label="Row '+(i+1)+' label"><div class="tl-ctl"><input type="color" class="tl-col" data-rid="'+r.id+'" value="'+r.color+'" aria-label="Row '+(i+1)+' colour"><button type="button" class="tl-del" data-rid="'+r.id+'" aria-label="Delete row '+esc(r.label)+'">&times;</button></div></div><div class="tl-zone" data-row="'+r.id+'">'+itemsHtml(r.id)+'</div></div>'}).join('');
+  $('pool').innerHTML=itemsHtml('');
+}
+function itemsHtml(rid){
+  return items.filter(function(it){return (it.row||'')===rid}).map(function(it){
+    return '<div class="tl-item" tabindex="0" role="button" data-id="'+it.id+'" aria-label="'+esc(it.kind==='txt'?it.text:it.name)+'. Use number keys to move.">'+(it.kind==='img'?'<img alt="" src="'+it.src+'">':'<span>'+esc(it.text)+'</span>')+'</div>'}).join('');
+}
+function find(id){for(var i=0;i<items.length;i++)if(String(items[i].id)===String(id))return items[i]}
+function moveItem(it,rid,beforeId){
+  items.splice(items.indexOf(it),1);it.row=rid||null;
+  var at=beforeId?items.indexOf(find(beforeId)):-1;
+  if(at>=0)items.splice(at,0,it);else items.push(it);
+}
+GM.tier={items:function(){return items},rows:function(){return rows}};
+/* ---- adding items ---- */
+function addText(){var v=$('txt').value.trim();if(!v)return;items.push({id:uid++,kind:'txt',text:v,row:null});$('txt').value='';render()}
+$('addTxt').addEventListener('click',addText);
+$('txt').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addText()}});
+function thumb(file){return new Promise(function(res){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    var S=200,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d');
+    var m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
+    x.drawImage(img,sx,sy,m,m,0,0,S,S);URL.revokeObjectURL(url);res({src:c.toDataURL('image/png'),name:file.name});
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);res(null)};img.src=url;
+})}
+$('files').addEventListener('change',function(){
+  var list=Array.prototype.slice.call(this.files||[]).filter(function(f){return /^image\//.test(f.type)});
+  var input=this;
+  Promise.all(list.map(thumb)).then(function(r){
+    var ok=r.filter(Boolean);ok.forEach(function(t){items.push({id:uid++,kind:'img',src:t.src,name:t.name,row:null})});
+    $('msg').textContent=ok.length?ok.length+' picture'+(ok.length>1?'s':'')+' added to the pool.'+(ok.length<list.length?' Some files could not be read.':''):'No pictures could be read from that selection.';
+    input.value='';render();
+  });
+});
+/* ---- rows ---- */
+$('addRow').addEventListener('click',function(){var id='r'+(nextRow++);rows.push({id:id,label:'New',color:'#d0d0d0'});saveRows();render()});
+$('reset').addEventListener('click',function(){
+  rows=DEFROWS.map(function(r,i){return {id:'r'+i,label:r[0],color:r[1]}});items.forEach(function(it){it.row=null});saveRows();render()});
+$('board').addEventListener('input',function(e){
+  var t=e.target,rid=t.getAttribute('data-rid');if(!rid)return;
+  var r=rows.filter(function(x){return x.id===rid})[0];if(!r)return;
+  if(t.classList.contains('tl-name')){r.label=t.value;saveRows()}
+  else if(t.classList.contains('tl-col')){r.color=t.value;saveRows();var lab=t.closest('.tl-lab');lab.style.background=r.color;lab.style.color=lum(r.color)>0.55?'#111':'#fff'}
+});
+$('board').addEventListener('click',function(e){
+  var b=e.target.closest('.tl-del');if(!b)return;
+  var rid=b.getAttribute('data-rid');if(rows.length<=1){$('msg').textContent='Keep at least one row.';return}
+  items.forEach(function(it){if(it.row===rid)it.row=null});rows=rows.filter(function(r){return r.id!==rid});saveRows();render()});
+/* ---- drag and drop (pointer events: mouse, pen and touch) ---- */
+function zoneAt(x,y){var el=document.elementFromPoint(x,y);return el?el.closest('.tl-zone'):null}
+function beforeAt(zone,px,py,skipId){
+  var kids=zone.querySelectorAll('.tl-item');
+  for(var i=0;i<kids.length;i++){
+    var k=kids[i];if(k.getAttribute('data-id')===String(skipId))continue;
+    var r=k.getBoundingClientRect();
+    if(py<r.top||(py<=r.bottom&&px<r.left+r.width/2))return k.getAttribute('data-id');
+  }
+  return null;
+}
+document.addEventListener('pointerdown',function(e){
+  if(e.button!==0)return;var el=e.target.closest&&e.target.closest('.tl-item');if(!el)return;
+  drag={id:el.getAttribute('data-id'),el:el,x:e.clientX,y:e.clientY,on:false,ghost:null,pid:e.pointerId};
+});
+document.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.pid)return;
+  if(!drag.on){if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)<6)return;
+    drag.on=true;var g=drag.el.cloneNode(true);g.className='tl-item tl-ghost';g.removeAttribute('tabindex');document.body.appendChild(g);drag.ghost=g;drag.el.style.opacity='.35'}
+  e.preventDefault();
+  drag.ghost.style.left=(e.clientX-42)+'px';drag.ghost.style.top=(e.clientY-42)+'px';
+  document.querySelectorAll('.tl-zone.over').forEach(function(z){z.classList.remove('over')});
+  var z=zoneAt(e.clientX,e.clientY);if(z)z.classList.add('over');
+},{passive:false});
+function endDrag(e,cancel){
+  if(!drag||e.pointerId!==drag.pid)return;var d=drag;drag=null;
+  document.querySelectorAll('.tl-zone.over').forEach(function(z){z.classList.remove('over')});
+  if(!d.on)return;
+  if(d.ghost)d.ghost.remove();d.el.style.opacity='';
+  if(cancel)return;
+  var z=zoneAt(e.clientX,e.clientY);if(!z)return;
+  var it=find(d.id),rid=z.getAttribute('data-row')||'';
+  moveItem(it,rid,beforeAt(z,e.clientX,e.clientY,d.id));render();
+}
+document.addEventListener('pointerup',function(e){endDrag(e,false)});
+document.addEventListener('pointercancel',function(e){endDrag(e,true)});
+/* ---- keyboard ---- */
+document.addEventListener('keydown',function(e){
+  var el=e.target.closest&&e.target.closest('.tl-item');if(!el)return;
+  var it=find(el.getAttribute('data-id'));if(!it)return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();items.splice(items.indexOf(it),1);render();return}
+  if(/^[0-9]$/.test(e.key)){
+    e.preventDefault();var n=+e.key,rid=n===0?'':(rows[n-1]?rows[n-1].id:null);if(rid===null)return;
+    moveItem(it,rid,null);render();var again=document.querySelector('.tl-item[data-id="'+it.id+'"]');if(again)again.focus();
+  }
+});
+/* ---- PNG export ---- */
+function loadImg(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+function wrap(x,text,maxW){
+  var words=String(text).split(/\s+/),lines=[],cur='';
+  words.forEach(function(w){var t=cur?cur+' '+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});
+  if(cur)lines.push(cur);return lines;
+}
+function exportPng(){
+  var S=2,CELL=100,GAP=4,LAB=130,PADV=6,title=$('ttl').value.trim(),WIDTH=1000,per=Math.floor((WIDTH-LAB-GAP)/(CELL+GAP));
+  var head=title?70:0,layout=[],y=head;
+  rows.forEach(function(r){
+    var its=items.filter(function(it){return it.row===r.id}),lines=Math.max(1,Math.ceil(its.length/per)),h=lines*(CELL+GAP)+PADV*2-GAP;
+    layout.push({r:r,its:its,y:y,h:Math.max(h,CELL+PADV*2)});y+=Math.max(h,CELL+PADV*2);
+  });
+  var H=y;
+  var imgs={};return Promise.all(items.filter(function(it){return it.kind==='img'&&it.row}).map(function(it){return loadImg(it.src).then(function(i){imgs[it.id]=i})})).then(function(){
+    var c=document.createElement('canvas');c.width=WIDTH*S;c.height=H*S;var x=c.getContext('2d');x.scale(S,S);
+    x.fillStyle='#1b1b1b';x.fillRect(0,0,WIDTH,H);x.textAlign='center';x.textBaseline='middle';
+    if(title){x.fillStyle='#fff';x.font='700 32px system-ui,Segoe UI,Arial,sans-serif';x.fillText(title,WIDTH/2,head/2)}
+    layout.forEach(function(L){
+      x.fillStyle=L.r.color;x.fillRect(0,L.y,LAB,L.h);
+      x.fillStyle=lum(L.r.color)>0.55?'#111':'#fff';x.font='700 24px system-ui,Segoe UI,Arial,sans-serif';
+      var ls=wrap(x,L.r.label||'',LAB-16),lh=28,top=L.y+L.h/2-(ls.length-1)*lh/2;
+      ls.forEach(function(t,i){x.fillText(t,LAB/2,top+i*lh)});
+      x.fillStyle='#262626';x.fillRect(LAB,L.y,WIDTH-LAB,L.h);
+      L.its.forEach(function(it,i){
+        var cx0=LAB+GAP+(i%per)*(CELL+GAP),cy0=L.y+PADV+Math.floor(i/per)*(CELL+GAP);
+        if(it.kind==='img'&&imgs[it.id])x.drawImage(imgs[it.id],cx0,cy0,CELL,CELL);
+        else{x.fillStyle='#3a3a3a';x.fillRect(cx0,cy0,CELL,CELL);x.fillStyle='#fff';x.font='600 15px system-ui,Segoe UI,Arial,sans-serif';
+          var tl=wrap(x,it.text||'',CELL-10).slice(0,5),t0=cy0+CELL/2-(tl.length-1)*9;tl.forEach(function(t,j){x.fillText(t,cx0+CELL/2,t0+j*18)})}
+      });
+      x.fillStyle='#0f0f0f';x.fillRect(0,L.y+L.h-1,WIDTH,1);
+    });
+    return new Promise(function(res){c.toBlob(res,'image/png')});
+  });
+}
+$('dl').addEventListener('click',function(){
+  var btn=this;btn.disabled=true;
+  exportPng().then(function(blob){
+    btn.disabled=false;if(!blob){$('msg').textContent='Could not create the image. Try with fewer items.';return}
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tier-list.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    $('msg').textContent='Downloaded tier-list.png';
+  }).catch(function(){btn.disabled=false;$('msg').textContent='Could not create the image.'});
+});
+render();
+
+});</script>
+</body>
+</html>

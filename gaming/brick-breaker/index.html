@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brick Breaker: Free Paddle and Ball Arcade Game | Free Tool Hubs</title>
+<meta name="description" content="Play Brick Breaker free in your browser. Bounce the ball off your paddle, break bricks across five levels and catch wide paddle, multi-ball and slow ball power-ups. Mouse, touch and keyboard.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/brick-breaker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brick Breaker: Free Paddle and Ball Arcade Game | Free Tool Hubs">
+<meta property="og:description" content="Play Brick Breaker free in your browser. Bounce the ball off your paddle, break bricks across five levels and catch wide paddle, multi-ball and slow ball power-ups. Mouse, touch and keyboard.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/brick-breaker/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script><script src="/gmgame.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Brick Breaker", "url": "https://freetoolhubs.in/gaming/brick-breaker/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do the power-ups do?", "acceptedAnswer": {"@type": "Answer", "text": "W makes the paddle wider for 15 seconds, M splits each ball into three, and S slows the ball for 10 seconds."}}, {"@type": "Question", "name": "Are my levels saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When you clear a level the next one is unlocked, and you can start from any unlocked level using the selector. Your best score is saved too. Both stay in your browser on this device."}}, {"@type": "Question", "name": "Why can some bricks not be broken?", "acceptedAnswer": {"@type": "Answer", "text": "The grey bricks are solid walls that make the later levels more interesting. You clear a level by breaking all the other bricks."}}, {"@type": "Question", "name": "How do I control it on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Drag a finger left and right on the board to move the paddle and tap to launch. The on-screen buttons also work."}}, {"@type": "Question", "name": "What happens when the ball drops?", "acceptedAnswer": {"@type": "Answer", "text": "You lose a life and the ball restarts on the paddle. After three lives the game is over."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"Brick Breaker","item":"https://freetoolhubs.in/gaming/brick-breaker/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-brick-breaker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">Brick Breaker</li></ol>
+<h1>Brick Breaker</h1>
+<p>Move the paddle to keep the ball in play and break every brick to clear the level. Some bricks take several hits, grey bricks cannot be broken, and some bricks drop power-ups you catch with the paddle. You can steer with the mouse, a finger, or the keyboard, and levels you have cleared stay unlocked on this device.</p>
+
+<div class="tt-card gm-tool">
+  <div id="gbar"></div>
+  <div class="tt-btns"><label class="tt-chk" style="margin:0">Start at level <select id="lvl" aria-label="Start level"></select></label></div>
+  <div class="gm-stats">
+    <div><b id="sScore">0</b><span>Score</span></div>
+    <div><b id="sBest">0</b><span>Best</span></div>
+    <div><b id="sLives">3</b><span>Lives</span></div>
+    <div><b id="sLevel">1</b><span>Level</span></div>
+  </div>
+  <div id="stage" class="gm-stage">
+    <canvas id="cv" class="gm-game" aria-label="Brick Breaker game"></canvas>
+    <div id="pad"></div>
+  </div>
+  <p class="tt-note" id="live" aria-live="polite">Press Start, then move the paddle and launch the ball.</p>
+</div>
+
+<h2>Controls</h2>
+<table class="gm-keys"><tbody>
+<tr><th>Move paddle</th><td>Mouse, drag a finger on the board, or <kbd>&larr;</kbd> <kbd>&rarr;</kbd> / <kbd>A</kbd> <kbd>D</kbd></td></tr>
+<tr><th>Launch ball</th><td><kbd>Space</kbd>, click or tap the board</td></tr>
+<tr><th>Pause</th><td><kbd>P</kbd> or the Pause button</td></tr>
+</tbody></table>
+<h2>Power-ups</h2>
+<table class="gm-keys"><tbody>
+<tr><th>W (green)</th><td>Wide paddle for 15 seconds</td></tr>
+<tr><th>M (orange)</th><td>Multi-ball: splits every ball into three</td></tr>
+<tr><th>S (blue)</th><td>Slow ball for 10 seconds</td></tr>
+</tbody></table>
+
+<h2>How to play</h2>
+<ol><li>Press Start, then click, tap or press Space to launch the ball.</li><li>Move the paddle with the mouse, by dragging a finger on the board, or with the arrow keys or A and D.</li><li>Hit the ball with different parts of the paddle to change its angle. Break all coloured bricks to clear the level. Grey bricks are solid.</li><li>Catch falling power-ups: W for a wide paddle, M for multi-ball and S for a slow ball. You have three lives.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>What do the power-ups do?</summary><p>W makes the paddle wider for 15 seconds, M splits each ball into three, and S slows the ball for 10 seconds.</p></details><details><summary>Are my levels saved?</summary><p>Yes. When you clear a level the next one is unlocked, and you can start from any unlocked level using the selector. Your best score is saved too. Both stay in your browser on this device.</p></details><details><summary>Why can some bricks not be broken?</summary><p>The grey bricks are solid walls that make the later levels more interesting. You clear a level by breaking all the other bricks.</p></details><details><summary>How do I control it on a phone?</summary><p>Drag a finger left and right on the board to move the paddle and tap to launch. The on-screen buttons also work.</p></details><details><summary>What happens when the ball drops?</summary><p>You lose a life and the ball restarts on the paddle. After three lives the game is over.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/snake/"><b>Classic Snake</b><span>Play the classic snake game in your browser with Slow, Normal and Fast speeds and an optional wrap-around mode.</span></a><a class="gm-rel" href="/gaming/2048/"><b>2048</b><span>Slide and merge numbered tiles to reach 2048, with smooth animations, best score and a one-step undo.</span></a><a class="gm-rel" href="/gaming/endless-runner/"><b>Endless Runner</b><span>Jump cactuses and duck birds in a fast runner that speeds up and shifts from day to night as you go.</span></a><a class="gm-rel" href="/gaming/block-stacker/"><b>Block Stacker</b><span>A falling-block puzzle with ghost piece, next piece, hold slot, combos and rising speed.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+var W=640,H=480,KEY='bricks',PH=12,PY=H-34,BR=7,COLS=10,BW=56,BH=20,BG=4,OX=(W-(COLS*(BW+BG)-BG))/2,OY=54;
+var cv=$('cv'),x=GG.canvas(cv,W,H);
+var state='idle',raf=0,last=0,score,lives,level,balls,bricks,drops,pad,effects,serve,keysL=false,keysR=false,particles=[];
+var bar=GG.bar('gbar',{stage:'stage',onStart:start,onPause:togglePause,onRestart:start});
+var unlocked=GM.get('gm-bricks-unlocked-v1',1);
+var LEVELS=[
+ ['0000000000','1111111111','1111111111','1111111111','0000000000'],
+ ['2222222222','1111111111','1010101010','0101010101','1111111111'],
+ ['1100000011','2210000122','3321001233','2210000122','1100000011','0001111000'],
+ ['3333333333','2222222222','1313131313','3131313131','2222222222','1111111111'],
+ ['3030303030','0202020202','3030303030','1111111111','4444444444','1111111111','0000000000']
+];
+var HP={'1':1,'2':2,'3':3,'4':99};
+var COL={'1':'#3b82f6','2':'#22c55e','3':'#f97316','4':'#64748b'};
+function pw(){return effects.wide>0?130:84}
+function buildLevel(n){
+  var L=LEVELS[(n-1)%LEVELS.length],b=[];
+  L.forEach(function(row,r){row.split('').forEach(function(ch,c){if(ch!=='0')b.push({x:OX+c*(BW+BG),y:OY+r*(BH+BG),t:ch,hp:HP[ch]})})});
+  return b;
+}
+function baseSpeed(){return 270+Math.min(6,level-1)*22}
+function resetBall(){balls=[{x:pad.x,y:PY-BR-1,vx:0,vy:0,stuck:true}];serve=true}
+function start(){
+  score=0;lives=3;level=Math.max(1,Math.min(unlocked,parseInt($('lvl').value,10)||1));
+  loadLevel(level);state='run';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);ui();cv.focus();
+}
+function loadLevel(n){
+  level=n;bricks=buildLevel(n);drops=[];particles=[];effects={wide:0,slow:0};pad={x:W/2};resetBall();
+  $('live').textContent='Level '+n+'. Press Space or tap the board to launch.';
+}
+function fillLvl(){var sel=$('lvl'),cur=sel.value||'1',h='';for(var i=1;i<=unlocked;i++)h+='<option value="'+i+'">'+i+'</option>';sel.innerHTML=h;sel.value=Math.min(parseInt(cur,10)||1,unlocked)}
+function ui(){$('sScore').textContent=score||0;$('sBest').textContent=GG.best(KEY);$('sLives').textContent=lives==null?3:lives;$('sLevel').textContent=level||1;bar.setState(state)}
+function togglePause(){if(state==='run'){state='pause';ui();draw()}else if(state==='pause'){state='run';last=performance.now();raf=requestAnimationFrame(loop);ui()}}
+function launch(){
+  if(state==='idle'||state==='over'){start();return}
+  if(state!=='run'||!serve)return;
+  var s=baseSpeed(),a=(Math.random()*0.5-0.25);
+  balls.forEach(function(b){if(b.stuck){b.stuck=false;b.vx=Math.sin(a)*s;b.vy=-Math.cos(a)*s}});serve=false;GG.sfx('jump');
+}
+function speedMul(){return effects.slow>0?0.65:1}
+function spawnDrop(b){
+  if(Math.random()>0.2)return;var k=['wide','multi','slow'][Math.floor(Math.random()*3)];
+  drops.push({x:b.x+BW/2,y:b.y+BH/2,k:k});
+}
+function burst(px,py,col){for(var i=0;i<7;i++)particles.push({x:px,y:py,vx:GG.rnd(-90,90),vy:GG.rnd(-120,40),l:0.5,col:col})}
+function hitBrick(b){
+  b.hp--;if(b.t==='4'){b.hp=99;GG.tone(260,0.05,'square',0.04);return}
+  if(b.hp<=0){score+=10*HP[b.t];burst(b.x+BW/2,b.y+BH/2,COL[b.t]);spawnDrop(b);bricks.splice(bricks.indexOf(b),1);GG.sfx('coin')}else{score+=5;GG.tone(440,0.05,'square',0.04)}
+  GG.setBest(KEY,score);
+}
+function step(dt){
+  var sp=0;if(keysL)sp-=1;if(keysR)sp+=1;pad.x=Math.max(pw()/2,Math.min(W-pw()/2,pad.x+sp*520*dt));
+  effects.wide=Math.max(0,effects.wide-dt);effects.slow=Math.max(0,effects.slow-dt);
+  var mul=speedMul();
+  for(var i=balls.length-1;i>=0;i--){
+    var b=balls[i];
+    if(b.stuck){b.x=Math.max(BR,Math.min(W-BR,pad.x));b.y=PY-BR-1;continue}
+    var steps=Math.ceil(Math.hypot(b.vx,b.vy)*mul*dt/4)||1,sdt=dt/steps;
+    for(var s=0;s<steps;s++){
+      b.x+=b.vx*mul*sdt;b.y+=b.vy*mul*sdt;
+      if(b.x<BR){b.x=BR;b.vx=Math.abs(b.vx)}else if(b.x>W-BR){b.x=W-BR;b.vx=-Math.abs(b.vx)}
+      if(b.y<BR){b.y=BR;b.vy=Math.abs(b.vy)}
+      if(b.vy>0&&b.y+BR>=PY&&b.y+BR<=PY+PH+6&&b.x>pad.x-pw()/2-BR&&b.x<pad.x+pw()/2+BR){
+        var rel=(b.x-pad.x)/(pw()/2),ang=Math.max(-1,Math.min(1,rel))*1.0,spd=Math.min(Math.hypot(b.vx,b.vy)*1.01,baseSpeed()*1.6);
+        b.vx=Math.sin(ang)*spd;b.vy=-Math.cos(ang)*spd;b.y=PY-BR;GG.tone(330,0.05,'triangle',0.05)
+      }
+      for(var k=0;k<bricks.length;k++){
+        var br=bricks[k],nx=Math.max(br.x,Math.min(b.x,br.x+BW)),ny=Math.max(br.y,Math.min(b.y,br.y+BH)),dx=b.x-nx,dy=b.y-ny;
+        if(dx*dx+dy*dy<BR*BR){
+          if(Math.abs(dx)>Math.abs(dy)){b.vx=dx>0?Math.abs(b.vx):-Math.abs(b.vx)}else{b.vy=dy>0?Math.abs(b.vy):-Math.abs(b.vy)}
+          if(dx===0&&dy===0)b.vy=-b.vy;
+          hitBrick(br);break;
+        }
+      }
+    }
+    if(b.y>H+BR)balls.splice(i,1);
+  }
+  for(var d=drops.length-1;d>=0;d--){
+    var p=drops[d];p.y+=110*dt;
+    if(p.y>PY-8&&p.y<PY+PH+10&&Math.abs(p.x-pad.x)<pw()/2+10){applyDrop(p.k);drops.splice(d,1)}else if(p.y>H+20)drops.splice(d,1);
+  }
+  particles.forEach(function(q){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=300*dt;q.l-=dt});particles=particles.filter(function(q){return q.l>0});
+  if(!balls.length){
+    lives--;GG.sfx('hit');effects.wide=0;effects.slow=0;drops=[];
+    if(lives<=0)return over(false);
+    resetBall();$('live').textContent='Ball lost. '+lives+' '+(lives===1?'life':'lives')+' left.';
+  }
+  if(!bricks.some(function(b){return b.t!=='4'})){
+    score+=100*level;GG.setBest(KEY,score);GG.sfx('win');
+    if(level+1>unlocked){unlocked=level+1;GM.set('gm-bricks-unlocked-v1',unlocked);fillLvl()}
+    $('live').textContent='Level '+level+' cleared!';loadLevel(level+1);
+  }
+  ui();
+}
+function applyDrop(k){
+  GG.sfx('coin');
+  if(k==='wide'){effects.wide=15;$('live').textContent='Wide paddle!'}
+  else if(k==='slow'){effects.slow=10;$('live').textContent='Slow ball!'}
+  else{var add=[];balls.forEach(function(b){if(b.stuck)return;var sp=Math.hypot(b.vx,b.vy),a=Math.atan2(b.vx,-b.vy);[-0.4,0.4].forEach(function(o){if(balls.length+add.length<12)add.push({x:b.x,y:b.y,vx:Math.sin(a+o)*sp,vy:-Math.cos(a+o)*sp,stuck:false})})});balls=balls.concat(add);$('live').textContent='Multi-ball!'}
+}
+function over(won){state='over';cancelAnimationFrame(raf);GG.sfx('over');var nb=GG.setBest(KEY,score);ui();draw();GG.msg(x,W,H,'Game over','Score '+score+' on level '+level+(nb&&score?' (new best!)':'')+'. Press Enter.');$('live').textContent='Game over. Score '+score+'.'}
+function loop(now){
+  if(state!=='run')return;var dt=Math.min(0.033,(now-last)/1000);last=now;step(dt);if(state==='run'){draw();raf=requestAnimationFrame(loop)}
+}
+function draw(){
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f1b34');g.addColorStop(1,'#0a1222');x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(!bricks){GG.msg(x,W,H,'Brick Breaker','Press Start, Space or tap the board');return}
+  bricks.forEach(function(b){
+    x.fillStyle=COL[b.t];GG.rr(x,b.x,b.y,BW,BH,4);x.fill();
+    if(b.t!=='4'&&b.hp<HP[b.t]){x.fillStyle='rgba(0,0,0,.35)';GG.rr(x,b.x,b.y,BW,BH,4);x.fill()}
+    x.fillStyle='rgba(255,255,255,.25)';x.fillRect(b.x+3,b.y+2,BW-6,3);
+  });
+  drops.forEach(function(p){var c={wide:'#22c55e',multi:'#f97316',slow:'#3b82f6'}[p.k],t={wide:'W',multi:'M',slow:'S'}[p.k];x.fillStyle=c;GG.rr(x,p.x-12,p.y-9,24,18,6);x.fill();x.fillStyle='#fff';x.font='700 12px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,p.x,p.y+1)});
+  particles.forEach(function(q){x.globalAlpha=Math.max(0,q.l*2);x.fillStyle=q.col;x.fillRect(q.x-2,q.y-2,4,4)});x.globalAlpha=1;
+  x.fillStyle=effects.wide>0?'#22c55e':'#e2e8f0';GG.rr(x,pad.x-pw()/2,PY,pw(),PH,6);x.fill();
+  balls.forEach(function(b){x.fillStyle=effects.slow>0?'#93c5fd':'#fff';x.beginPath();x.arc(b.x,b.y,BR,0,7);x.fill()});
+  if(serve&&state==='run'){x.fillStyle='rgba(255,255,255,.7)';x.font='600 14px system-ui,sans-serif';x.textAlign='center';x.fillText('Tap or press Space to launch',W/2,H-80)}
+  if(state==='pause')GG.msg(x,W,H,'Paused','Press P or Resume');
+}
+function toCanvasX(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)*W/r.width}
+var dragging=false;
+cv.style.touchAction='none';
+cv.addEventListener('pointermove',function(e){if(state!=='run')return;if(e.pointerType==='mouse'||dragging)pad.x=Math.max(pw()/2,Math.min(W-pw()/2,toCanvasX(e)))});
+cv.addEventListener('pointerdown',function(e){e.preventDefault();cv.focus();dragging=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}if(state==='run')pad.x=Math.max(pw()/2,Math.min(W-pw()/2,toCanvasX(e)));launch()});
+cv.addEventListener('pointerup',function(){dragging=false});cv.addEventListener('pointercancel',function(){dragging=false});
+GG.keys({ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'launch',KeyP:'pause',Enter:'start'},function(a,down){
+  if(a==='left')keysL=down;else if(a==='right')keysR=down;
+  else if(a==='launch'){if(down)launch()}
+  else if(a==='pause'){if(down&&(state==='run'||state==='pause'))togglePause()}
+  else if(a==='start'){if(down&&(state==='idle'||state==='over'))start()}
+},cv,function(){return state==='run'});
+GG.pad('pad',[{k:'left',t:'◀',l:'Move left'},{k:'launch',t:'Launch',l:'Launch ball'},{k:'right',t:'▶',l:'Move right'}],function(k,down){if(k==='left')keysL=down;else if(k==='right')keysR=down;else if(down)launch()});
+GG.autoPause(function(){if(state==='run')togglePause();keysL=keysR=false});
+GG.dbg=function(){return {state:state,balls:balls,bricks:bricks,drops:drops,pad:pad,lives:lives,level:level,score:score,effects:effects,unlocked:unlocked}};
+GG.dbgDrop=function(k){drops.push({x:pad.x,y:PY-20,k:k})};
+GG.dbgClear=function(){bricks=bricks.filter(function(b){return b.t==='4'}).concat([{x:OX,y:OY,t:'1',hp:1}])};
+GG.dbgBall=function(o){var b=balls[0];for(var k in o)b[k]=o[k]};
+fillLvl();ui();draw();
+
+});</script>
+</body>
+</html>

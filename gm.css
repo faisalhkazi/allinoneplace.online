@@ -107,11 +107,11 @@
 .gm-stage:-webkit-full-screen{background:#0b1220;justify-content:center;margin:0;padding:12px}
 .gm-stage:fullscreen .gm-game{max-height:76vh;width:auto;max-width:96vw}
 .gm-game{display:block;width:100%;height:auto;background:#0d1626;border-radius:14px;border:1px solid var(--line);touch-action:none;outline-offset:4px;-webkit-user-select:none;user-select:none}
-.gm-pad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px auto 10px}
+.gm-tpad{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px auto 10px}
 .gm-pb{width:76px;height:76px;border-radius:50%;border:2px solid var(--accent);background:var(--bg-alt);color:var(--text);font:700 18px/1 system-ui,sans-serif;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
 .gm-pb.on{background:var(--accent);color:var(--on-accent)}
 .gm-pb.wide{width:120px;border-radius:38px}
-@media (hover:hover) and (pointer:fine){.gm-pad{display:none}}
+@media (hover:hover) and (pointer:fine){.gm-tpad{display:none}}
 .gm-keys{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
 .gm-keys th,.gm-keys td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}
 .gm-keys kbd{padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--bg-alt);font:600 13px ui-monospace,Menlo,Consolas,monospace}

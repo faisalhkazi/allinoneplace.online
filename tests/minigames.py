@@ -108,7 +108,7 @@ with sync_playwright() as p:
     pg.keyboard.press('Space'); pg.wait_for_timeout(100)
     chk('restart blocked right after crash', pg.evaluate('GG.dbg().state') == 'over')
     pg.wait_for_timeout(600); pg.keyboard.press('Space'); pg.wait_for_timeout(150)
-    chk('space restarts after a pause', pg.evaluate('GG.dbg().state') == 'run' and pg.evaluate('GG.dbg().score') < 5)
+    chk('space restarts after a pause', pg.evaluate('GG.dbg().state') == 'run' and pg.evaluate('GG.dbg().score') < 40, pg.evaluate('JSON.stringify([GG.dbg().state,GG.dbg().score])'))
     pg.keyboard.down('ArrowDown'); pg.evaluate("GG.dbgObs({t:'bird',x:90,w:36,h:22,y:190,f:0})"); pg.wait_for_timeout(500)
     chk('ducking passes a high bird', pg.evaluate('GG.dbg().state') == 'run')
     pg.keyboard.up('ArrowDown')

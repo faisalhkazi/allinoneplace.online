@@ -140,6 +140,9 @@ window.AOP_TOOLS = [
   {n:'2048', d:'Slide and merge tiles to reach 2048. Smooth animations and one-step undo.', c:'gaming', u:'gaming/2048/', k:'2048 game puzzle tiles merge numbers play', added:'2026-12-12', pop:1},
   {n:'Endless Runner', d:'Jump and duck through an endless run that speeds up and turns to night.', c:'gaming', u:'gaming/endless-runner/', k:'endless runner game jump duck dino arcade play', added:'2026-12-12'},
 
+  {n:'Block Stacker', d:'Falling-blocks puzzle with ghost piece, hold, next piece and combos.', c:'gaming', u:'gaming/block-stacker/', k:'block stacker tetris falling blocks puzzle game play', added:'2026-12-12', pop:1},
+  {n:'Brick Breaker', d:'Paddle and ball arcade with power-ups and five levels.', c:'gaming', u:'gaming/brick-breaker/', k:'brick breaker breakout arkanoid paddle ball game play', added:'2026-12-12'},
+
   // Create & Learn
   {n:'Website Builder', d:'Start a site from a ready-made template.', c:'create', u:'website-builder.html', k:'template html', added:'2026-09-27'},
   {n:'Website Templates', d:'Free multi-page templates to download.', c:'create', u:'templates.html', k:'download zip', added:'2026-09-27'},

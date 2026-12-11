@@ -93,7 +93,7 @@ GG.swipe=function(el,cb,min,tap){
 };
 /* ---- on-screen touch pad: [{t:'Jump',k:'jump',hold:false}] -> fn(key,isDown). Shown on touch screens. ---- */
 GG.pad=function(host,btns,fn){
-  host=typeof host==='string'?$(host):host;host.className='gm-pad';
+  host=typeof host==='string'?$(host):host;host.className='gm-tpad';
   host.innerHTML=btns.map(function(b){return '<button type="button" class="gm-pb" data-k="'+b.k+'" aria-label="'+b.l+'">'+b.t+'</button>'}).join('');
   host.querySelectorAll('.gm-pb').forEach(function(el){
     var k=el.getAttribute('data-k');

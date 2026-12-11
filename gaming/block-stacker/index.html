@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block Stacker: Free Falling Blocks Puzzle Game | Free Tool Hubs</title>
+<meta name="description" content="Play Block Stacker free in your browser, a classic falling-blocks puzzle with ghost piece, hold, next piece, line combos and increasing levels. Keyboard and touch controls.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/block-stacker/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Block Stacker: Free Falling Blocks Puzzle Game | Free Tool Hubs">
+<meta property="og:description" content="Play Block Stacker free in your browser, a classic falling-blocks puzzle with ghost piece, hold, next piece, line combos and increasing levels. Keyboard and touch controls.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/block-stacker/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script><script src="/gmgame.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Block Stacker", "url": "https://freetoolhubs.in/gaming/block-stacker/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the ghost piece?", "acceptedAnswer": {"@type": "Answer", "text": "It is the faint outline at the bottom of the well that shows exactly where your current piece will land if you drop it."}}, {"@type": "Question", "name": "How does scoring work?", "acceptedAnswer": {"@type": "Answer", "text": "One line scores 100, two 300, three 500 and four at once 800, multiplied by your level. Back to back line clears add a combo bonus, and dropping a piece gives a few extra points."}}, {"@type": "Question", "name": "How does the speed increase?", "acceptedAnswer": {"@type": "Answer", "text": "Every ten lines you move up a level and the pieces fall faster, down to a fast but playable limit."}}, {"@type": "Question", "name": "What does Hold do?", "acceptedAnswer": {"@type": "Answer", "text": "Hold stores the current piece and gives you the previous held piece, or the next one if the slot is empty. You can use it once for each piece that falls."}}, {"@type": "Question", "name": "Are the pieces random?", "acceptedAnswer": {"@type": "Answer", "text": "Pieces come from a shuffled bag of all seven shapes, so you never wait long for any one of them."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"Block Stacker","item":"https://freetoolhubs.in/gaming/block-stacker/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-block-stacker">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">Block Stacker</li></ol>
+<h1>Block Stacker</h1>
+<p>Seven shapes of four blocks fall into a 10 by 20 well. Move and rotate them to complete full horizontal lines, which clear and score points. The faint ghost shows where the piece will land, the next piece is shown on the right, and you can hold one piece for later. The game speeds up every ten lines.</p>
+
+<div class="tt-card gm-tool">
+  <div id="gbar"></div>
+  <div class="gm-stats">
+    <div><b id="sScore">0</b><span>Score</span></div>
+    <div><b id="sBest">0</b><span>Best</span></div>
+    <div><b id="sLines">0</b><span>Lines</span></div>
+    <div><b id="sLevel">1</b><span>Level</span></div>
+  </div>
+  <div id="stage" class="gm-stage">
+    <canvas id="cv" class="gm-game" aria-label="Block Stacker game"></canvas>
+    <div id="pad"></div>
+  </div>
+  <p class="tt-note" id="live" aria-live="polite">Press Start or Enter.</p>
+</div>
+
+<h2>Controls</h2>
+<table class="gm-keys"><tbody>
+<tr><th>Move</th><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>A</kbd> <kbd>D</kbd></td></tr>
+<tr><th>Rotate</th><td><kbd>&uarr;</kbd>, <kbd>W</kbd> or <kbd>X</kbd> (clockwise); <kbd>Z</kbd> (counter-clockwise)</td></tr>
+<tr><th>Soft drop</th><td>Hold <kbd>&darr;</kbd> or <kbd>S</kbd></td></tr>
+<tr><th>Hard drop</th><td><kbd>Space</kbd></td></tr>
+<tr><th>Hold piece</th><td><kbd>C</kbd> or <kbd>Shift</kbd></td></tr>
+<tr><th>Pause</th><td><kbd>P</kbd> or the Pause button</td></tr>
+</tbody></table>
+
+<h2>How to play</h2>
+<ol><li>Press Start or Enter. Move with the left and right arrows, rotate with Up or X, and hold Down to drop faster.</li><li>Press Space to hard drop the piece straight down. Press C or Shift to swap it with the hold slot (once per piece).</li><li>Fill every cell of a row to clear it. Clearing several rows at once, or lines on back to back pieces, scores a combo bonus.</li><li>On a phone use the on-screen buttons: move, rotate, soft drop, Drop and Hold. The game ends when new pieces no longer fit.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>What is the ghost piece?</summary><p>It is the faint outline at the bottom of the well that shows exactly where your current piece will land if you drop it.</p></details><details><summary>How does scoring work?</summary><p>One line scores 100, two 300, three 500 and four at once 800, multiplied by your level. Back to back line clears add a combo bonus, and dropping a piece gives a few extra points.</p></details><details><summary>How does the speed increase?</summary><p>Every ten lines you move up a level and the pieces fall faster, down to a fast but playable limit.</p></details><details><summary>What does Hold do?</summary><p>Hold stores the current piece and gives you the previous held piece, or the next one if the slot is empty. You can use it once for each piece that falls.</p></details><details><summary>Are the pieces random?</summary><p>Pieces come from a shuffled bag of all seven shapes, so you never wait long for any one of them.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/snake/"><b>Classic Snake</b><span>Play the classic snake game in your browser with Slow, Normal and Fast speeds and an optional wrap-around mode.</span></a><a class="gm-rel" href="/gaming/2048/"><b>2048</b><span>Slide and merge numbered tiles to reach 2048, with smooth animations, best score and a one-step undo.</span></a><a class="gm-rel" href="/gaming/endless-runner/"><b>Endless Runner</b><span>Jump cactuses and duck birds in a fast runner that speeds up and shifts from day to night as you go.</span></a><a class="gm-rel" href="/gaming/brick-breaker/"><b>Brick Breaker</b><span>Break every brick across multiple levels with power-ups: wide paddle, multi-ball and slow ball.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+var COLS=10,ROWS=20,C=28,PW=COLS*C,SIDE=140,W=PW+SIDE,H=ROWS*C,KEY='blocks';
+var cv=$('cv'),x=GG.canvas(cv,W,H);
+var SH={I:[[0,1],[1,1],[2,1],[3,1]],O:[[1,0],[2,0],[1,1],[2,1]],T:[[1,0],[0,1],[1,1],[2,1]],S:[[1,0],[2,0],[0,1],[1,1]],Z:[[0,0],[1,0],[1,1],[2,1]],J:[[0,0],[0,1],[1,1],[2,1]],L:[[2,0],[0,1],[1,1],[2,1]]};
+var COL={I:'#22d3ee',O:'#facc15',T:'#a855f7',S:'#22c55e',Z:'#ef4444',J:'#3b82f6',L:'#f97316'};
+var SIZE={I:4,O:4,T:3,S:3,Z:3,J:3,L:3};
+function cells(t,r){
+  var n=SIZE[t],out=SH[t].map(function(c){return [c[0],c[1]]});
+  if(t==='O')return out;
+  for(var i=0;i<(r%4+4)%4;i++)out=out.map(function(c){return [n-1-c[1],c[0]]});
+  return out;
+}
+var board,cur,next,hold,canHold,bag,score,lines,level,combo,state='idle',dropAcc=0,last=0,raf=0,soft=false,lockT=0,clearAnim=null;
+var bar=GG.bar('gbar',{stage:'stage',onStart:start,onPause:togglePause,onRestart:start});
+function newBag(){var a='IOTSZJL'.split('');for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function take(){if(!bag.length)bag=newBag();return bag.shift()}
+function spawn(t){cur={t:t,r:0,x:Math.floor((COLS-SIZE[t])/2),y:t==='I'?-1:0};if(!fits(cur.t,cur.r,cur.x,cur.y)){return false}return true}
+function fits(t,r,px,py){
+  return cells(t,r).every(function(c){var cx=px+c[0],cy=py+c[1];return cx>=0&&cx<COLS&&cy<ROWS&&(cy<0||!board[cy][cx])});
+}
+function speedMs(){return Math.max(70,Math.round(800*Math.pow(0.82,level-1)))}
+function ui(){$('sScore').textContent=score||0;$('sBest').textContent=GG.best(KEY);$('sLines').textContent=lines||0;$('sLevel').textContent=level||1;bar.setState(state)}
+function start(){
+  board=[];for(var r=0;r<ROWS;r++)board.push(new Array(COLS).fill(''));
+  bag=[];score=0;lines=0;level=1;combo=-1;hold=null;canHold=true;dropAcc=0;lockT=0;clearAnim=null;
+  next=take();state='run';spawn(take());nextPiece(true);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);ui();cv.focus();$('live').textContent='Go!';
+}
+function nextPiece(first){
+  if(!first){var t=next;next=take();if(!spawn(t))return gameOver()}else{var t2=next;next=take();cur=null;spawn(t2)}
+  canHold=true;dropAcc=0;lockT=0;
+}
+function togglePause(){if(state==='run'){state='pause';ui();draw()}else if(state==='pause'){state='run';last=performance.now();raf=requestAnimationFrame(loop);ui()}}
+function gameOver(){state='over';cancelAnimationFrame(raf);GG.sfx('over');var nb=GG.setBest(KEY,score);ui();draw();GG.msg(x,W,H,'Game over','Score '+score+(nb&&score?' (new best!)':'')+'. Press Enter.');$('live').textContent='Game over. Score '+score+'.'}
+function tryMove(dx,dy,dr){
+  var nr=cur.r+(dr||0);
+  if(fits(cur.t,nr,cur.x+dx,cur.y+dy)){cur.x+=dx;cur.y+=dy;cur.r=nr;return true}
+  if(dr){var kicks=[[1,0],[-1,0],[2,0],[-2,0],[0,-1]];for(var i=0;i<kicks.length;i++){if(fits(cur.t,nr,cur.x+kicks[i][0],cur.y+kicks[i][1])){cur.x+=kicks[i][0];cur.y+=kicks[i][1];cur.r=nr;return true}}}
+  return false;
+}
+function ghostY(){var y=cur.y;while(fits(cur.t,cur.r,cur.x,y+1))y++;return y}
+function lockPiece(){
+  cells(cur.t,cur.r).forEach(function(c){var cy=cur.y+c[1];if(cy>=0)board[cy][cur.x+c[0]]=cur.t});
+  var full=[];for(var r=0;r<ROWS;r++)if(board[r].every(Boolean))full.push(r);
+  if(full.length){
+    combo++;var pts=[0,100,300,500,800][full.length]*level+(combo>0?50*combo*level:0);score+=pts;lines+=full.length;
+    full.slice().reverse().forEach(function(r){board.splice(r,1)});for(var k=0;k<full.length;k++)board.unshift(new Array(COLS).fill(''));
+    level=1+Math.floor(lines/10);GG.sfx(full.length>=4?'win':'merge');
+    $('live').textContent=(full.length>=4?'Four lines! ':'')+(combo>0?'Combo x'+(combo+1)+'. ':'')+'Score '+score;
+    clearAnim={rows:full,t:performance.now()};
+  }else{combo=-1;GG.sfx('move')}
+  GG.setBest(KEY,score);nextPiece();ui();
+}
+function hardDrop(){if(state!=='run'||!cur)return;var y=ghostY();score+=2*(y-cur.y);cur.y=y;lockPiece()}
+function doHold(){
+  if(state!=='run'||!canHold)return;var t=cur.t;
+  if(hold){var h=hold;hold=t;if(!spawn(h))return gameOver()}else{hold=t;var n=next;next=take();if(!spawn(n))return gameOver()}
+  canHold=false;dropAcc=0;lockT=0;GG.sfx('jump');draw();
+}
+function loop(now){
+  if(state!=='run')return;var dt=Math.min(100,now-last);last=now;
+  var ms=soft?Math.min(40,speedMs()):speedMs();dropAcc+=dt;
+  while(dropAcc>=ms&&state==='run'){
+    dropAcc-=ms;
+    if(tryMove(0,1,0)){if(soft)score++}else{lockT+=ms;if(lockT>=Math.min(500,ms*2)||soft){lockPiece();break}}
+  }
+  if(state==='run'){draw();raf=requestAnimationFrame(loop)}
+}
+function block(px,py,col,a){
+  x.globalAlpha=a==null?1:a;x.fillStyle=col;x.fillRect(px+1,py+1,C-2,C-2);
+  x.fillStyle='rgba(255,255,255,.28)';x.fillRect(px+1,py+1,C-2,4);x.fillStyle='rgba(0,0,0,.22)';x.fillRect(px+1,py+C-5,C-2,4);x.globalAlpha=1;
+}
+function mini(t,ox,oy,label){
+  x.fillStyle='#9fb0cc';x.font='600 12px system-ui,sans-serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText(label,ox,oy-6);
+  x.fillStyle='#0b1424';x.fillRect(ox,oy,100,64);if(!t)return;
+  var cs=cells(t,0),s=18,minx=9,maxx=-9,miny=9,maxy=-9;cs.forEach(function(c){minx=Math.min(minx,c[0]);maxx=Math.max(maxx,c[0]);miny=Math.min(miny,c[1]);maxy=Math.max(maxy,c[1])});
+  var w=(maxx-minx+1)*s,h=(maxy-miny+1)*s;
+  cs.forEach(function(c){x.fillStyle=COL[t];x.fillRect(ox+(100-w)/2+(c[0]-minx)*s+1,oy+(64-h)/2+(c[1]-miny)*s+1,s-2,s-2)});
+}
+function draw(){
+  x.fillStyle='#0d1626';x.fillRect(0,0,W,H);x.fillStyle='#0a1220';x.fillRect(0,0,PW,H);
+  x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=1;
+  for(var i=1;i<COLS;i++){x.beginPath();x.moveTo(i*C+.5,0);x.lineTo(i*C+.5,H);x.stroke()}
+  for(var j=1;j<ROWS;j++){x.beginPath();x.moveTo(0,j*C+.5);x.lineTo(PW,j*C+.5);x.stroke()}
+  if(board){
+    for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++)if(board[r][c])block(c*C,r*C,COL[board[r][c]]);
+    if(cur&&state!=='over'){
+      var gy=ghostY();cells(cur.t,cur.r).forEach(function(c){block((cur.x+c[0])*C,(gy+c[1])*C,COL[cur.t],0.22)});
+      cells(cur.t,cur.r).forEach(function(c){if(cur.y+c[1]>=0)block((cur.x+c[0])*C,(cur.y+c[1])*C,COL[cur.t])});
+    }
+    if(clearAnim){var k=(performance.now()-clearAnim.t)/220;if(k<1){x.fillStyle='rgba(255,255,255,'+(0.6*(1-k))+')';clearAnim.rows.forEach(function(r){x.fillRect(0,r*C,PW,C)})}else clearAnim=null}
+  }
+  mini(next,PW+20,34,'NEXT');mini(hold,PW+20,128,'HOLD');
+  x.fillStyle='#9fb0cc';x.font='600 12px system-ui,sans-serif';x.textAlign='left';x.fillText('Level '+(level||1),PW+20,230);x.fillText('Lines '+(lines||0),PW+20,250);
+  x.fillStyle='#f8fafc';x.font='700 18px system-ui,sans-serif';x.fillText(String(score||0),PW+20,286);
+  if(!board)GG.msg(x,W,H,'Block Stacker','Press Start or Enter');
+  else if(state==='pause')GG.msg(x,W,H,'Paused','Press P or Resume');
+}
+var rep={};
+function startRepeat(a,fn){stopRepeat(a);fn();rep[a]={d:setTimeout(function(){rep[a].i=setInterval(fn,55)},170)}}
+function stopRepeat(a){if(rep[a]){clearTimeout(rep[a].d);clearInterval(rep[a].i);delete rep[a]}}
+function act(a,down){
+  if(a==='pause'){if(down&&(state==='run'||state==='pause'))togglePause();return}
+  if(a==='start'){if(down&&(state==='idle'||state==='over'))start();return}
+  if(state!=='run'){if(down&&(state==='idle'||state==='over')&&a!=='soft')start();return}
+  if(a==='soft'){soft=down;return}
+  if(a==='left'||a==='right'){if(down)startRepeat(a,function(){if(state==='run'&&tryMove(a==='left'?-1:1,0,0)){lockT=0;GG.sfx('move');draw()}});else stopRepeat(a);return}
+  if(!down)return;
+  if(a==='rot'){if(tryMove(0,0,1)){lockT=0;GG.sfx('move');draw()}}
+  else if(a==='rotl'){if(tryMove(0,0,-1)){lockT=0;GG.sfx('move');draw()}}
+  else if(a==='drop')hardDrop();
+  else if(a==='hold')doHold();
+}
+GG.keys({ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'rot',KeyW:'rot',KeyX:'rot',KeyZ:'rotl',ArrowDown:'soft',KeyS:'soft',Space:'drop',KeyC:'hold',ShiftLeft:'hold',ShiftRight:'hold',KeyP:'pause',Enter:'start'},act,cv,function(){return state==='run'});
+GG.pad('pad',[{k:'left',t:'◀',l:'Move left'},{k:'rot',t:'↻',l:'Rotate'},{k:'right',t:'▶',l:'Move right'},{k:'soft',t:'▼',l:'Soft drop'},{k:'drop',t:'Drop',l:'Hard drop'},{k:'hold',t:'Hold',l:'Hold piece'}],act);
+GG.autoPause(function(){if(state==='run')togglePause();['left','right'].forEach(stopRepeat);soft=false});
+window.addEventListener('blur',function(){['left','right'].forEach(stopRepeat);soft=false});
+GG.dbg=function(){return {state:state,cur:cur,next:next,hold:hold,score:score,lines:lines,level:level,board:board}};
+GG.dbgSet=function(o){if(o.board)board=o.board;if(o.cur)cur=o.cur;if(o.next)next=o.next;if(o.lines!=null){lines=o.lines;level=1+Math.floor(lines/10)}draw();ui()};
+level=1;ui();draw();
+
+});</script>
+</body>
+</html>

@@ -17,8 +17,17 @@ for s in SPECS:
     url = '%s/gaming/%s/' % (SITE, s['slug'])
     others = [r for r in SPECS if r['slug'] != s['slug']]
     others.sort(key=lambda r: (r['cat'] != s['cat']))
+    games = [r for r in SPECS if r.get('game')]
+    if s.get('game'):
+        # three neighbouring games (so every game gets linked) plus two non-game gaming tools
+        gi = games.index(s)
+        nb = [games[(gi + k) % len(games)] for k in (1, 2, 3)]
+        extra = [r for r in SPECS if r['slug'] in ('aim-trainer', 'reaction-time-test')]
+        others = nb + extra
+    else:
+        others = others[:3] + [games[SPECS.index(s) % len(games)]]
     related = ''.join('<a class="gm-rel" href="/gaming/%s/"><b>%s</b><span>%s</span></a>' % (r['slug'], e(r['name']), e(r['short']))
-                      for r in others[:4])
+                      for r in others[:5])
     app = {"@context": "https://schema.org", "@type": "WebApplication", "name": s['name'], "url": url,
            "applicationCategory": "GameApplication" if s.get('game') else "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}

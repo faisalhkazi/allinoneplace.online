@@ -143,6 +143,9 @@ window.AOP_TOOLS = [
   {n:'Block Stacker', d:'Falling-blocks puzzle with ghost piece, hold, next piece and combos.', c:'gaming', u:'gaming/block-stacker/', k:'block stacker tetris falling blocks puzzle game play', added:'2026-12-12', pop:1},
   {n:'Brick Breaker', d:'Paddle and ball arcade with power-ups and five levels.', c:'gaming', u:'gaming/brick-breaker/', k:'brick breaker breakout arkanoid paddle ball game play', added:'2026-12-12'},
 
+  {n:'Retro Pixel Platformer', d:'Run, jump, collect coins and stomp enemies across four pixel levels.', c:'gaming', u:'gaming/pixel-platformer/', k:'pixel platformer mario style jump run coins retro game play', added:'2026-12-12', pop:1},
+  {n:'Run & Gun Arcade Shooter', d:'Side-scrolling shooter with waves, crates, power-ups and a boss each stage.', c:'gaming', u:'gaming/run-and-gun/', k:'run and gun shooter contra style arcade side scrolling game play', added:'2026-12-12', pop:1},
+
   // Create & Learn
   {n:'Website Builder', d:'Start a site from a ready-made template.', c:'create', u:'website-builder.html', k:'template html', added:'2026-09-27'},
   {n:'Website Templates', d:'Free multi-page templates to download.', c:'create', u:'templates.html', k:'download zip', added:'2026-09-27'},

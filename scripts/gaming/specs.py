@@ -382,7 +382,7 @@ SPECS = [
         'cat': 'game', 'game': True, 'how_title': 'How to play',
         'intro': 'Fight your way across three side-scrolling stages. Enemy soldiers and drones arrive in waves, crates hide power-ups, and a big armoured boss waits at the end of every stage. Move, jump and shoot with the keyboard, or use the on-screen buttons on a phone.',
         'how': [
-            'Press Start or Enter. Move with the arrow keys or A and D, jump with Space, Up or W, and hold X, J or K to shoot in the direction you face.',
+            'Press Start or Enter. Move with the arrow keys or A and D, jump with Space or Z, and hold X, J or K to shoot in the direction you face. Hold Up or W to shoot straight up (or diagonally while moving) at drones.',
             'Shoot crates to break them. They can drop Spread shot, Rapid fire or a health pickup.',
             'Soldiers shoot along the ground, so jump over their bullets. Drones fly over and aim at you.',
             'At the end of each stage a boss appears. Keep moving, dodge its fan of shots and empty its health bar to clear the stage. You have three lives and five health per life.',

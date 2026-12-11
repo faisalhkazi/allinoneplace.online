@@ -157,7 +157,7 @@ with sync_playwright() as p:
     chk('run&gun mobile no overflow', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     pg.close()
     pg = page('run-and-gun/', 390, 844, tctx)
-    chk('run&gun touch pad has 4 buttons', pg.is_visible('#pad') and pg.locator('#pad .gm-pb').count() == 4)
+    chk('run&gun touch pad has 5 buttons', pg.is_visible('#pad') and pg.locator('#pad .gm-pb').count() == 5)
     pg.click('#gbar [data-a=start]'); pg.wait_for_timeout(200)
     pg.evaluate("window.__f=document.querySelector('#pad [data-k=shoot]');__f.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:12}))"); pg.wait_for_timeout(200)
     chk('Fire button shoots', pg.evaluate('GG.dbg().pb.length') >= 1)

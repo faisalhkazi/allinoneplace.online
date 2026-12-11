@@ -18,10 +18,11 @@
 <h2>Controls</h2>
 <table class="gm-keys"><tbody>
 <tr><th>Move</th><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>A</kbd> <kbd>D</kbd></td></tr>
-<tr><th>Jump</th><td><kbd>Space</kbd>, <kbd>&uarr;</kbd> or <kbd>W</kbd></td></tr>
-<tr><th>Shoot</th><td>Hold <kbd>X</kbd>, <kbd>J</kbd> or <kbd>K</kbd> to fire where you are facing</td></tr>
+<tr><th>Jump</th><td><kbd>Space</kbd> or <kbd>Z</kbd></td></tr>
+<tr><th>Aim up</th><td>Hold <kbd>&uarr;</kbd> or <kbd>W</kbd> to shoot straight up. Hold it with <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> to fire diagonally</td></tr>
+<tr><th>Shoot</th><td>Hold <kbd>X</kbd>, <kbd>J</kbd> or <kbd>K</kbd> to fire where you are facing (hold Aim up to fire upward)</td></tr>
 <tr><th>Pause</th><td><kbd>P</kbd> or the Pause button</td></tr>
-<tr><th>Touch screens</th><td>Left, Right, Jump and Fire buttons under the game. Hold Fire to keep shooting</td></tr>
+<tr><th>Touch screens</th><td>Left, Right, Jump, Aim up and Fire buttons under the game. Hold Fire to keep shooting</td></tr>
 </tbody></table>
 <h2>Power-ups from crates</h2>
 <table class="gm-keys"><tbody>
@@ -32,7 +33,7 @@
 <!--SCRIPT-->
 var W=640,H=360,GY=320,KEY='rungun',NST=3;
 var cv=$('cv'),x=GG.canvas(cv,W,H);
-var state='idle',raf=0,last=0,time=0,stage=1,LEN=3000,cam=0,p,pb,eb,en,drops,crates,queue,triggers,boss,clearT,weapon,fx,score=0,lives=3,kL=false,kR=false,kJ=false,kS=false,bossTold=false,unlocked=GM.get('gm-rg-unlocked-v1',1);
+var state='idle',raf=0,last=0,time=0,stage=1,LEN=3000,cam=0,p,pb,eb,en,drops,crates,queue,triggers,boss,clearT,weapon,fx,score=0,lives=3,kL=false,kR=false,kJ=false,kS=false,kU=false,bossTold=false,unlocked=GM.get('gm-rg-unlocked-v1',1);
 var bar=GG.bar('gbar',{stage:'stage',onStart:start,onPause:togglePause,onRestart:start});
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function fillLvl(){var sel=$('lvl'),cur=sel.value||'1',h='';for(var i=1;i<=unlocked;i++)h+='<option value="'+i+'">'+i+'</option>';sel.innerHTML=h;sel.value=Math.min(parseInt(cur,10)||1,unlocked)}
@@ -47,7 +48,7 @@ function loadStage(n){
 }
 function ui(){$('sScore').textContent=score;$('sBest').textContent=GG.best(KEY);$('sLives').textContent=lives;$('sHp').textContent=p?'♥'.repeat(Math.max(0,p.hp)):'5';$('sStage').textContent=stage;bar.setState(state)}
 function start(){
-  score=0;lives=3;kL=kR=kJ=kS=false;loadStage(Math.max(1,Math.min(unlocked,parseInt($('lvl').value,10)||1)));
+  score=0;lives=3;kL=kR=kJ=kS=kU=false;loadStage(Math.max(1,Math.min(unlocked,parseInt($('lvl').value,10)||1)));
   state='run';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);ui();cv.focus();
 }
 function togglePause(){if(state==='run'){state='pause';ui();draw()}else if(state==='pause'){state='run';last=performance.now();raf=requestAnimationFrame(loop);ui()}}
@@ -79,8 +80,10 @@ function spawnBoss(){
 }
 function fire(){
   var dir=p.face,bx=p.x+(dir>0?p.w:-6),by=p.y+13,sp=560;
+  var base=0,up=kU;
+  if(up){if(kL||kR){base=-Math.PI/4}else{base=-Math.PI/2;bx=p.x+p.w/2;by=p.y-4}}
   var angs=weapon.k==='spread'?[-0.2,0,0.2]:[0];
-  angs.forEach(function(a){pb.push({x:bx,y:by,vx:Math.cos(a)*sp*dir,vy:Math.sin(a)*sp,l:0.9})});
+  angs.forEach(function(a){a+=base;var vx=Math.cos(a)*sp,vy=Math.sin(a)*sp;if(!(up&&!(kL||kR)))vx*=dir;pb.push({x:bx,y:by,vx:vx,vy:vy,l:0.9})});
   p.cd=weapon.k==='rapid'?0.1:0.23;GG.tone(780,0.05,'square',0.03,300);
 }
 function dropFrom(cx,cy,chance){
@@ -114,14 +117,14 @@ function step(dt){
   moveP(dt);
   if(kJ&&p.on){p.vy=-640;p.on=false;GG.sfx('jump')}
   if(!kJ&&p.vy<-220)p.vy=-220;
-  if(kS&&p.cd<=0)fire();
+  if((kS||kU)&&p.cd<=0)fire();
   cam=Math.max(cam,Math.min(LEN-W,p.x-220));
   triggers.forEach(function(t){if(!t.done&&p.x>=t.x){t.done=true;var n=2+stage+(t.i%2);for(var k=0;k<n;k++)queue.push({t:time+0.7*k,type:(t.i>0&&k%3===2)?'drone':'grunt'})}});
   if(!boss&&!bossTold&&p.x>=LEN-W+80)spawnBoss();
   queue=queue.filter(function(q){if(time>=q.t){spawn(q.type);return false}return true});
   /* player bullets */
   for(var i=pb.length-1;i>=0;i--){
-    var b=pb[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;var dead=b.l<=0||b.x<cam-20||b.x>cam+W+20;
+    var b=pb[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;var dead=b.l<=0||b.y<-20||b.x<cam-20||b.x>cam+W+20;
     if(!dead){var c=crateHit({x:b.x-3,y:b.y-3,w:6,h:6});if(c){dead=true;c.hp--;GG.tone(200,0.05,'square',0.04);if(c.hp<=0){crates.splice(crates.indexOf(c),1);score+=20;GG.sfx('hit');dropFrom(c.x+c.w/2,GY-14,0.6);for(var k=0;k<6;k++)fx.push({x:c.x+16,y:c.y+16,vx:GG.rnd(-120,120),vy:GG.rnd(-150,0),l:0.5,c:'#b45309'})}}}
     if(!dead){for(var j=0;j<en.length;j++){var e=en[j];if(hit({x:b.x-3,y:b.y-3,w:6,h:6},e)){dead=true;e.hp--;e.flash=0.08;if(e.hp<=0)kill(e);else GG.tone(300,0.04,'square',0.03);break}}}
     if(dead)pb.splice(i,1);
@@ -179,7 +182,7 @@ function draw(){
   fx.forEach(function(f){x.globalAlpha=Math.max(0,f.l*2);x.fillStyle=f.c;x.fillRect(f.x-2,f.y-2,4,4)});x.globalAlpha=1;
   if(!(p.inv>0&&Math.floor(time*14)%2)){
     x.fillStyle='#166534';x.fillRect(p.x+2,p.y+12,p.w-4,15);x.fillStyle='#fcd9b0';x.fillRect(p.x+5,p.y+2,p.w-10,10);x.fillStyle='#14532d';x.fillRect(p.x+3,p.y-1,p.w-6,6);
-    x.fillStyle='#111';x.fillRect(p.x+(p.face>0?p.w-8:5),p.y+6,3,3);x.fillStyle='#374151';x.fillRect(p.face>0?p.x+p.w-4:p.x-8,p.y+15,12,5);
+    x.fillStyle='#111';x.fillRect(p.x+(p.face>0?p.w-8:5),p.y+6,3,3);x.fillStyle='#374151';if(kU&&!(kL||kR))x.fillRect(p.x+p.w/2-2,p.y-10,5,14);else if(kU){x.save();x.translate(p.x+p.w/2,p.y+16);x.rotate(p.face>0?-0.785:0.785);x.fillRect(p.face>0?0:-12,-2,12,5);x.restore()}else x.fillRect(p.face>0?p.x+p.w-4:p.x-8,p.y+15,12,5);
     var st=Math.floor(time*10)%2,mv=Math.abs(p.vx)>1&&p.on;x.fillStyle='#1f2937';if(p.on){x.fillRect(p.x+3+(mv&&st?2:0),p.y+27,7,7);x.fillRect(p.x+p.w-10-(mv&&st?2:0),p.y+27,7,7)}else{x.fillRect(p.x+3,p.y+26,7,6);x.fillRect(p.x+p.w-10,p.y+28,7,5)}
   }
   x.restore();
@@ -191,13 +194,14 @@ function draw(){
 function act(a,down){
   if(a==='left')kL=down;else if(a==='right')kR=down;
   else if(a==='jump'){kJ=down;if(down&&(state==='idle'||state==='over'))start()}
+  else if(a==='up')kU=down;
   else if(a==='shoot'){kS=down;if(down&&(state==='idle'||state==='over'))start()}
   else if(a==='pause'){if(down&&(state==='run'||state==='pause'))togglePause()}
   else if(a==='start'){if(down&&(state==='idle'||state==='over'))start()}
 }
-GG.keys({ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',ArrowUp:'jump',KeyW:'jump',KeyX:'shoot',KeyJ:'shoot',KeyK:'shoot',KeyP:'pause',Enter:'start'},act,cv,function(){return state==='run'});
-GG.pad('pad',[{k:'left',t:'◀',l:'Move left'},{k:'right',t:'▶',l:'Move right'},{k:'jump',t:'Jump',l:'Jump'},{k:'shoot',t:'Fire',l:'Fire'}],act);
-GG.autoPause(function(){kL=kR=kJ=kS=false;if(state==='run')togglePause()});
+GG.keys({ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',KeyZ:'jump',ArrowUp:'up',KeyW:'up',KeyX:'shoot',KeyJ:'shoot',KeyK:'shoot',KeyP:'pause',Enter:'start'},act,cv,function(){return state==='run'});
+GG.pad('pad',[{k:'left',t:'◀',l:'Move left'},{k:'right',t:'▶',l:'Move right'},{k:'jump',t:'Jump',l:'Jump'},{k:'up',t:'Aim up',l:'Aim up'},{k:'shoot',t:'Fire',l:'Fire'}],act);
+GG.autoPause(function(){kL=kR=kJ=kS=kU=false;if(state==='run')togglePause()});
 GG.dbg=function(){return {state:state,p:p,en:en,eb:eb,pb:pb,crates:crates,drops:drops,boss:boss,score:score,lives:lives,stage:stage,LEN:LEN,cam:cam,weapon:weapon,unlocked:unlocked,clearT:clearT}};
 GG.dbgTp=function(px){p.x=px;cam=Math.max(cam,Math.min(LEN-W,px-220))};
 GG.dbgSpawn=function(t){spawn(t)};

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2048 Game: Play Free Online with Undo | Free Tool Hubs</title>
+<meta name="description" content="Play 2048 free in your browser. Slide and merge tiles with arrow keys or swipes, track your best score and take back your last move with Undo.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/2048/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2048 Game: Play Free Online with Undo | Free Tool Hubs">
+<meta property="og:description" content="Play 2048 free in your browser. Slide and merge tiles with arrow keys or swipes, track your best score and take back your last move with Undo.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/2048/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script><script src="/gmgame.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2048", "url": "https://freetoolhubs.in/gaming/2048/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Undo work?", "acceptedAnswer": {"@type": "Answer", "text": "Undo restores the board and score from before your last move. It goes back one step only, and it becomes available again after your next move."}}, {"@type": "Question", "name": "Can I keep playing after reaching 2048?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After you make the 2048 tile you can keep merging for bigger tiles and a higher score."}}, {"@type": "Question", "name": "What is a good strategy?", "acceptedAnswer": {"@type": "Answer", "text": "Keep your largest tile in a corner, build a chain of descending numbers along one edge, and avoid swiping in the direction that pulls the big tile out of the corner."}}, {"@type": "Question", "name": "How do I play on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Swipe on the board in the direction you want the tiles to slide. The page will not scroll while you swipe on the board."}}, {"@type": "Question", "name": "Is my best score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in your browser on this device. Nothing is uploaded."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"2048","item":"https://freetoolhubs.in/gaming/2048/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-2048">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">2048</li></ol>
+<h1>2048</h1>
+<p>Slide the tiles on a 4 by 4 board. When two tiles with the same number touch, they merge into one with double the value. Keep merging to reach the 2048 tile, and keep going for a higher score. If you make a mistake, Undo takes back your last move.</p>
+
+<div class="tt-card gm-tool">
+  <div id="gbar"></div>
+  <div class="gm-stats">
+    <div><b id="sScore">0</b><span>Score</span></div>
+    <div><b id="sBest">0</b><span>Best</span></div>
+    <div><b id="sMax">2</b><span>Highest tile</span></div>
+    <div><button type="button" class="tt-btn" id="undo" disabled>Undo last move</button></div>
+  </div>
+  <div id="stage" class="gm-stage">
+    <canvas id="cv" class="gm-game" aria-label="2048 board"></canvas>
+  </div>
+  <p class="tt-note" id="live" aria-live="polite">Swipe on the board or use the arrow keys.</p>
+</div>
+
+<h2>Controls</h2>
+<table class="gm-keys"><tbody>
+<tr><th>Slide tiles</th><td><kbd>Arrow keys</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>; on a touch screen swipe on the board</td></tr>
+<tr><th>Undo</th><td>The Undo button takes back your last move (one step)</td></tr>
+<tr><th>New game</th><td>Restart button, or <kbd>Enter</kbd> after the game ends</td></tr>
+</tbody></table>
+
+<h2>How to play</h2>
+<ol><li>Press Start, then slide all the tiles with the arrow keys, WASD, or a swipe on the board.</li><li>When two tiles with the same number collide they merge, and the merged value is added to your score.</li><li>A new tile (2 or 4) appears after every move that changes the board.</li><li>Reach 2048 to win, then keep playing for a higher score. The game ends when no move is possible. Use Undo to take back one move.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>How does Undo work?</summary><p>Undo restores the board and score from before your last move. It goes back one step only, and it becomes available again after your next move.</p></details><details><summary>Can I keep playing after reaching 2048?</summary><p>Yes. After you make the 2048 tile you can keep merging for bigger tiles and a higher score.</p></details><details><summary>What is a good strategy?</summary><p>Keep your largest tile in a corner, build a chain of descending numbers along one edge, and avoid swiping in the direction that pulls the big tile out of the corner.</p></details><details><summary>How do I play on a phone?</summary><p>Swipe on the board in the direction you want the tiles to slide. The page will not scroll while you swipe on the board.</p></details><details><summary>Is my best score saved?</summary><p>Yes, in your browser on this device. Nothing is uploaded.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/snake/"><b>Classic Snake</b><span>Play the classic snake game in your browser with Slow, Normal and Fast speeds and an optional wrap-around mode.</span></a><a class="gm-rel" href="/gaming/endless-runner/"><b>Endless Runner</b><span>Jump cactuses and duck birds in a fast runner that speeds up and shifts from day to night as you go.</span></a><a class="gm-rel" href="/gaming/sensitivity-converter/"><b>FPS Sensitivity Converter &amp; eDPI Calculator</b><span>Convert mouse sensitivity between Valorant, CS2, Apex, Fortnite, Marvel Rivals and Warzone. See eDPI and cm/360.</span></a><a class="gm-rel" href="/gaming/crosshair-generator/"><b>Valorant &amp; CS2 Crosshair Generator</b><span>Design a crosshair with a live preview, then copy the Valorant settings list or the CS2 console commands.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+var N=4,SZ=480,GAP=12,CELL=(SZ-GAP*(N+1))/N,KEY='2048',MOVE_MS=110,POP_MS=130;
+var cv=$('cv'),x=GG.canvas(cv,SZ,SZ);
+var grid,score,state='idle',prev=null,anim=null,won=false,raf=0;
+var COL={0:['#16223b','#16223b'],2:['#24b3a6','#ffffff'],4:['#2aa5d6','#ffffff'],8:['#3b82f6','#ffffff'],16:['#6366f1','#ffffff'],32:['#8b5cf6','#ffffff'],64:['#a855f7','#ffffff'],128:['#d946ef','#ffffff'],256:['#ec4899','#ffffff'],512:['#f43f5e','#ffffff'],1024:['#f97316','#ffffff'],2048:['#facc15','#1f2937']};
+var bar=GG.bar('gbar',{stage:'stage',onStart:newGame,onPause:null,onRestart:newGame});
+document.querySelector('#gbar [data-a=pause]').style.display='none';
+function empty(){var g=[];for(var r=0;r<N;r++){g.push([0,0,0,0])}return g}
+function copy(g){return g.map(function(r){return r.slice()})}
+function addTile(){
+  var f=[];for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(!grid[r][c])f.push([r,c]);
+  if(!f.length)return null;var p=f[Math.floor(Math.random()*f.length)];grid[p[0]][p[1]]=Math.random()<0.9?2:4;return p;
+}
+function newGame(){grid=empty();score=0;prev=null;anim=null;won=false;state='run';addTile();addTile();ui();draw();bar.setState('run');cv.focus();$('live').textContent='New game started.'}
+function maxTile(){var m=0;grid.forEach(function(r){r.forEach(function(v){if(v>m)m=v})});return m}
+function ui(){$('sScore').textContent=score;$('sBest').textContent=GG.best(KEY);$('sMax').textContent=grid?maxTile():2;$('undo').disabled=!prev||state==='idle'}
+/* slide a line toward index 0; returns values, moves [{from,to,v,merge}] and gained score */
+function slideLine(vals){
+  var out=[],moves=[],gain=0,i=0,idx=[];
+  var t=[];for(var k=0;k<N;k++)if(vals[k])t.push({v:vals[k],from:k});
+  while(i<t.length){
+    var a=t[i],b=t[i+1];
+    if(b&&a.v===b.v){var nv=a.v*2;gain+=nv;moves.push({from:a.from,to:out.length,v:a.v,merge:true});moves.push({from:b.from,to:out.length,v:b.v,merge:true});out.push(nv);idx.push(out.length-1);i+=2}
+    else{moves.push({from:a.from,to:out.length,v:a.v,merge:false});out.push(a.v);i++}
+  }
+  while(out.length<N)out.push(0);
+  return {out:out,moves:moves,gain:gain,merged:idx};
+}
+function move(dir){
+  if(state!=='run')return false;
+  if(anim){finishAnim()}
+  var before=copy(grid),ng=empty(),tiles=[],merged=[],gain=0,changed=false;
+  for(var line=0;line<N;line++){
+    var vals=[];
+    for(var k=0;k<N;k++){var r=dir==='left'?line:dir==='right'?line:dir==='up'?k:N-1-k,c=dir==='left'?k:dir==='right'?N-1-k:line;vals.push(before[r][c])}
+    var s=slideLine(vals);gain+=s.gain;
+    function pos(k2){return dir==='left'?[line,k2]:dir==='right'?[line,N-1-k2]:dir==='up'?[k2,line]:[N-1-k2,line]}
+    s.out.forEach(function(v,k2){var p=pos(k2);ng[p[0]][p[1]]=v});
+    s.moves.forEach(function(m){var f=pos(m.from),t=pos(m.to);tiles.push({fr:f[0],fc:f[1],tr:t[0],tc:t[1],v:m.v});if(f[0]!==t[0]||f[1]!==t[1])changed=true});
+    s.merged.forEach(function(k2){merged.push(pos(k2))});
+  }
+  if(!changed)return false;
+  prev={grid:before,score:score};grid=ng;score+=gain;
+  var sp=addTile();
+  anim={t0:performance.now(),tiles:tiles,merged:merged,spawn:sp};
+  GG.sfx(gain?'merge':'move');
+  if(score>0&&GG.setBest(KEY,score)){}
+  ui();loop();
+  if(!won&&maxTile()>=2048){won=true;GG.sfx('win');$('live').textContent='You made 2048! Keep going for a higher score.'}
+  else if(!canMove()){state='over';bar.setState('over');GG.sfx('over');$('live').textContent='Game over. No moves left. Score '+score+'.'}
+  else $('live').textContent='Score '+score;
+  return true;
+}
+function canMove(){
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){if(!grid[r][c])return true;if(c<N-1&&grid[r][c]===grid[r][c+1])return true;if(r<N-1&&grid[r][c]===grid[r+1][c])return true}
+  return false;
+}
+function finishAnim(){anim=null}
+function tile(px,py,v,sc){
+  var col=COL[v]||['#fde047','#1f2937'];sc=sc==null?1:sc;
+  var w=CELL*sc,o=(CELL-w)/2;x.fillStyle=col[0];GG.rr(x,px+o,py+o,w,w,10*sc);x.fill();
+  if(v){x.fillStyle=col[1];x.textAlign='center';x.textBaseline='middle';var fs=v<100?54:v<1000?46:v<10000?38:30;x.font='800 '+Math.round(fs*sc)+'px system-ui,sans-serif';x.fillText(v,px+CELL/2,py+CELL/2+2)}
+}
+function cellXY(r,c){return [GAP+c*(CELL+GAP),GAP+r*(CELL+GAP)]}
+function draw(){
+  x.fillStyle='#0f1a30';GG.rr(x,0,0,SZ,SZ,16);x.fill();
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){var p=cellXY(r,c);tile(p[0],p[1],0)}
+  if(!grid){GG.msg(x,SZ,SZ,'2048','Press Start or Enter');return}
+  var now=performance.now(),t=anim?now-anim.t0:1e9;
+  if(anim&&t<MOVE_MS){
+    var e=t/MOVE_MS;e=1-(1-e)*(1-e);
+    anim.tiles.forEach(function(m){var a=cellXY(m.fr,m.fc),b=cellXY(m.tr,m.tc);tile(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,m.v)});
+  }else{
+    var pt=anim?Math.min(1,(t-MOVE_MS)/POP_MS):1;
+    for(var r2=0;r2<N;r2++)for(var c2=0;c2<N;c2++){
+      var v=grid[r2][c2];if(!v)continue;var q=cellXY(r2,c2),sc=1;
+      if(anim){
+        if(anim.spawn&&anim.spawn[0]===r2&&anim.spawn[1]===c2)sc=0.3+0.7*pt;
+        else if(anim.merged.some(function(m){return m[0]===r2&&m[1]===c2}))sc=1+0.18*Math.sin(Math.PI*pt);
+      }
+      tile(q[0],q[1],v,sc);
+    }
+    if(anim&&pt>=1)anim=null;
+  }
+  if(state==='over')GG.msg(x,SZ,SZ,'Game over','Score '+score+'. Press Enter or Play again.');
+}
+function loop(){cancelAnimationFrame(raf);function f(){draw();if(anim)raf=requestAnimationFrame(f)}f()}
+function undo(){
+  if(!prev||state==='idle')return;grid=prev.grid;score=prev.score;prev=null;anim=null;if(state==='over'){state='run';bar.setState('run')}
+  GG.sfx('move');ui();draw();$('live').textContent='Undid your last move.';
+}
+$('undo').addEventListener('click',undo);
+GG.keys({ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Enter:'start'},function(a,down){
+  if(!down)return;
+  if(a==='start'){if(state==='idle'||state==='over')newGame();return}
+  if(state==='idle'){newGame()}
+  move(a);
+},cv,function(){return state==='run'});
+GG.swipe(cv,function(d){if(state==='idle')newGame();move(d)});
+GG.dbg=function(){return {grid:grid,score:score,state:state,prev:prev}};
+GG.dbgSet=function(g){grid=g;anim=null;state='run';draw();ui()};
+document.querySelector('#gbar [data-a=pause]').parentNode&&bar.setState('idle');
+document.querySelector('#gbar [data-a=pause]').style.display='none';
+ui();draw();
+
+});</script>
+</body>
+</html>

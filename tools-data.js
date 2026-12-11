@@ -136,6 +136,10 @@ window.AOP_TOOLS = [
   {n:'Browser Aim Trainer', d:'Gridshot and Tracking modes with accuracy, score and a saved high score.', c:'gaming', u:'gaming/aim-trainer/', k:'aim trainer gridshot tracking flick practice mouse', added:'2026-12-11'},
   {n:'Tier List Maker', d:'Drag and drop your own images or text into S to F rows and export a PNG.', c:'gaming', u:'gaming/tier-list-maker/', k:'tier list maker ranking drag drop png export', added:'2026-12-11'},
 
+  {n:'Classic Snake', d:'Snake with Slow, Normal and Fast speeds and a wrap-around mode.', c:'gaming', u:'gaming/snake/', k:'snake game play online free classic arcade', added:'2026-12-12', pop:1},
+  {n:'2048', d:'Slide and merge tiles to reach 2048. Smooth animations and one-step undo.', c:'gaming', u:'gaming/2048/', k:'2048 game puzzle tiles merge numbers play', added:'2026-12-12', pop:1},
+  {n:'Endless Runner', d:'Jump and duck through an endless run that speeds up and turns to night.', c:'gaming', u:'gaming/endless-runner/', k:'endless runner game jump duck dino arcade play', added:'2026-12-12'},
+
   // Create & Learn
   {n:'Website Builder', d:'Start a site from a ready-made template.', c:'create', u:'website-builder.html', k:'template html', added:'2026-09-27'},
   {n:'Website Templates', d:'Free multi-page templates to download.', c:'create', u:'templates.html', k:'download zip', added:'2026-09-27'},

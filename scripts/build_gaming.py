@@ -20,7 +20,7 @@ for s in SPECS:
     related = ''.join('<a class="gm-rel" href="/gaming/%s/"><b>%s</b><span>%s</span></a>' % (r['slug'], e(r['name']), e(r['short']))
                       for r in others[:4])
     app = {"@context": "https://schema.org", "@type": "WebApplication", "name": s['name'], "url": url,
-           "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
+           "applicationCategory": "GameApplication" if s.get('game') else "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
     faqld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s['faq']]}
@@ -28,6 +28,7 @@ for s in SPECS:
     for k, v in {'{{SLUG}}': s['slug'], '{{NAME}}': e(s['name']), '{{TITLE}}': e(s['title']), '{{DESC}}': e(s['desc'], quote=True),
                  '{{INTRO}}': s['intro'], '{{URL}}': url, '{{BODY}}': body, '{{SCRIPT}}': script, '{{FAQ}}': faq, '{{HOW}}': steps,
                  '{{RELATED}}': related, '{{DESKTOP}}': (DESKTOP % (' or keyboard' if 'keyboard' in s['slug'] else '')) if s.get('desktop') else '',
+                 '{{HOWH}}': s.get('how_title', 'How to use it'), '{{EXTRAJS}}': '<script src="/gmgame.js" defer></script>' if s.get('game') else '',
                  '{{APPLD}}': json.dumps(app), '{{FAQLD}}': json.dumps(faqld)}.items():
         out = out.replace(k, v)
     os.makedirs('gaming/' + s['slug'], exist_ok=True)
@@ -42,7 +43,7 @@ if len(used) > 1:
         ''.join('<button type="button" class="gm-chip" data-c="%s" aria-pressed="false">%s</button>' % (c, e(CATS[c])) for c in used) + '</div>'
 cards = ''.join('<a class="gm-card" data-c="%s" href="/gaming/%s/"><span class="gm-cat">%s</span><h3>%s</h3><p>%s</p><span class="gm-go">Open tool &rarr;</span></a>'
                 % (s['cat'], s['slug'], e(CATS[s['cat']]), e(s['name']), e(s['short'])) for s in SPECS)
-hub_desc = 'Free gaming tools that run in your browser: sensitivity converter, crosshair generator, CPS and reaction tests, aim trainer, BGMI and Free Fire settings, name generator and tier list maker.'
+hub_desc = 'Free gaming tools that run in your browser: sensitivity converter, crosshair generator, CPS and reaction tests, aim trainer, BGMI and Free Fire settings, name generator, tier list maker and mini games.'
 itemlist = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
     {"@type": "ListItem", "position": i + 1, "name": s['name'], "url": '%s/gaming/%s/' % (SITE, s['slug'])} for i, s in enumerate(SPECS)]}
 hub = '''<!DOCTYPE html>
@@ -75,14 +76,14 @@ hub = '''<!DOCTYPE html>
 <section class="gm-hero">
   <p class="eyebrow" style="color:#d9ccff;margin:0">Gaming Utility &amp; Skill Lab</p>
   <h1>Gaming Tools</h1>
-  <p>Practical tools for players: convert sensitivity between shooters, design a crosshair, test your click speed and reflexes, check your mouse and keyboard, train your aim, set up BGMI or Free Fire, and make tier lists. Everything runs in your browser, so there is nothing to install and nothing to sign up for.</p>
+  <p>Practical tools for players: convert sensitivity between shooters, design a crosshair, test your click speed and reflexes, check your mouse and keyboard, train your aim, set up BGMI or Free Fire, make tier lists, and play quick mini games. Everything runs in your browser, so there is nothing to install and nothing to sign up for.</p>
   <ul class="gm-badges"><li>Free</li><li>No sign-up</li><li>Nothing uploaded</li></ul>
 </section>
 <h2 style="margin-top:30px">All gaming tools</h2>
 %(chips)s
 <div class="gm-grid" id="grid">%(cards)s</div>
 <h2 style="margin-top:34px">About these tools</h2>
-<p>Each tool is built to do one job well and to explain how it works, so you can trust the numbers and adjust them yourself. Sensitivity conversion is based on the way each game turns mouse movement into rotation. The crosshair generator gives you a live preview and the exact settings to enter in the game. The skill and hardware tests measure click speed, reaction time, mouse polling rate and keyboard rollover in your browser. The aim trainer, name generator, mobile sensitivity generator and tier list maker run in the browser too. Your last settings and personal bests are remembered on your own device only.</p>
+<p>Each tool is built to do one job well and to explain how it works, so you can trust the numbers and adjust them yourself. Sensitivity conversion is based on the way each game turns mouse movement into rotation. The crosshair generator gives you a live preview and the exact settings to enter in the game. The skill and hardware tests measure click speed, reaction time, mouse polling rate and keyboard rollover in your browser. The aim trainer, name generator, mobile sensitivity generator and tier list maker run in the browser too. The mini games (Snake, 2048 and more) are drawn from scratch with no downloads, keep your best scores on your device, and have optional sound with a mute button. Your last settings and personal bests are remembered on your own device only.</p>
 </div></main>
 <footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
 <script>

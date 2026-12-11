@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake Game: Play Classic Snake Online Free | Free Tool Hubs</title>
+<meta name="description" content="Play classic Snake free in your browser. Choose Slow, Normal or Fast speed, turn wall wrap on or off, and use arrow keys or swipe. Best scores are saved on your device.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/snake/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snake Game: Play Classic Snake Online Free | Free Tool Hubs">
+<meta property="og:description" content="Play classic Snake free in your browser. Choose Slow, Normal or Fast speed, turn wall wrap on or off, and use arrow keys or swipe. Best scores are saved on your device.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/snake/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script><script src="/gmgame.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Classic Snake", "url": "https://freetoolhubs.in/gaming/snake/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do the speed modes change?", "acceptedAnswer": {"@type": "Answer", "text": "They change how fast the snake moves. Slow is relaxed, Normal is the classic feel, and Fast gives you very little time to react. Each speed and wall mode has its own best score."}}, {"@type": "Question", "name": "What does wrap-around mode do?", "acceptedAnswer": {"@type": "Answer", "text": "With wrap on, the snake that leaves one edge of the board comes back from the opposite edge, so the walls no longer end the game. With wrap off, touching a wall ends the run."}}, {"@type": "Question", "name": "How do I play on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Swipe on the board in the direction you want to go, or use the four on-screen buttons below it. Fullscreen is available on devices that support it."}}, {"@type": "Question", "name": "Is my score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your best score for each speed and wall mode is saved in your browser on this device. Nothing is uploaded."}}, {"@type": "Question", "name": "Is the game fair?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apples appear at random on empty squares, and quick turns are queued so a fast double tap is not lost."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"Classic Snake","item":"https://freetoolhubs.in/gaming/snake/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-snake">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">Classic Snake</li></ol>
+<h1>Classic Snake</h1>
+<p>Guide the snake to the apples, grow longer with every one, and do not run into the walls or your own tail. Choose a speed, decide whether the walls wrap around, and beat your best score. It works with the keyboard on a computer and with swipes or buttons on a phone.</p>
+
+<div class="tt-card gm-tool">
+  <div id="gbar"></div>
+  <div class="tt-btns">
+    <div class="tt-seg" id="speeds" role="group" aria-label="Speed"><button type="button" data-v="slow" aria-pressed="false">Slow</button><button type="button" data-v="normal" class="on" aria-pressed="true">Normal</button><button type="button" data-v="fast" aria-pressed="false">Fast</button></div>
+    <label class="tt-chk" style="margin:0"><input type="checkbox" id="wrap"> Wrap around walls</label>
+  </div>
+  <div class="gm-stats">
+    <div><b id="sScore">0</b><span>Score</span></div>
+    <div><b id="sBest">0</b><span>Best (this mode)</span></div>
+    <div><b id="sLen">3</b><span>Length</span></div>
+    <div><b id="sMode">-</b><span>Mode</span></div>
+  </div>
+  <div id="stage" class="gm-stage">
+    <canvas id="cv" class="gm-game" aria-label="Snake game board"></canvas>
+    <div id="pad"></div>
+  </div>
+</div>
+
+<h2>Controls</h2>
+<table class="gm-keys"><tbody>
+<tr><th>Move</th><td><kbd>Arrow keys</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>; on a touch screen swipe on the board or use the buttons</td></tr>
+<tr><th>Pause / resume</th><td><kbd>Space</kbd> or the Pause button</td></tr>
+<tr><th>Start / play again</th><td><kbd>Enter</kbd> or the Start button</td></tr>
+</tbody></table>
+
+<h2>How to play</h2>
+<ol><li>Choose Slow, Normal or Fast, and turn on wrap-around walls if you want the snake to come out on the other side.</li><li>Press Start (or Enter) and steer with the arrow keys, WASD, or by swiping on the board.</li><li>Eat the red apples to grow and score. Each apple is one point.</li><li>The game ends if you hit a wall (when wrap is off) or your own body. Pause any time with Space or the Pause button.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>What do the speed modes change?</summary><p>They change how fast the snake moves. Slow is relaxed, Normal is the classic feel, and Fast gives you very little time to react. Each speed and wall mode has its own best score.</p></details><details><summary>What does wrap-around mode do?</summary><p>With wrap on, the snake that leaves one edge of the board comes back from the opposite edge, so the walls no longer end the game. With wrap off, touching a wall ends the run.</p></details><details><summary>How do I play on a phone?</summary><p>Swipe on the board in the direction you want to go, or use the four on-screen buttons below it. Fullscreen is available on devices that support it.</p></details><details><summary>Is my score saved?</summary><p>Your best score for each speed and wall mode is saved in your browser on this device. Nothing is uploaded.</p></details><details><summary>Is the game fair?</summary><p>Yes. Apples appear at random on empty squares, and quick turns are queued so a fast double tap is not lost.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/2048/"><b>2048</b><span>Slide and merge numbered tiles to reach 2048, with smooth animations, best score and a one-step undo.</span></a><a class="gm-rel" href="/gaming/endless-runner/"><b>Endless Runner</b><span>Jump cactuses and duck birds in a fast runner that speeds up and shifts from day to night as you go.</span></a><a class="gm-rel" href="/gaming/sensitivity-converter/"><b>FPS Sensitivity Converter &amp; eDPI Calculator</b><span>Convert mouse sensitivity between Valorant, CS2, Apex, Fortnite, Marvel Rivals and Warzone. See eDPI and cm/360.</span></a><a class="gm-rel" href="/gaming/crosshair-generator/"><b>Valorant &amp; CS2 Crosshair Generator</b><span>Design a crosshair with a live preview, then copy the Valorant settings list or the CS2 console commands.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+var N=20,C=24,W=N*C,H=N*C,KEY='snake';
+var cv=$('cv'),x=GG.canvas(cv,W,H);
+var SPEED={slow:140,normal:100,fast:65};
+var opt=Object.assign({speed:'normal',wrap:false},GM.get('gm-snake-opt-v1',{}));
+var state='idle',snake,dir,queue,apple,score,acc=0,last=0,raf=0,flash=0;
+function bestKey(){return KEY+'-'+opt.speed+'-'+(opt.wrap?'wrap':'wall')}
+var bar=GG.bar('gbar',{stage:'stage',onStart:start,onPause:togglePause,onRestart:start});
+function head(){return snake[0]}
+function setUi(){
+  $('sScore').textContent=score||0;$('sBest').textContent=GG.best(bestKey());$('sLen').textContent=snake?snake.length:3;
+  $('sMode').textContent=opt.speed[0].toUpperCase()+opt.speed.slice(1)+(opt.wrap?', wrap':', walls');
+  document.querySelectorAll('#speeds button').forEach(function(b){var on=b.getAttribute('data-v')===opt.speed;b.className=on?'on':'';b.setAttribute('aria-pressed',String(on));b.disabled=state==='run'||state==='pause'});
+  $('wrap').checked=opt.wrap;$('wrap').disabled=state==='run'||state==='pause';bar.setState(state);
+}
+function placeApple(){
+  var free=[];for(var i=0;i<N;i++)for(var j=0;j<N;j++){if(!snake.some(function(s){return s.x===i&&s.y===j}))free.push({x:i,y:j})}
+  apple=free.length?free[Math.floor(Math.random()*free.length)]:null;
+}
+function reset(){
+  var m=Math.floor(N/2);snake=[{x:m,y:m},{x:m-1,y:m},{x:m-2,y:m}];dir={x:1,y:0};queue=[];score=0;acc=0;placeApple();
+}
+function start(){reset();state='run';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);setUi();cv.focus();GG.sfx('move')}
+function togglePause(){
+  if(state==='run'){state='pause';setUi();draw()}else if(state==='pause'){state='run';last=performance.now();raf=requestAnimationFrame(loop);setUi()}
+}
+function turn(a){
+  var d={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[a];if(!d)return;
+  if(state==='idle'||state==='over'){return}
+  if(state!=='run')return;
+  var ref=queue.length?queue[queue.length-1]:dir;
+  if(d.x===-ref.x&&d.y===-ref.y)return;if(d.x===ref.x&&d.y===ref.y)return;
+  if(queue.length<2)queue.push(d);
+}
+function step(){
+  if(queue.length)dir=queue.shift();
+  var h=head(),nx=h.x+dir.x,ny=h.y+dir.y;
+  if(opt.wrap){nx=(nx+N)%N;ny=(ny+N)%N}
+  else if(nx<0||ny<0||nx>=N||ny>=N){return die()}
+  var grow=apple&&nx===apple.x&&ny===apple.y,body=grow?snake:snake.slice(0,-1);
+  if(body.some(function(s){return s.x===nx&&s.y===ny}))return die();
+  snake.unshift({x:nx,y:ny});
+  if(grow){score++;GG.sfx('eat');flash=1;placeApple();if(!apple)return win()}else snake.pop();
+  setUi();
+}
+function finish(title){
+  state='over';cancelAnimationFrame(raf);var nb=GG.setBest(bestKey(),score);setUi();draw();
+  GG.msg(x,W,H,title,'Score '+score+(nb&&score>0?'  (new best!)':'')+'. Press Enter or Start.');
+}
+function die(){GG.sfx('over');finish('Game over')}
+function win(){GG.sfx('win');finish('You filled the board!')}
+function loop(now){
+  if(state!=='run')return;
+  var dt=Math.min(250,now-last);last=now;acc+=dt;var ms=SPEED[opt.speed];
+  while(acc>=ms&&state==='run'){acc-=ms;step()}
+  flash=Math.max(0,flash-dt/300);draw();if(state==='run')raf=requestAnimationFrame(loop);
+}
+function draw(){
+  for(var i=0;i<N;i++)for(var j=0;j<N;j++){x.fillStyle=(i+j)%2?'#10203a':'#0d1a31';x.fillRect(i*C,j*C,C,C)}
+  if(!opt.wrap){x.strokeStyle='#ef4444';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,H-3)}
+  if(!snake){GG.msg(x,W,H,'Snake','Press Start or Enter');return}
+  if(apple){var ax=apple.x*C+C/2,ay=apple.y*C+C/2,pr=C*0.38*(1+flash*0.2);x.fillStyle='#ef4444';x.beginPath();x.arc(ax,ay+1,pr,0,7);x.fill();x.fillStyle='#fca5a5';x.beginPath();x.arc(ax-4,ay-3,3,0,7);x.fill();x.fillStyle='#22c55e';x.beginPath();x.ellipse(ax+4,ay-pr,5,3,-0.6,0,7);x.fill()}
+  for(var k=snake.length-1;k>=0;k--){
+    var s=snake[k],t=1-k/Math.max(snake.length,8);
+    x.fillStyle='hsl('+(150-t*30)+',70%,'+(38+t*14)+'%)';GG.rr(x,s.x*C+1.5,s.y*C+1.5,C-3,C-3,k===0?8:6);x.fill();
+  }
+  var h=snake[0],cx=h.x*C+C/2,cy=h.y*C+C/2,ex=dir.x,ey=dir.y,px=-ey,py=ex;
+  x.fillStyle='#fff';[1,-1].forEach(function(sd){x.beginPath();x.arc(cx+ex*5+px*5*sd,cy+ey*5+py*5*sd,3.2,0,7);x.fill()});
+  x.fillStyle='#0b1220';[1,-1].forEach(function(sd){x.beginPath();x.arc(cx+ex*6.5+px*5*sd,cy+ey*6.5+py*5*sd,1.6,0,7);x.fill()});
+  if(state==='pause')GG.msg(x,W,H,'Paused','Press Space or Resume');
+}
+GG.keys({ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'pause',Enter:'start'},function(a,down){
+  if(!down)return;
+  if(a==='pause'){if(state==='run'||state==='pause')togglePause();else if(state==='idle'||state==='over')start();return}
+  if(a==='start'){if(state==='idle'||state==='over')start();return}
+  if((state==='idle'||state==='over')&&document.activeElement===cv){start();turn(a);return}
+  turn(a);
+},cv,function(){return state==='run'});
+GG.swipe(cv,function(d){if(state==='idle'||state==='over'){start()}turn(d)});
+GG.pad('pad',[{k:'left',t:'◀',l:'Left'},{k:'up',t:'▲',l:'Up'},{k:'down',t:'▼',l:'Down'},{k:'right',t:'▶',l:'Right'}],function(k,down){if(down){if(state==='idle'||state==='over')start();turn(k)}});
+document.querySelectorAll('#speeds button').forEach(function(b){b.addEventListener('click',function(){if(state==='run'||state==='pause')return;opt.speed=b.getAttribute('data-v');GM.set('gm-snake-opt-v1',opt);setUi()})});
+$('wrap').addEventListener('change',function(){if(state==='run'||state==='pause')return;opt.wrap=this.checked;GM.set('gm-snake-opt-v1',opt);setUi()});
+GG.autoPause(function(){if(state==='run')togglePause()});
+GG.dbg=function(){return {state:state,snake:snake,apple:apple,dir:dir,score:score,opt:opt}};
+GG.dbgApple=function(ax,ay){apple={x:ax,y:ay}};
+setUi();draw();
+
+});</script>
+</body>
+</html>

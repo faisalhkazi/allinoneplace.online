@@ -18,8 +18,8 @@ with sync_playwright() as p:
         pg.goto(B + path); pg.wait_for_timeout(500); return pg
     # ---- hub
     pg = page('')
-    chk('hub lists all tools', pg.locator('#grid .gm-card').count() == 10)
-    chk('hub filter chips', pg.locator('.gm-chip[data-c]').count() == 5)
+    chk('hub lists all tools', pg.locator('#grid .gm-card').count() == 13)
+    chk('hub filter chips', pg.locator('.gm-chip[data-c]').count() == 6)
     pg.click('.gm-chip[data-c=test]'); chk('filter shows only tests', pg.locator('#grid .gm-card:visible').count() == 4)
     chk('hub title', 'Gaming Tools' in pg.title())
     chk('header has Gaming Tools link', pg.locator('.aop-nav a.aop-gm').count() == 1)

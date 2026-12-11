@@ -1,0 +1,85 @@
+<div class="tt-card gm-tool" id="tool">
+  <div class="tt-grid">
+    <label class="tt-f"><span>From game</span><select id="from"></select></label>
+    <label class="tt-f"><span>To game</span><select id="to"></select></label>
+    <label class="tt-f"><span id="sensLbl">Current sensitivity</span><input id="sens" type="number" step="any" min="0" inputmode="decimal" value="0.4"></label>
+    <label class="tt-f"><span>Mouse DPI</span><input id="dpi" type="number" step="any" min="0" inputmode="numeric" value="800"></label>
+  </div>
+  <div class="tt-btns"><button type="button" class="tt-btn" id="swap">Swap games</button></div>
+  <div id="err" class="tt-err" role="alert"></div>
+  <div class="gm-stats" id="out" aria-live="polite">
+    <div><b id="oNew">-</b><span id="oNewL">Converted sensitivity</span></div>
+    <div><b id="oEdpi">-</b><span>eDPI (new game)</span></div>
+    <div><b id="oCm">-</b><span>cm per 360&deg;</span></div>
+    <div><b id="oIn">-</b><span>inches per 360&deg;</span></div>
+  </div>
+  <div class="tt-btns">
+    <button type="button" class="tt-btn pri" id="copyRes">Copy result</button>
+    <button type="button" class="tt-btn" id="copyNum">Copy sensitivity only</button>
+    <button type="button" class="tt-btn" id="copyLink">Copy link to this setup</button>
+  </div>
+  <p class="gm-note" id="gameNote"></p>
+</div>
+
+<h2>Popular conversions</h2>
+<div class="gm-presets" id="presets"></div>
+
+<h2>How the conversion works</h2>
+<p>Every game turns mouse movement into rotation using its own scale, called yaw: the number of degrees you turn for each mouse count at a sensitivity of 1. To keep the same physical distance for a 360&deg; turn, multiply your sensitivity by the old game&rsquo;s yaw and divide by the new game&rsquo;s yaw:</p>
+<p><code>new sensitivity = old sensitivity &times; old yaw &divide; new yaw</code></p>
+<p>Distance for a full turn follows from yaw, DPI and sensitivity: <code>inches per 360&deg; = 360 &divide; (DPI &times; sensitivity &times; yaw)</code>, and centimetres are inches &times; 2.54.</p>
+
+<h2>Game values used</h2>
+<div class="tt-tw"><table class="tt-t" id="yawTable"><thead><tr><th>Game</th><th>Yaw</th><th>Sensitivity entered as</th><th>Confidence</th></tr></thead><tbody></tbody></table></div>
+<p class="tt-note">Values are community-measured, not official. If you want to be certain, turn a full 360&deg; in the game, measure the distance with a ruler and compare with the cm/360&deg; shown here.</p>
+<!--SCRIPT-->
+var GAMES=[
+  {id:'valorant',name:'Valorant',yaw:0.07,unit:'sensitivity (e.g. 0.4)',conf:'High',dec:3,note:'Valorant uses a yaw of 0.07 and accepts sensitivity with decimals.'},
+  {id:'cs2',name:'CS2',yaw:0.022,unit:'sensitivity (e.g. 1.2)',conf:'High',dec:3,note:'CS2 uses the Source engine yaw of 0.022 (the m_yaw setting at its default).'},
+  {id:'apex',name:'Apex Legends',yaw:0.022,unit:'sensitivity (e.g. 1.5)',conf:'High',dec:3,note:'Apex Legends uses the same 0.022 yaw as CS2, so the numbers convert one to one.'},
+  {id:'fortnite',name:'Fortnite',yaw:0.005555,unit:'percent number (enter 8 for 8%)',conf:'Medium',dec:2,pct:true,note:'Fortnite shows sensitivity as a percentage. Enter the number without the % sign (8 for 8%). The yaw is a community figure, so check the cm/360 in game.'},
+  {id:'marvel',name:'Marvel Rivals',yaw:0.0176,unit:'sensitivity (e.g. 3)',conf:'Low',dec:3,note:'Sources disagree on Marvel Rivals. This page uses a yaw of 0.0176, which matches the 0.375 Overwatch-to-Marvel-Rivals multiplier players have measured. Verify with a 360 test before relying on it.'},
+  {id:'warzone',name:'Call of Duty: Warzone',yaw:0.0066,unit:'sensitivity (e.g. 6)',conf:'Medium-high',dec:3,note:'Warzone uses a yaw of 0.0066 at its default settings. Aim-down-sights multipliers are separate settings in the game.'}
+];
+var DEF_SENS={valorant:0.4,cs2:1.2,apex:1.5,fortnite:8,marvel:3,warzone:6};
+var PRESETS=[['valorant','cs2'],['cs2','valorant'],['valorant','apex'],['valorant','fortnite'],['valorant','marvel'],['valorant','warzone'],['cs2','apex'],['cs2','warzone'],['fortnite','valorant'],['apex','valorant']];
+var byId={};GAMES.forEach(function(g){byId[g.id]=g});
+var KEY='gm-sens-v1';
+var fromEl=$('from'),toEl=$('to'),sensEl=$('sens'),dpiEl=$('dpi');
+function fillSel(el){el.innerHTML=GAMES.map(function(g){return '<option value="'+g.id+'">'+esc(g.name)+'</option>'}).join('')}
+fillSel(fromEl);fillSel(toEl);
+$('yawTable').querySelector('tbody').innerHTML=GAMES.map(function(g){return '<tr><td>'+esc(g.name)+'</td><td>'+g.yaw+'</td><td>'+esc(g.unit)+'</td><td>'+g.conf+'</td></tr>'}).join('');
+$('presets').innerHTML=PRESETS.map(function(p,i){return '<button type="button" class="tt-btn" data-i="'+i+'">'+esc(byId[p[0]].name)+' &rarr; '+esc(byId[p[1]].name)+'</button>'}).join('');
+var cur={res:'',num:''};
+function calc(){
+  var f=byId[fromEl.value],t=byId[toEl.value],s=parseFloat(sensEl.value),d=parseFloat(dpiEl.value);
+  $('sensLbl').textContent='Current sensitivity in '+f.name;
+  $('oNewL').textContent='Converted sensitivity in '+t.name;
+  var note=t.note+(f.id!==t.id?' ':'');
+  if(f.id!==t.id&&(f.conf==='Low'||t.conf==='Low'||f.id==='marvel'||t.id==='marvel'))note+=' Marvel Rivals values are the least certain on this page.';
+  $('gameNote').textContent=note;$('gameNote').className='gm-note'+(t.conf==='Low'||f.conf==='Low'?' gm-warn':'');
+  var bad=!(s>0)||!(d>0);
+  $('err').textContent=bad?'Enter a sensitivity and a DPI above zero.':'';
+  GM.setQuery({from:fromEl.value,to:toEl.value,sens:sensEl.value,dpi:dpiEl.value});
+  GM.set(KEY,{from:fromEl.value,to:toEl.value,sens:sensEl.value,dpi:dpiEl.value});
+  if(bad){['oNew','oEdpi','oCm','oIn'].forEach(function(i){$(i).textContent='-'});cur.res=cur.num='';return}
+  var ns=s*f.yaw/t.yaw;
+  var inch=360/(d*s*f.yaw),cm=inch*2.54,edpi=d*ns;
+  var nsTxt=GM.fmt(ns,t.dec)+(t.pct?'%':'');
+  $('oNew').textContent=nsTxt;$('oEdpi').textContent=GM.fmt(edpi,1);$('oCm').textContent=GM.fmt(cm,2);$('oIn').textContent=GM.fmt(inch,2);
+  cur.num=GM.fmt(ns,t.dec);
+  cur.res=f.name+' '+GM.fmt(s,f.dec)+(f.pct?'%':'')+' @ '+GM.fmt(d,0)+' DPI = '+t.name+' '+nsTxt+' @ '+GM.fmt(d,0)+' DPI ('+GM.fmt(cm,2)+' cm/360, '+GM.fmt(inch,2)+' in/360, eDPI '+GM.fmt(edpi,1)+')';
+}
+/* start from the link, then saved values, then defaults */
+var q=GM.query(),saved=GM.get(KEY,null)||{};
+function pick(k,def){var v=q[k]!=null?q[k]:saved[k];return v!=null&&v!==''?v:def}
+var f0=pick('from','valorant'),t0=pick('to','cs2');
+fromEl.value=byId[f0]?f0:'valorant';toEl.value=byId[t0]?t0:'cs2';
+sensEl.value=pick('sens','0.4');dpiEl.value=pick('dpi','800');
+['input','change'].forEach(function(ev){[fromEl,toEl,sensEl,dpiEl].forEach(function(el){el.addEventListener(ev,calc)})});
+$('swap').addEventListener('click',function(){var a=fromEl.value;fromEl.value=toEl.value;toEl.value=a;if(cur.num)sensEl.value=cur.num;calc()});
+$('presets').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var p=PRESETS[+b.getAttribute('data-i')];var prevFrom=fromEl.value;fromEl.value=p[0];toEl.value=p[1];if(prevFrom!==p[0])sensEl.value=DEF_SENS[p[0]];calc()});
+$('copyRes').addEventListener('click',function(){if(cur.res)GM.copy(cur.res,this)});
+$('copyNum').addEventListener('click',function(){if(cur.num)GM.copy(cur.num,this)});
+$('copyLink').addEventListener('click',function(){GM.copy(location.href,this)});
+calc();

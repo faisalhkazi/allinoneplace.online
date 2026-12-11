@@ -11,6 +11,7 @@ window.AOP_CATEGORIES = [
   {id:'qa',          name:'QA & Testing',     blurb:'Test cases, bug reports, test data and SQL.'},
   {id:'career',      name:'Career',           blurb:'Resume builder, analyzer and interview prep.'},
   {id:'teacher',     name:'Teacher Toolkit',  blurb:'Report cards, ID cards, learning games and daily classroom tools.'},
+  {id:'gaming',      name:'Gaming Tools',     blurb:'Sensitivity converter, crosshair generator and more for players.'},
   {id:'islamic',     name:'Islamic',          blurb:'Zakat, prayer, Quran, Hadith and daily duas.'},
   {id:'create',      name:'Create & Learn',   blurb:'Website builder, templates, education and AI tool picks.'}
 ];
@@ -120,6 +121,10 @@ window.AOP_TOOLS = [
   {n:'Lesson Plan Template', d:'Lesson plans to print or download as a Word file.', c:'teacher', u:'tools/lesson-plan-template/', k:'lesson plan template teacher objectives docx', added:'2026-12-05'},
   {n:'Parent Message Templates', d:'Ready messages for parents in English and Hindi.', c:'teacher', u:'tools/parent-message-templates/', k:'parent message whatsapp sms template notice', added:'2026-12-05'},
   {n:'Worksheet and Quiz Maker', d:'Worksheets with an answer key from your own questions.', c:'teacher', u:'tools/worksheet-quiz-maker/', k:'worksheet quiz question paper test mcq answer key', added:'2026-12-05'},
+
+  // Gaming
+  {n:'FPS Sensitivity Converter', d:'Convert sensitivity between Valorant, CS2, Apex, Fortnite and more. Shows eDPI and cm/360.', c:'gaming', u:'gaming/sensitivity-converter/', k:'edpi dpi mouse aim valorant cs2 apex fortnite warzone marvel rivals sens', added:'2026-12-11', pop:1},
+  {n:'Valorant & CS2 Crosshair Generator', d:'Design a crosshair with a live preview and copy the settings.', c:'gaming', u:'gaming/crosshair-generator/', k:'crosshair valorant cs2 console commands reticle aim', added:'2026-12-11', pop:1},
 
   // Create & Learn
   {n:'Website Builder', d:'Start a site from a ready-made template.', c:'create', u:'website-builder.html', k:'template html', added:'2026-09-27'},

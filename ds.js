@@ -22,6 +22,7 @@ var P={
  qa:'<path d="M9 4h6M10 4v3M14 4v3"/><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M3 12h4M17 12h4M4 18l3-2M20 18l-3-2"/>',
  teacher:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
  career:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',
+ gaming:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15.5 11h.01M18 14h.01"/>',
  islamic:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
  create:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>'
 };
@@ -43,7 +44,7 @@ function renderHeader(){
   var links=NAV_CATS.map(function(id){return '<a href="/?c='+id+'#browse">'+esc(catName[id])+'</a>'}).join('');
   host.outerHTML='<header class="aop-header"><div class="wrap">'+
    '<a class="aop-brand" href="/" aria-label="Free Tool Hubs home"><img src="/assets/favicon.svg" alt="" width="28" height="28"><span>Free Tool Hubs</span></a>'+
-   '<nav class="aop-nav" id="aopNav" aria-label="Primary"><a href="/#browse" '+(page==='index.html'?'aria-current="page"':'')+'>All tools</a>'+links+'<a class="aop-hl" href="/resume-builder.html">Free ATS Resume</a><a class="aop-tt" href="/teacher-toolkit/">Teacher Toolkit</a>'+(CFG.youtube?'<a class="aop-yt" href="'+esc(CFG.youtube)+'" target="_blank" rel="noopener">&#9654; YouTube</a>':'')+'</nav>'+
+   '<nav class="aop-nav" id="aopNav" aria-label="Primary"><a href="/#browse" '+(page==='index.html'?'aria-current="page"':'')+'>All tools</a>'+links+'<a class="aop-hl" href="/resume-builder.html">Free ATS Resume</a><a class="aop-tt" href="/teacher-toolkit/">Teacher Toolkit</a><a class="aop-gm" href="/gaming/">Gaming Tools</a>'+(CFG.youtube?'<a class="aop-yt" href="'+esc(CFG.youtube)+'" target="_blank" rel="noopener">&#9654; YouTube</a>':'')+'</nav>'+
    '<a class="aop-icon-btn" href="/dashboard/" aria-label="Your dashboard: favorites and history" title="Your dashboard">'+ICON_STAR+'</a>'+
    '<button class="aop-icon-btn" id="aopSearchBtn" type="button" aria-label="Search tools">'+ICON_SEARCH+'</button>'+
    '<button class="aop-icon-btn" id="aopTheme" type="button" aria-label="Toggle light and dark mode"></button>'+
@@ -184,7 +185,7 @@ function renderBrowse(){
   $$('#chips .chip').forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-c')===activeCat))});
   var cnt=$('#browseCount');if(cnt)cnt.textContent=list.length+' tool'+(list.length===1?'':'s');
 }
-var CAT_IMG={calculators:'calculators',business:'business',finance:'loans',developer:'developer',website:'website-tools',qa:'testing',career:'career',teacher:'teacher',islamic:'islamic',create:'templates'};
+var CAT_IMG={calculators:'calculators',business:'business',finance:'loans',developer:'developer',website:'website-tools',qa:'testing',career:'career',teacher:'teacher',gaming:'developer',islamic:'islamic',create:'templates'};
 var expanded=false,LIMIT=12;
 function showBrowse(scroll){var b=$('#browse');if(!b)return;b.hidden=false;if(scroll)b.scrollIntoView({behavior:'smooth'})}
 function initHome(){

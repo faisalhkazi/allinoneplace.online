@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valorant &amp; CS2 Crosshair Generator with Live Preview | Free Tool Hubs</title>
+<meta name="description" content="Free crosshair generator for Valorant and CS2. Live preview on light, dark and bright backgrounds. Copy your Valorant settings or CS2 console commands in one click.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/crosshair-generator/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valorant &amp; CS2 Crosshair Generator with Live Preview | Free Tool Hubs">
+<meta property="og:description" content="Free crosshair generator for Valorant and CS2. Live preview on light, dark and bright backgrounds. Copy your Valorant settings or CS2 console commands in one click.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/crosshair-generator/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Valorant & CS2 Crosshair Generator", "url": "https://freetoolhubs.in/gaming/crosshair-generator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is there no Valorant profile code?", "acceptedAnswer": {"@type": "Answer", "text": "Riot has not published the format of its import codes, so a code made from guesswork could fail or change your crosshair in unexpected ways. The settings list uses the same names and ranges as the game menu, so you can enter it by hand in under a minute."}}, {"@type": "Question", "name": "How do I use the CS2 commands?", "acceptedAnswer": {"@type": "Answer", "text": "Open the developer console in CS2 (you may need to enable it in the game settings), paste the single-line command and press Enter. To keep it, add the commands to your autoexec.cfg file."}}, {"@type": "Question", "name": "Is the preview exactly what I will see in game?", "acceptedAnswer": {"@type": "Answer", "text": "It is close, but not pixel perfect. The preview is zoomed in so the shapes are easy to see, and each game scales its crosshair with screen resolution. Check the result in a practice range and fine-tune."}}, {"@type": "Question", "name": "Which colour is best?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a colour that stands out on the maps you play. Bright green, cyan and magenta are popular because they are rare in environments. Use the backgrounds in the preview to test."}}, {"@type": "Question", "name": "Is my crosshair saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your last design is remembered on this device only, using local storage. Nothing is uploaded."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"Valorant &amp; CS2 Crosshair Generator","item":"https://freetoolhubs.in/gaming/crosshair-generator/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-crosshair-generator">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">Valorant &amp; CS2 Crosshair Generator</li></ol>
+<h1>Valorant &amp; CS2 Crosshair Generator</h1>
+<p>Design a crosshair and see it on light, dark and bright backgrounds before you play. Choose Valorant or CS2, adjust the colour, centre dot, lines and outline, then copy the exact settings. For CS2 you get console commands to paste in. For Valorant you get a clear settings list to match in the game's crosshair menu.</p>
+<p class="gm-note">Best on a desktop or laptop with a mouse. It also works on touch screens, but the measurements are most useful with the hardware you play on.</p>
+<div class="tt-card gm-tool" id="tool">
+  <div class="tt-seg" role="group" aria-label="Game"><button type="button" id="mV" class="on" aria-pressed="true">Valorant</button><button type="button" id="mC" aria-pressed="false">CS2</button></div>
+  <div class="gm-bgs" role="group" aria-label="Preview background">
+    <button type="button" class="gm-chip" data-bg="dark" aria-pressed="true">Dark</button>
+    <button type="button" class="gm-chip" data-bg="light" aria-pressed="false">Light</button>
+    <button type="button" class="gm-chip" data-bg="bright" aria-pressed="false">Bright</button>
+  </div>
+  <canvas id="cv" class="gm-canvas" width="720" height="360" role="img" aria-label="Crosshair preview"></canvas>
+  <p class="tt-note">The preview is zoomed in 4&times; and approximate. Check the result in a practice range.</p>
+
+  <div class="gm-presets" id="pre"></div>
+
+  <h2>Crosshair settings</h2>
+  <div class="gm-ctl" id="ctl">
+    <h3>Colour and outline</h3>
+    <label><span>Colour</span><input type="color" id="col" value="#00ffff" style="width:100%;height:42px"></label>
+    <label class="tt-chk"><input type="checkbox" id="olOn" checked> Outline</label>
+    <label><span>Outline opacity <b id="olOpV"></b></span><input type="range" id="olOp" min="0" max="1" step="0.05"></label>
+    <label><span>Outline thickness <b id="olThV"></b></span><input type="range" id="olTh" min="1" max="3" step="1"></label>
+
+    <h3>Centre dot</h3>
+    <label class="tt-chk"><input type="checkbox" id="dotOn"> Centre dot</label>
+    <label><span>Dot size <b id="dotSzV"></b></span><input type="range" id="dotSz" min="1" max="6" step="1"></label>
+    <label><span>Dot opacity <b id="dotOpV"></b></span><input type="range" id="dotOp" min="0" max="1" step="0.05"></label>
+
+    <h3 id="h1">Inner lines</h3>
+    <label><span id="lenL">Length <b id="inLenV"></b></span><input type="range" id="inLen" min="0" max="20" step="1"></label>
+    <label><span>Thickness <b id="inThV"></b></span><input type="range" id="inTh" min="0" max="10" step="1"></label>
+    <label><span id="offL">Offset <b id="inOffV"></b></span><input type="range" id="inOff" min="0" max="20" step="1"></label>
+    <label id="inOpW"><span>Opacity <b id="inOpV"></b></span><input type="range" id="inOp" min="0" max="1" step="0.05"></label>
+    <label class="tt-chk" id="tW"><input type="checkbox" id="tStyle"> T-style (no top line)</label>
+
+    <div id="outerBox" style="grid-column:1/-1">
+      <div class="gm-ctl">
+        <h3>Outer lines</h3>
+        <label class="tt-chk"><input type="checkbox" id="outOn"> Show outer lines</label>
+        <label><span>Length <b id="outLenV"></b></span><input type="range" id="outLen" min="0" max="20" step="1"></label>
+        <label><span>Thickness <b id="outThV"></b></span><input type="range" id="outTh" min="0" max="10" step="1"></label>
+        <label><span>Offset <b id="outOffV"></b></span><input type="range" id="outOff" min="0" max="40" step="1"></label>
+        <label><span>Opacity <b id="outOpV"></b></span><input type="range" id="outOp" min="0" max="1" step="0.05"></label>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="resH">Valorant settings</h2>
+  <p class="tt-note" id="resHint"></p>
+  <pre class="gm-pre" id="res" tabindex="0"></pre>
+  <div class="tt-btns"><button type="button" class="tt-btn pri" id="cp">Copy</button><button type="button" class="tt-btn" id="reset">Reset to defaults</button></div>
+</div>
+
+<h2>How to use it</h2>
+<ol><li>Pick <strong>Valorant</strong> or <strong>CS2</strong> at the top.</li><li>Change the colour, centre dot, line length, thickness, gap and outline. The preview updates as you move each control.</li><li>Switch the preview background to check that the crosshair is visible on light, dark and bright maps.</li><li>For CS2, copy the console commands and paste them into the in-game console. For Valorant, copy the settings list and enter the values in Settings, then Crosshair.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>Why is there no Valorant profile code?</summary><p>Riot has not published the format of its import codes, so a code made from guesswork could fail or change your crosshair in unexpected ways. The settings list uses the same names and ranges as the game menu, so you can enter it by hand in under a minute.</p></details><details><summary>How do I use the CS2 commands?</summary><p>Open the developer console in CS2 (you may need to enable it in the game settings), paste the single-line command and press Enter. To keep it, add the commands to your autoexec.cfg file.</p></details><details><summary>Is the preview exactly what I will see in game?</summary><p>It is close, but not pixel perfect. The preview is zoomed in so the shapes are easy to see, and each game scales its crosshair with screen resolution. Check the result in a practice range and fine-tune.</p></details><details><summary>Which colour is best?</summary><p>Pick a colour that stands out on the maps you play. Bright green, cyan and magenta are popular because they are rare in environments. Use the backgrounds in the preview to test.</p></details><details><summary>Is my crosshair saved?</summary><p>Your last design is remembered on this device only, using local storage. Nothing is uploaded.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/sensitivity-converter/"><b>FPS Sensitivity Converter &amp; eDPI Calculator</b><span>Convert mouse sensitivity between Valorant, CS2, Apex, Fortnite, Marvel Rivals and Warzone. See eDPI and cm/360.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+var KEY='gm-crosshair-v1';
+var DEF={mode:'valorant',bg:'dark',col:'#00ffff',olOn:true,olOp:0.5,olTh:1,dotOn:false,dotSz:2,dotOp:1,
+  inLen:4,inTh:2,inOff:2,inOp:1,tStyle:false,outOn:false,outLen:2,outTh:2,outOff:10,outOp:0.35,
+  cSize:5,cTh:1,cGap:-1,cAlpha:255};
+var st=Object.assign({},DEF,GM.get(KEY,{}));
+/* CS2 mode reuses: inLen=size, inTh=thickness, inOff=gap (-5..5), inOp stored as cAlpha */
+var BG={dark:'#14171c',light:'#e9edf0',bright:'#ffd23f'};
+var ids=['col','olOn','olOp','olTh','dotOn','dotSz','dotOp','inLen','inTh','inOff','inOp','tStyle','outOn','outLen','outTh','outOff','outOp'];
+var cv=$('cv'),cx=cv.getContext('2d'),Z=4;
+function mode(){return st.mode}
+function rgb(h){var n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]}
+function rgba(h,a){var c=rgb(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+function rect(x,y,w,h,fill,ol,olc,olt){
+  if(ol){cx.fillStyle=olc;cx.fillRect(x-olt*Z,y-olt*Z,w+2*olt*Z,h+2*olt*Z)}
+  cx.fillStyle=fill;cx.fillRect(x,y,w,h)
+}
+function lines(len,th,off,op,col,ol,olc,olt,noTop){
+  if(len<=0||th<=0)return;
+  var cxn=cv.width/2,cyn=cv.height/2,L=len*Z,T=th*Z,O=off*Z,f=rgba(col,op);
+  var segs=[[cxn+O,cyn-T/2,L,T],[cxn-O-L,cyn-T/2,L,T],[cxn-T/2,cyn+O,T,L]];
+  if(!noTop)segs.push([cxn-T/2,cyn-O-L,T,L]);
+  if(ol){segs.forEach(function(s){cx.fillStyle=olc;cx.fillRect(s[0]-olt*Z,s[1]-olt*Z,s[2]+2*olt*Z,s[3]+2*olt*Z)})}
+  segs.forEach(function(s){cx.fillStyle=f;cx.fillRect(s[0],s[1],s[2],s[3])});
+}
+function draw(){
+  cx.fillStyle=BG[st.bg];cx.fillRect(0,0,cv.width,cv.height);
+  var olc='rgba(0,0,0,'+st.olOp+')',cs=mode()==='cs2';
+  var len,th,off,op,tS;
+  if(cs){len=st.inLen;th=st.inTh;off=Math.max(0,st.inOff+4);op=st.cAlpha/255;tS=st.tStyle}
+  else{len=st.inLen;th=st.inTh;off=st.inOff;op=st.inOp;tS=false}
+  /* outline of dot first, then lines, then dot */
+  lines(len,th,off,op,st.col,st.olOn,olc,st.olTh,tS);
+  if(!cs&&st.outOn)lines(st.outLen,st.outTh,st.outOff,st.outOp,st.col,st.olOn,olc,st.olTh,false);
+  if(st.dotOn){var s=st.dotSz*Z,x=cv.width/2-s/2,y=cv.height/2-s/2;if(st.olOn){cx.fillStyle=olc;cx.fillRect(x-st.olTh*Z,y-st.olTh*Z,s+2*st.olTh*Z,s+2*st.olTh*Z)}cx.fillStyle=rgba(st.col,cs?op:st.dotOp);cx.fillRect(x,y,s,s)}
+}
+function f2(n){return GM.fmt(n,2)}
+function out(){
+  var cs=mode()==='cs2',c=rgb(st.col),r;
+  if(cs){
+    var cmds=['cl_crosshairstyle 4','cl_crosshairsize '+st.inLen,'cl_crosshairthickness '+st.inTh,'cl_crosshairgap '+st.inOff,
+      'cl_crosshairdot '+(st.dotOn?1:0),'cl_crosshair_drawoutline '+(st.olOn?1:0),'cl_crosshair_outlinethickness '+st.olTh,
+      'cl_crosshaircolor 5','cl_crosshaircolor_r '+c[0],'cl_crosshaircolor_g '+c[1],'cl_crosshaircolor_b '+c[2],
+      'cl_crosshairalpha '+st.cAlpha,'cl_crosshair_t '+(st.tStyle?1:0),'cl_crosshairgap_useweaponvalue 0'];
+    r=cmds.join('; ');
+    $('resH').textContent='CS2 console commands';
+    $('resHint').textContent='Open the in-game console, paste the whole line and press Enter. To keep it every session, add the commands to your autoexec.cfg.';
+  }else{
+    r=['Crosshair colour: Custom, '+st.col.toUpperCase(),
+      'Outlines: '+(st.olOn?'On, opacity '+f2(st.olOp)+', thickness '+st.olTh:'Off'),
+      'Centre dot: '+(st.dotOn?'On, opacity '+f2(st.dotOp)+', thickness '+st.dotSz:'Off'),
+      'Inner lines: '+(st.inLen>0&&st.inTh>0?'On, opacity '+f2(st.inOp)+', length '+st.inLen+', thickness '+st.inTh+', offset '+st.inOff:'Off'),
+      'Outer lines: '+(st.outOn?'On, opacity '+f2(st.outOp)+', length '+st.outLen+', thickness '+st.outTh+', offset '+st.outOff:'Off')].join('\n');
+    $('resH').textContent='Valorant settings';
+    $('resHint').textContent='In Valorant open Settings, then Crosshair, and enter these values. Use the same names in the General, Inner Lines and Outer Lines sections.';
+  }
+  $('res').textContent=r;return r;
+}
+function sync(){
+  var cs=mode()==='cs2';
+  $('mV').className=cs?'':'on';$('mC').className=cs?'on':'';$('mV').setAttribute('aria-pressed',String(!cs));$('mC').setAttribute('aria-pressed',String(cs));
+  $('h1').textContent=cs?'Lines':'Inner lines';
+  $('outerBox').style.display=cs?'none':'';
+  $('inOpW').style.display=cs?'none':'';
+  $('tW').style.display=cs?'':'none';
+  var lenIn=$('inLen'),offIn=$('inOff'),thIn=$('inTh');
+  if(cs){lenIn.max=15;offIn.min=-5;offIn.max=5;offIn.step=0.5;thIn.max=6}else{lenIn.max=20;offIn.min=0;offIn.max=20;offIn.step=1;thIn.max=10}
+  $('lenL').firstChild.textContent=cs?'Size ':'Length ';$('offL').firstChild.textContent=cs?'Gap ':'Offset ';
+  ids.forEach(function(i){var el=$(i);if(!el)return;if(el.type==='checkbox')el.checked=!!st[i];else el.value=st[i]});
+  ['olOp','olTh','dotSz','dotOp','inLen','inTh','inOff','inOp','outLen','outTh','outOff','outOp'].forEach(function(i){var v=$(i+'V');if(v)v.textContent=GM.fmt(+st[i],2)});
+  document.querySelectorAll('[data-bg]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-bg')===st.bg))});
+  draw();out();GM.set(KEY,st);
+}
+ids.forEach(function(i){var el=$(i);el.addEventListener('input',function(){
+  var v=el.type==='checkbox'?el.checked:(el.type==='range'?parseFloat(el.value):el.value);
+  st[i]=v;sync()})});
+$('mV').addEventListener('click',function(){st.mode='valorant';fix();sync()});
+$('mC').addEventListener('click',function(){st.mode='cs2';fix();sync()});
+function fix(){ /* keep values inside each game's range when switching */
+  if(st.mode==='cs2'){st.inLen=Math.min(st.inLen,15);st.inTh=Math.min(st.inTh,6);st.inOff=Math.max(-5,Math.min(5,st.inOff-2))}
+  else{st.inOff=Math.max(0,st.inOff+2)}
+}
+document.querySelectorAll('[data-bg]').forEach(function(b){b.addEventListener('click',function(){st.bg=b.getAttribute('data-bg');sync()})});
+var PRES=[
+  {n:'Classic cross',v:{dotOn:false,inLen:5,inTh:1,inOff:3,outOn:false,tStyle:false}},
+  {n:'Small gap',v:{dotOn:false,inLen:4,inTh:2,inOff:2,outOn:false,tStyle:false}},
+  {n:'Dot only',v:{dotOn:true,dotSz:3,inLen:0,inTh:0,outOn:false}},
+  {n:'Dot and cross',v:{dotOn:true,dotSz:2,inLen:3,inTh:2,inOff:4,outOn:false}},
+  {n:'T-shape',v:{dotOn:false,inLen:5,inTh:2,inOff:3,tStyle:true,outOn:false}}
+];
+$('pre').innerHTML='<strong style="align-self:center">Quick styles:</strong>'+PRES.map(function(p,i){return '<button type="button" class="tt-btn" data-i="'+i+'">'+p.n+'</button>'}).join('');
+$('pre').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var p=PRES[+b.getAttribute('data-i')].v;Object.keys(p).forEach(function(k){st[k]=p[k]});
+  if(st.mode==='cs2'){st.inOff=Math.max(-5,Math.min(5,(p.inOff!=null?p.inOff:st.inOff)-3));st.inLen=Math.min(st.inLen,15)}
+  sync()});
+$('cp').addEventListener('click',function(){GM.copy(out(),this)});
+$('reset').addEventListener('click',function(){var m=st.mode,b=st.bg;st=Object.assign({},DEF,{mode:m,bg:b});fix();sync()});
+sync();
+
+});</script>
+</body>
+</html>

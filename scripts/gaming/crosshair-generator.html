@@ -1,0 +1,146 @@
+<div class="tt-card gm-tool" id="tool">
+  <div class="tt-seg" role="group" aria-label="Game"><button type="button" id="mV" class="on" aria-pressed="true">Valorant</button><button type="button" id="mC" aria-pressed="false">CS2</button></div>
+  <div class="gm-bgs" role="group" aria-label="Preview background">
+    <button type="button" class="gm-chip" data-bg="dark" aria-pressed="true">Dark</button>
+    <button type="button" class="gm-chip" data-bg="light" aria-pressed="false">Light</button>
+    <button type="button" class="gm-chip" data-bg="bright" aria-pressed="false">Bright</button>
+  </div>
+  <canvas id="cv" class="gm-canvas" width="720" height="360" role="img" aria-label="Crosshair preview"></canvas>
+  <p class="tt-note">The preview is zoomed in 4&times; and approximate. Check the result in a practice range.</p>
+
+  <div class="gm-presets" id="pre"></div>
+
+  <h2>Crosshair settings</h2>
+  <div class="gm-ctl" id="ctl">
+    <h3>Colour and outline</h3>
+    <label><span>Colour</span><input type="color" id="col" value="#00ffff" style="width:100%;height:42px"></label>
+    <label class="tt-chk"><input type="checkbox" id="olOn" checked> Outline</label>
+    <label><span>Outline opacity <b id="olOpV"></b></span><input type="range" id="olOp" min="0" max="1" step="0.05"></label>
+    <label><span>Outline thickness <b id="olThV"></b></span><input type="range" id="olTh" min="1" max="3" step="1"></label>
+
+    <h3>Centre dot</h3>
+    <label class="tt-chk"><input type="checkbox" id="dotOn"> Centre dot</label>
+    <label><span>Dot size <b id="dotSzV"></b></span><input type="range" id="dotSz" min="1" max="6" step="1"></label>
+    <label><span>Dot opacity <b id="dotOpV"></b></span><input type="range" id="dotOp" min="0" max="1" step="0.05"></label>
+
+    <h3 id="h1">Inner lines</h3>
+    <label><span id="lenL">Length <b id="inLenV"></b></span><input type="range" id="inLen" min="0" max="20" step="1"></label>
+    <label><span>Thickness <b id="inThV"></b></span><input type="range" id="inTh" min="0" max="10" step="1"></label>
+    <label><span id="offL">Offset <b id="inOffV"></b></span><input type="range" id="inOff" min="0" max="20" step="1"></label>
+    <label id="inOpW"><span>Opacity <b id="inOpV"></b></span><input type="range" id="inOp" min="0" max="1" step="0.05"></label>
+    <label class="tt-chk" id="tW"><input type="checkbox" id="tStyle"> T-style (no top line)</label>
+
+    <div id="outerBox" style="grid-column:1/-1">
+      <div class="gm-ctl">
+        <h3>Outer lines</h3>
+        <label class="tt-chk"><input type="checkbox" id="outOn"> Show outer lines</label>
+        <label><span>Length <b id="outLenV"></b></span><input type="range" id="outLen" min="0" max="20" step="1"></label>
+        <label><span>Thickness <b id="outThV"></b></span><input type="range" id="outTh" min="0" max="10" step="1"></label>
+        <label><span>Offset <b id="outOffV"></b></span><input type="range" id="outOff" min="0" max="40" step="1"></label>
+        <label><span>Opacity <b id="outOpV"></b></span><input type="range" id="outOp" min="0" max="1" step="0.05"></label>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="resH">Valorant settings</h2>
+  <p class="tt-note" id="resHint"></p>
+  <pre class="gm-pre" id="res" tabindex="0"></pre>
+  <div class="tt-btns"><button type="button" class="tt-btn pri" id="cp">Copy</button><button type="button" class="tt-btn" id="reset">Reset to defaults</button></div>
+</div>
+<!--SCRIPT-->
+var KEY='gm-crosshair-v1';
+var DEF={mode:'valorant',bg:'dark',col:'#00ffff',olOn:true,olOp:0.5,olTh:1,dotOn:false,dotSz:2,dotOp:1,
+  inLen:4,inTh:2,inOff:2,inOp:1,tStyle:false,outOn:false,outLen:2,outTh:2,outOff:10,outOp:0.35,
+  cSize:5,cTh:1,cGap:-1,cAlpha:255};
+var st=Object.assign({},DEF,GM.get(KEY,{}));
+/* CS2 mode reuses: inLen=size, inTh=thickness, inOff=gap (-5..5), inOp stored as cAlpha */
+var BG={dark:'#14171c',light:'#e9edf0',bright:'#ffd23f'};
+var ids=['col','olOn','olOp','olTh','dotOn','dotSz','dotOp','inLen','inTh','inOff','inOp','tStyle','outOn','outLen','outTh','outOff','outOp'];
+var cv=$('cv'),cx=cv.getContext('2d'),Z=4;
+function mode(){return st.mode}
+function rgb(h){var n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]}
+function rgba(h,a){var c=rgb(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+function rect(x,y,w,h,fill,ol,olc,olt){
+  if(ol){cx.fillStyle=olc;cx.fillRect(x-olt*Z,y-olt*Z,w+2*olt*Z,h+2*olt*Z)}
+  cx.fillStyle=fill;cx.fillRect(x,y,w,h)
+}
+function lines(len,th,off,op,col,ol,olc,olt,noTop){
+  if(len<=0||th<=0)return;
+  var cxn=cv.width/2,cyn=cv.height/2,L=len*Z,T=th*Z,O=off*Z,f=rgba(col,op);
+  var segs=[[cxn+O,cyn-T/2,L,T],[cxn-O-L,cyn-T/2,L,T],[cxn-T/2,cyn+O,T,L]];
+  if(!noTop)segs.push([cxn-T/2,cyn-O-L,T,L]);
+  if(ol){segs.forEach(function(s){cx.fillStyle=olc;cx.fillRect(s[0]-olt*Z,s[1]-olt*Z,s[2]+2*olt*Z,s[3]+2*olt*Z)})}
+  segs.forEach(function(s){cx.fillStyle=f;cx.fillRect(s[0],s[1],s[2],s[3])});
+}
+function draw(){
+  cx.fillStyle=BG[st.bg];cx.fillRect(0,0,cv.width,cv.height);
+  var olc='rgba(0,0,0,'+st.olOp+')',cs=mode()==='cs2';
+  var len,th,off,op,tS;
+  if(cs){len=st.inLen;th=st.inTh;off=Math.max(0,st.inOff+4);op=st.cAlpha/255;tS=st.tStyle}
+  else{len=st.inLen;th=st.inTh;off=st.inOff;op=st.inOp;tS=false}
+  /* outline of dot first, then lines, then dot */
+  lines(len,th,off,op,st.col,st.olOn,olc,st.olTh,tS);
+  if(!cs&&st.outOn)lines(st.outLen,st.outTh,st.outOff,st.outOp,st.col,st.olOn,olc,st.olTh,false);
+  if(st.dotOn){var s=st.dotSz*Z,x=cv.width/2-s/2,y=cv.height/2-s/2;if(st.olOn){cx.fillStyle=olc;cx.fillRect(x-st.olTh*Z,y-st.olTh*Z,s+2*st.olTh*Z,s+2*st.olTh*Z)}cx.fillStyle=rgba(st.col,cs?op:st.dotOp);cx.fillRect(x,y,s,s)}
+}
+function f2(n){return GM.fmt(n,2)}
+function out(){
+  var cs=mode()==='cs2',c=rgb(st.col),r;
+  if(cs){
+    var cmds=['cl_crosshairstyle 4','cl_crosshairsize '+st.inLen,'cl_crosshairthickness '+st.inTh,'cl_crosshairgap '+st.inOff,
+      'cl_crosshairdot '+(st.dotOn?1:0),'cl_crosshair_drawoutline '+(st.olOn?1:0),'cl_crosshair_outlinethickness '+st.olTh,
+      'cl_crosshaircolor 5','cl_crosshaircolor_r '+c[0],'cl_crosshaircolor_g '+c[1],'cl_crosshaircolor_b '+c[2],
+      'cl_crosshairalpha '+st.cAlpha,'cl_crosshair_t '+(st.tStyle?1:0),'cl_crosshairgap_useweaponvalue 0'];
+    r=cmds.join('; ');
+    $('resH').textContent='CS2 console commands';
+    $('resHint').textContent='Open the in-game console, paste the whole line and press Enter. To keep it every session, add the commands to your autoexec.cfg.';
+  }else{
+    r=['Crosshair colour: Custom, '+st.col.toUpperCase(),
+      'Outlines: '+(st.olOn?'On, opacity '+f2(st.olOp)+', thickness '+st.olTh:'Off'),
+      'Centre dot: '+(st.dotOn?'On, opacity '+f2(st.dotOp)+', thickness '+st.dotSz:'Off'),
+      'Inner lines: '+(st.inLen>0&&st.inTh>0?'On, opacity '+f2(st.inOp)+', length '+st.inLen+', thickness '+st.inTh+', offset '+st.inOff:'Off'),
+      'Outer lines: '+(st.outOn?'On, opacity '+f2(st.outOp)+', length '+st.outLen+', thickness '+st.outTh+', offset '+st.outOff:'Off')].join('\n');
+    $('resH').textContent='Valorant settings';
+    $('resHint').textContent='In Valorant open Settings, then Crosshair, and enter these values. Use the same names in the General, Inner Lines and Outer Lines sections.';
+  }
+  $('res').textContent=r;return r;
+}
+function sync(){
+  var cs=mode()==='cs2';
+  $('mV').className=cs?'':'on';$('mC').className=cs?'on':'';$('mV').setAttribute('aria-pressed',String(!cs));$('mC').setAttribute('aria-pressed',String(cs));
+  $('h1').textContent=cs?'Lines':'Inner lines';
+  $('outerBox').style.display=cs?'none':'';
+  $('inOpW').style.display=cs?'none':'';
+  $('tW').style.display=cs?'':'none';
+  var lenIn=$('inLen'),offIn=$('inOff'),thIn=$('inTh');
+  if(cs){lenIn.max=15;offIn.min=-5;offIn.max=5;offIn.step=0.5;thIn.max=6}else{lenIn.max=20;offIn.min=0;offIn.max=20;offIn.step=1;thIn.max=10}
+  $('lenL').firstChild.textContent=cs?'Size ':'Length ';$('offL').firstChild.textContent=cs?'Gap ':'Offset ';
+  ids.forEach(function(i){var el=$(i);if(!el)return;if(el.type==='checkbox')el.checked=!!st[i];else el.value=st[i]});
+  ['olOp','olTh','dotSz','dotOp','inLen','inTh','inOff','inOp','outLen','outTh','outOff','outOp'].forEach(function(i){var v=$(i+'V');if(v)v.textContent=GM.fmt(+st[i],2)});
+  document.querySelectorAll('[data-bg]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-bg')===st.bg))});
+  draw();out();GM.set(KEY,st);
+}
+ids.forEach(function(i){var el=$(i);el.addEventListener('input',function(){
+  var v=el.type==='checkbox'?el.checked:(el.type==='range'?parseFloat(el.value):el.value);
+  st[i]=v;sync()})});
+$('mV').addEventListener('click',function(){st.mode='valorant';fix();sync()});
+$('mC').addEventListener('click',function(){st.mode='cs2';fix();sync()});
+function fix(){ /* keep values inside each game's range when switching */
+  if(st.mode==='cs2'){st.inLen=Math.min(st.inLen,15);st.inTh=Math.min(st.inTh,6);st.inOff=Math.max(-5,Math.min(5,st.inOff-2))}
+  else{st.inOff=Math.max(0,st.inOff+2)}
+}
+document.querySelectorAll('[data-bg]').forEach(function(b){b.addEventListener('click',function(){st.bg=b.getAttribute('data-bg');sync()})});
+var PRES=[
+  {n:'Classic cross',v:{dotOn:false,inLen:5,inTh:1,inOff:3,outOn:false,tStyle:false}},
+  {n:'Small gap',v:{dotOn:false,inLen:4,inTh:2,inOff:2,outOn:false,tStyle:false}},
+  {n:'Dot only',v:{dotOn:true,dotSz:3,inLen:0,inTh:0,outOn:false}},
+  {n:'Dot and cross',v:{dotOn:true,dotSz:2,inLen:3,inTh:2,inOff:4,outOn:false}},
+  {n:'T-shape',v:{dotOn:false,inLen:5,inTh:2,inOff:3,tStyle:true,outOn:false}}
+];
+$('pre').innerHTML='<strong style="align-self:center">Quick styles:</strong>'+PRES.map(function(p,i){return '<button type="button" class="tt-btn" data-i="'+i+'">'+p.n+'</button>'}).join('');
+$('pre').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var p=PRES[+b.getAttribute('data-i')].v;Object.keys(p).forEach(function(k){st[k]=p[k]});
+  if(st.mode==='cs2'){st.inOff=Math.max(-5,Math.min(5,(p.inOff!=null?p.inOff:st.inOff)-3));st.inLen=Math.min(st.inLen,15)}
+  sync()});
+$('cp').addEventListener('click',function(){GM.copy(out(),this)});
+$('reset').addEventListener('click',function(){var m=st.mode,b=st.bg;st=Object.assign({},DEF,{mode:m,bg:b});fix();sync()});
+sync();

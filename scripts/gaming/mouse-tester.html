@@ -1,0 +1,69 @@
+<div class="tt-card gm-tool">
+  <h2 style="margin-top:0">Polling rate test</h2>
+  <p>Move your mouse quickly in circles inside the box.</p>
+  <div id="padP" class="gm-click gm-pad" tabindex="0" role="application" aria-label="Move the mouse here to measure polling rate"><span>Move your mouse here</span></div>
+  <div class="gm-stats" aria-live="off">
+    <div><b id="hzNow">-</b><span>Live estimate (Hz)</span></div>
+    <div><b id="hzPeak">-</b><span>Peak (Hz)</span></div>
+    <div><b id="hzStd">-</b><span>Closest standard rate</span></div>
+    <div><b id="hzEv">0</b><span>Events counted</span></div>
+  </div>
+  <p class="tt-note" id="hzMode"></p>
+  <div class="tt-btns"><button type="button" class="tt-btn" id="hzReset">Reset polling test</button></div>
+</div>
+
+<div class="tt-card gm-tool">
+  <h2 style="margin-top:0">Click and double-click test</h2>
+  <p>Click inside the box with each mouse button. Two clicks on the same button less than <strong>80 ms</strong> apart are marked as a possible double-click.</p>
+  <div class="gm-zone">
+    <div id="padC" class="gm-click gm-pad" tabindex="0" role="application" aria-label="Click here with each mouse button"><span>Click here with the left, right and middle buttons</span></div>
+  </div>
+  <div class="gm-stats" aria-live="off">
+    <div><b id="cL">0</b><span>Left clicks</span></div>
+    <div><b id="cM">0</b><span>Middle clicks</span></div>
+    <div><b id="cR">0</b><span>Right clicks</span></div>
+    <div><b id="cD" class="tt-wr">0</b><span>Possible double-clicks</span></div>
+  </div>
+  <ol id="log" class="gm-rounds" aria-live="polite"></ol>
+  <div class="tt-btns"><button type="button" class="tt-btn" id="cReset">Reset click test</button></div>
+</div>
+<!--SCRIPT-->
+/* ---- polling rate ---- */
+var STD=[125,250,500,1000,2000,4000,8000];
+/* hz from a list of event timestamps (ms): median gap of recent events, ignoring pauses */
+GM.hz=function(ts){
+  var gaps=[];for(var i=1;i<ts.length;i++){var g=ts[i]-ts[i-1];if(g>0&&g<50)gaps.push(g)}
+  if(gaps.length<8)return 0;gaps=gaps.slice(-40).sort(function(a,b){return a-b});
+  var m=gaps[Math.floor(gaps.length/2)];return m>0?1000/m:0;
+};
+GM.nearest=function(h){var b=STD[0];STD.forEach(function(s){if(Math.abs(s-h)<Math.abs(b-h))b=s});return b};
+var padP=$('padP'),ts=[],peak=0,total=0,raw=('onpointerrawupdate' in window);
+$('hzMode').textContent=raw?'Your browser reports raw mouse updates, so this reading is close to your real polling rate.':'Your browser does not report raw mouse updates, so readings may be capped by your screen refresh rate. Chrome or Edge give the most accurate result.';
+function addStamp(t){ts.push(t);total++;if(ts.length>200)ts.shift()}
+function onMove(e){
+  var list=(e.getCoalescedEvents?e.getCoalescedEvents():null);
+  if(list&&list.length)list.forEach(function(c){addStamp(c.timeStamp)});else addStamp(e.timeStamp);
+  var h=GM.hz(ts);
+  if(h>0){peak=Math.max(peak,h);$('hzNow').textContent=Math.round(h);$('hzPeak').textContent=Math.round(peak);$('hzStd').textContent=GM.nearest(peak)}
+  $('hzEv').textContent=total;
+}
+padP.addEventListener(raw?'pointerrawupdate':'pointermove',onMove);
+$('hzReset').addEventListener('click',function(){ts=[];peak=0;total=0;['hzNow','hzPeak','hzStd'].forEach(function(i){$(i).textContent='-'});$('hzEv').textContent='0'});
+/* ---- clicks ---- */
+var padC=$('padC'),last={},cnt={0:0,1:0,2:0},dbl=0,logs=[],THR=80;
+var NAMES={0:'Left',1:'Middle',2:'Right'};
+function render(){
+  $('cL').textContent=cnt[0];$('cM').textContent=cnt[1];$('cR').textContent=cnt[2];$('cD').textContent=dbl;
+  $('log').innerHTML=logs.map(function(l){return '<li class="'+(l.d?'tt-wr':'')+'">'+esc(l.t)+'</li>'}).join('');
+}
+padC.addEventListener('mousedown',function(e){
+  if(!(e.button in cnt))return;e.preventDefault();
+  var now=e.timeStamp,b=e.button,gap=last[b]!=null?now-last[b]:null;last[b]=now;cnt[b]++;
+  var d=gap!=null&&gap<THR;if(d)dbl++;
+  logs.unshift({d:d,t:NAMES[b]+' click'+(gap!=null?' ('+Math.round(gap)+' ms after the previous '+NAMES[b].toLowerCase()+' click)':'')+(d?': possible double-click':'')});
+  if(logs.length>8)logs.pop();render();
+});
+padC.addEventListener('contextmenu',function(e){e.preventDefault()});
+padC.addEventListener('auxclick',function(e){e.preventDefault()});
+$('cReset').addEventListener('click',function(){last={};cnt={0:0,1:0,2:0};dbl=0;logs=[];render()});
+render();

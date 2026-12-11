@@ -1,0 +1,70 @@
+<div class="tt-card gm-tool">
+  <div class="tt-seg" id="modes" role="group" aria-label="Test length">
+    <button type="button" data-s="1" aria-pressed="false">1 second</button>
+    <button type="button" data-s="5" aria-pressed="false">5 seconds</button>
+    <button type="button" data-s="10" class="on" aria-pressed="true">10 seconds</button>
+    <button type="button" data-s="60" aria-pressed="false">60 seconds</button>
+  </div>
+  <div class="gm-stats" aria-live="off">
+    <div><b id="sCps">0.0</b><span>Clicks per second</span></div>
+    <div><b id="sClicks">0</b><span>Clicks</span></div>
+    <div><b id="sTime">10.0</b><span>Seconds left</span></div>
+    <div><b id="sBest">-</b><span>Your best (this mode)</span></div>
+  </div>
+  <div class="gm-zone">
+    <div id="zone" class="gm-click" role="button" tabindex="0" aria-label="Click area. Click here to start the test."><span id="zoneTxt">Click here to start</span></div>
+  </div>
+  <div id="result" class="gm-result" aria-live="polite"></div>
+  <div class="tt-btns"><button type="button" class="tt-btn pri" id="restart">Restart</button><button type="button" class="tt-btn" id="clearPb">Clear my bests</button></div>
+</div>
+
+<h2>CPS ranks</h2>
+<div class="tt-tw"><table class="tt-t"><thead><tr><th>Clicks per second</th><th>Rank</th></tr></thead><tbody>
+<tr><td>Under 4</td><td>Beginner</td></tr>
+<tr><td>4 to 6</td><td>Casual</td></tr>
+<tr><td>6 to 8</td><td>Skilled</td></tr>
+<tr><td>8 to 10</td><td>Fast</td></tr>
+<tr><td>10 to 12</td><td>Elite</td></tr>
+<tr><td>12 and above</td><td>Extreme</td></tr>
+</tbody></table></div>
+<p class="tt-note">Ranks are simple labels for fun. They are not compared with other players.</p>
+<!--SCRIPT-->
+var KEY='gm-cps-pb-v1';
+var zone=$('zone'),txt=$('zoneTxt'),modeBtns=document.querySelectorAll('#modes button');
+var dur=10,state='idle',clicks=0,t0=0,tim=null,lock=0,pb=GM.get(KEY,{});
+function rank(c){return c<4?'Beginner':c<6?'Casual':c<8?'Skilled':c<10?'Fast':c<12?'Elite':'Extreme'}
+function showBest(){$('sBest').textContent=pb[dur]?GM.fmt(pb[dur],2):'-'}
+function reset(){
+  clearInterval(tim);state='idle';clicks=0;$('sCps').textContent='0.0';$('sClicks').textContent='0';$('sTime').textContent=GM.fmt(dur,1);
+  $('result').innerHTML='';txt.textContent='Click here to start';zone.className='gm-click';showBest();
+}
+function tick(){
+  var el=(performance.now()-t0)/1000;
+  if(el>=dur){finish();return}
+  $('sTime').textContent=GM.fmt(dur-el,1);
+  $('sCps').textContent=el>0.15?GM.fmt(clicks/el,1):'0.0';
+}
+function finish(){
+  clearInterval(tim);state='done';lock=performance.now()+700;
+  var c=clicks/dur;
+  $('sTime').textContent='0.0';$('sCps').textContent=GM.fmt(c,2);
+  var msg='<strong>'+clicks+' clicks in '+dur+' seconds = '+GM.fmt(c,2)+' CPS</strong> &middot; Rank: <strong>'+rank(c)+'</strong>';
+  if(clicks>0&&(!pb[dur]||c>pb[dur])){msg+='<br><span class="tt-ok">New personal best for the '+dur+' second test.</span>';pb[dur]=c;GM.set(KEY,pb)}
+  else if(pb[dur])msg+='<br>Your best for this mode: '+GM.fmt(pb[dur],2)+' CPS.';
+  $('result').innerHTML=msg;showBest();
+  txt.textContent='Time is up. Press Restart, or click here to try again.';zone.className='gm-click done';
+}
+function hit(){
+  var now=performance.now();
+  if(state==='done'){if(now<lock)return;reset()}
+  if(state==='idle'){state='run';t0=now;clicks=0;tim=setInterval(tick,50);txt.textContent='Keep clicking';zone.className='gm-click run'}
+  if(state==='run'){clicks++;$('sClicks').textContent=clicks}
+}
+zone.addEventListener('pointerdown',function(e){if(e.button!==0)return;e.preventDefault();hit()});
+zone.addEventListener('contextmenu',function(e){e.preventDefault()});
+zone.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}});
+modeBtns.forEach(function(b){b.addEventListener('click',function(){
+  dur=+b.getAttribute('data-s');modeBtns.forEach(function(x){var on=x===b;x.className=on?'on':'';x.setAttribute('aria-pressed',String(on))});reset()})});
+$('restart').addEventListener('click',reset);
+$('clearPb').addEventListener('click',function(){pb={};GM.set(KEY,pb);showBest()});
+reset();

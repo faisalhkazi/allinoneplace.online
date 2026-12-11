@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyboard Tester: Ghosting and Key Rollover Test | Free Tool Hubs</title>
+<meta name="description" content="Free keyboard tester. Press keys on an on-screen QWERTY layout, find dead keys and see the maximum number of keys that register at once for ghosting and rollover.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/keyboard-test/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keyboard Tester: Ghosting and Key Rollover Test | Free Tool Hubs">
+<meta property="og:description" content="Free keyboard tester. Press keys on an on-screen QWERTY layout, find dead keys and see the maximum number of keys that register at once for ghosting and rollover.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/keyboard-test/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Keyboard Ghosting & Key Rollover Test", "url": "https://freetoolhubs.in/gaming/keyboard-test/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is key rollover?", "acceptedAnswer": {"@type": "Answer", "text": "It is the number of keys a keyboard can report at the same time. N-key rollover means every key can register together. Basic keyboards may stop reporting after 2 to 6 keys."}}, {"@type": "Question", "name": "What is ghosting?", "acceptedAnswer": {"@type": "Answer", "text": "Ghosting is when pressing several keys makes the keyboard report a key you did not press, or fail to report one you did. It is more common on cheaper membrane keyboards."}}, {"@type": "Question", "name": "Why do some keys not light up?", "acceptedAnswer": {"@type": "Answer", "text": "Some keys are handled by the system or by special hardware, such as Fn, media keys and the Windows key. Some laptop keys also do not send a standard code the browser can read."}}, {"@type": "Question", "name": "Does a low maximum mean my keyboard is bad?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. Your operating system, a wireless connection or a USB hub can also limit how many keys register at once. Test with a wired connection for the clearest result."}}, {"@type": "Question", "name": "Is my typing recorded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Key presses are shown on the page only and are never uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"Keyboard Ghosting &amp; Key Rollover Test","item":"https://freetoolhubs.in/gaming/keyboard-test/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-keyboard-test">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">Keyboard Ghosting &amp; Key Rollover Test</li></ol>
+<h1>Keyboard Ghosting &amp; Key Rollover Test</h1>
+<p>Press keys and watch them light up on an on-screen keyboard. The test tracks how many keys are held at the same time, so you can see the most your keyboard and system register together. It also marks every key you have pressed, which helps you find keys that do not work.</p>
+<p class="gm-note">Best on a desktop or laptop with a mouse or keyboard. It also works on touch screens, but the measurements are most useful with the hardware you play on.</p>
+<div class="tt-card gm-tool">
+  <div class="gm-stats" aria-live="off">
+    <div><b id="kNow">0</b><span>Keys held now</span></div>
+    <div><b id="kMax">0</b><span>Most keys at once</span></div>
+    <div><b id="kSeen">0</b><span>Different keys pressed</span></div>
+    <div><b id="kLast">-</b><span>Last key (event.code)</span></div>
+  </div>
+  <div id="kb" class="gm-kbwrap" tabindex="0" role="application" aria-label="Keyboard test area. Click here, then press keys. Press Escape to release."><div id="kbInner" class="gm-kb"></div></div>
+  <p class="tt-note" id="kStatus">Click the keyboard to start. Pressed keys turn blue, and keys you have pressed before stay marked green.</p>
+  <p id="kHeld" class="gm-held" aria-live="off"></p>
+  <div class="tt-btns"><button type="button" class="tt-btn" id="kReset">Reset</button></div>
+</div>
+
+<h2>How to use it</h2>
+<ol><li>Click the keyboard area so it is active. While it is active, key presses are captured by the test.</li><li>Press keys one at a time to check that each one lights up. Pressed keys stay marked so you can see which ones you missed.</li><li>To test rollover, press and hold as many keys as you can at the same time, for example a group of letters in the WASD area. The maximum is shown.</li><li>Press Escape or click outside the keyboard area to release it. Use Reset to clear the results.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>What is key rollover?</summary><p>It is the number of keys a keyboard can report at the same time. N-key rollover means every key can register together. Basic keyboards may stop reporting after 2 to 6 keys.</p></details><details><summary>What is ghosting?</summary><p>Ghosting is when pressing several keys makes the keyboard report a key you did not press, or fail to report one you did. It is more common on cheaper membrane keyboards.</p></details><details><summary>Why do some keys not light up?</summary><p>Some keys are handled by the system or by special hardware, such as Fn, media keys and the Windows key. Some laptop keys also do not send a standard code the browser can read.</p></details><details><summary>Does a low maximum mean my keyboard is bad?</summary><p>Not always. Your operating system, a wireless connection or a USB hub can also limit how many keys register at once. Test with a wired connection for the clearest result.</p></details><details><summary>Is my typing recorded?</summary><p>No. Key presses are shown on the page only and are never uploaded or stored.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/cps-test/"><b>CPS Test: Click Speed Test</b><span>Measure clicks per second in 1, 5, 10 or 60 second tests. Keeps your personal best on this device.</span></a><a class="gm-rel" href="/gaming/reaction-time-test/"><b>Reaction Time Test</b><span>Click when the box turns green. Five rounds, average in milliseconds, and false-start detection.</span></a><a class="gm-rel" href="/gaming/mouse-tester/"><b>Mouse Polling Rate &amp; Double-Click Tester</b><span>Estimate your mouse polling rate in Hz and detect accidental double-clicks with left, right and middle counters.</span></a><a class="gm-rel" href="/gaming/sensitivity-converter/"><b>FPS Sensitivity Converter &amp; eDPI Calculator</b><span>Convert mouse sensitivity between Valorant, CS2, Apex, Fortnite, Marvel Rivals and Warzone. See eDPI and cm/360.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+var MAIN=[
+ [['Escape','Esc',1.4],['F1','F1'],['F2','F2'],['F3','F3'],['F4','F4'],['F5','F5'],['F6','F6'],['F7','F7'],['F8','F8'],['F9','F9'],['F10','F10'],['F11','F11'],['F12','F12']],
+ [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','Bksp',2]],
+ [['Tab','Tab',1.5],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\',1.5]],
+ [['CapsLock','Caps',1.8],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter',2.2]],
+ [['ShiftLeft','Shift',2.3],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.7]],
+ [['ControlLeft','Ctrl',1.4],['MetaLeft','Win',1.4],['AltLeft','Alt',1.4],['Space','Space',6.4],['AltRight','Alt',1.4],['MetaRight','Win',1.4],['ContextMenu','Menu',1.4],['ControlRight','Ctrl',1.4]]
+];
+var NAV=[
+ [['PrintScreen','Prt'],['ScrollLock','Scr'],['Pause','Pse']],
+ [['Insert','Ins'],['Home','Home'],['PageUp','PgUp']],
+ [['Delete','Del'],['End','End'],['PageDown','PgDn']],
+ [],
+ [['ArrowUp','↑',1,1]],
+ [['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']]
+];
+var PAD=[
+ [],
+ [['NumLock','Num'],['NumpadDivide','/'],['NumpadMultiply','*'],['NumpadSubtract','-']],
+ [['Numpad7','7'],['Numpad8','8'],['Numpad9','9'],['NumpadAdd','+']],
+ [['Numpad4','4'],['Numpad5','5'],['Numpad6','6']],
+ [['Numpad1','1'],['Numpad2','2'],['Numpad3','3'],['NumpadEnter','Ent']],
+ [['Numpad0','0',2],['NumpadDecimal','.']]
+];
+function block(rows,cls){
+  return '<div class="gm-kbblock '+cls+'">'+rows.map(function(r){
+    return '<div class="gm-row">'+r.map(function(k){var w=k[2]||1,pad=k[3];return '<span class="gm-key'+(pad?' gm-pushr':'')+'" data-k="'+k[0]+'" style="flex:'+w+' 1 0">'+esc(k[1])+'</span>'}).join('')+'</div>'}).join('')+'</div>';
+}
+$('kbInner').innerHTML=block(MAIN,'gm-main')+block(NAV,'gm-nav')+block(PAD,'gm-pad4');
+var keys={};document.querySelectorAll('.gm-key').forEach(function(k){keys[k.getAttribute('data-k')]=k});
+var total=Object.keys(keys).length;
+var down={},seen={},max=0,active=false,kb=$('kb');
+function update(code){
+  var held=Object.keys(down);
+  $('kNow').textContent=held.length;if(held.length>max)max=held.length;$('kMax').textContent=max;
+  $('kSeen').textContent=Object.keys(seen).length+' / '+total;
+  $('kHeld').textContent=held.length?'Held: '+held.join(', '):'';
+  if(code)$('kLast').textContent=code;
+}
+function paint(code){var el=keys[code];if(!el)return;el.classList.toggle('on',!!down[code]);el.classList.toggle('seen',!!seen[code])}
+function setActive(a){active=a;kb.classList.toggle('active',a);$('kStatus').textContent=a?'Keyboard test is active. Press keys now. Press Escape to release the keyboard.':'Click the keyboard to start. Pressed keys turn blue, and keys you have pressed before stay marked green.'}
+kb.addEventListener('click',function(){setActive(true);kb.focus()});
+kb.addEventListener('focus',function(){setActive(true)});
+kb.addEventListener('blur',function(){setActive(false);down={};Object.keys(keys).forEach(paint);update()});
+document.addEventListener('keydown',function(e){
+  if(!active)return;
+  if(e.code==='Escape'){setActive(false);kb.blur();return}
+  if(e.code==='Tab')return;
+  e.preventDefault();
+  if(e.repeat){return}
+  down[e.code]=1;seen[e.code]=1;paint(e.code);update(e.code);
+});
+document.addEventListener('keyup',function(e){if(!active)return;e.preventDefault();delete down[e.code];paint(e.code);update(e.code)});
+window.addEventListener('blur',function(){down={};Object.keys(keys).forEach(paint);update()});
+$('kReset').addEventListener('click',function(){down={};seen={};max=0;Object.keys(keys).forEach(function(c){keys[c].classList.remove('on','seen')});$('kLast').textContent='-';update()});
+update();
+
+});</script>
+</body>
+</html>

@@ -126,6 +126,11 @@ window.AOP_TOOLS = [
   {n:'FPS Sensitivity Converter', d:'Convert sensitivity between Valorant, CS2, Apex, Fortnite and more. Shows eDPI and cm/360.', c:'gaming', u:'gaming/sensitivity-converter/', k:'edpi dpi mouse aim valorant cs2 apex fortnite warzone marvel rivals sens', added:'2026-12-11', pop:1},
   {n:'Valorant & CS2 Crosshair Generator', d:'Design a crosshair with a live preview and copy the settings.', c:'gaming', u:'gaming/crosshair-generator/', k:'crosshair valorant cs2 console commands reticle aim', added:'2026-12-11', pop:1},
 
+  {n:'CPS Test (Click Speed Test)', d:'Clicks per second in 1, 5, 10 or 60 second tests.', c:'gaming', u:'gaming/cps-test/', k:'cps click speed clicks per second jitter test', added:'2026-12-11', pop:1},
+  {n:'Reaction Time Test', d:'Click when it turns green. Five rounds, average in milliseconds.', c:'gaming', u:'gaming/reaction-time-test/', k:'reaction time reflex speed ms test', added:'2026-12-11', pop:1},
+  {n:'Mouse Polling Rate & Double-Click Tester', d:'Estimate polling rate in Hz and detect accidental double-clicks.', c:'gaming', u:'gaming/mouse-tester/', k:'mouse polling rate hz double click test hardware', added:'2026-12-11'},
+  {n:'Keyboard Ghosting & Rollover Test', d:'See every key you press and the most keys that register at once.', c:'gaming', u:'gaming/keyboard-test/', k:'keyboard test ghosting rollover key tester nkro', added:'2026-12-11'},
+
   // Create & Learn
   {n:'Website Builder', d:'Start a site from a ready-made template.', c:'create', u:'website-builder.html', k:'template html', added:'2026-09-27'},
   {n:'Website Templates', d:'Free multi-page templates to download.', c:'create', u:'templates.html', k:'download zip', added:'2026-09-27'},

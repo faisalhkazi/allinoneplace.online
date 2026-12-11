@@ -1,0 +1,69 @@
+<div class="tt-card gm-tool">
+  <div class="gm-stats" aria-live="off">
+    <div><b id="kNow">0</b><span>Keys held now</span></div>
+    <div><b id="kMax">0</b><span>Most keys at once</span></div>
+    <div><b id="kSeen">0</b><span>Different keys pressed</span></div>
+    <div><b id="kLast">-</b><span>Last key (event.code)</span></div>
+  </div>
+  <div id="kb" class="gm-kbwrap" tabindex="0" role="application" aria-label="Keyboard test area. Click here, then press keys. Press Escape to release."><div id="kbInner" class="gm-kb"></div></div>
+  <p class="tt-note" id="kStatus">Click the keyboard to start. Pressed keys turn blue, and keys you have pressed before stay marked green.</p>
+  <p id="kHeld" class="gm-held" aria-live="off"></p>
+  <div class="tt-btns"><button type="button" class="tt-btn" id="kReset">Reset</button></div>
+</div>
+<!--SCRIPT-->
+var MAIN=[
+ [['Escape','Esc',1.4],['F1','F1'],['F2','F2'],['F3','F3'],['F4','F4'],['F5','F5'],['F6','F6'],['F7','F7'],['F8','F8'],['F9','F9'],['F10','F10'],['F11','F11'],['F12','F12']],
+ [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','Bksp',2]],
+ [['Tab','Tab',1.5],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\',1.5]],
+ [['CapsLock','Caps',1.8],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter',2.2]],
+ [['ShiftLeft','Shift',2.3],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.7]],
+ [['ControlLeft','Ctrl',1.4],['MetaLeft','Win',1.4],['AltLeft','Alt',1.4],['Space','Space',6.4],['AltRight','Alt',1.4],['MetaRight','Win',1.4],['ContextMenu','Menu',1.4],['ControlRight','Ctrl',1.4]]
+];
+var NAV=[
+ [['PrintScreen','Prt'],['ScrollLock','Scr'],['Pause','Pse']],
+ [['Insert','Ins'],['Home','Home'],['PageUp','PgUp']],
+ [['Delete','Del'],['End','End'],['PageDown','PgDn']],
+ [],
+ [['ArrowUp','↑',1,1]],
+ [['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']]
+];
+var PAD=[
+ [],
+ [['NumLock','Num'],['NumpadDivide','/'],['NumpadMultiply','*'],['NumpadSubtract','-']],
+ [['Numpad7','7'],['Numpad8','8'],['Numpad9','9'],['NumpadAdd','+']],
+ [['Numpad4','4'],['Numpad5','5'],['Numpad6','6']],
+ [['Numpad1','1'],['Numpad2','2'],['Numpad3','3'],['NumpadEnter','Ent']],
+ [['Numpad0','0',2],['NumpadDecimal','.']]
+];
+function block(rows,cls){
+  return '<div class="gm-kbblock '+cls+'">'+rows.map(function(r){
+    return '<div class="gm-row">'+r.map(function(k){var w=k[2]||1,pad=k[3];return '<span class="gm-key'+(pad?' gm-pushr':'')+'" data-k="'+k[0]+'" style="flex:'+w+' 1 0">'+esc(k[1])+'</span>'}).join('')+'</div>'}).join('')+'</div>';
+}
+$('kbInner').innerHTML=block(MAIN,'gm-main')+block(NAV,'gm-nav')+block(PAD,'gm-pad4');
+var keys={};document.querySelectorAll('.gm-key').forEach(function(k){keys[k.getAttribute('data-k')]=k});
+var total=Object.keys(keys).length;
+var down={},seen={},max=0,active=false,kb=$('kb');
+function update(code){
+  var held=Object.keys(down);
+  $('kNow').textContent=held.length;if(held.length>max)max=held.length;$('kMax').textContent=max;
+  $('kSeen').textContent=Object.keys(seen).length+' / '+total;
+  $('kHeld').textContent=held.length?'Held: '+held.join(', '):'';
+  if(code)$('kLast').textContent=code;
+}
+function paint(code){var el=keys[code];if(!el)return;el.classList.toggle('on',!!down[code]);el.classList.toggle('seen',!!seen[code])}
+function setActive(a){active=a;kb.classList.toggle('active',a);$('kStatus').textContent=a?'Keyboard test is active. Press keys now. Press Escape to release the keyboard.':'Click the keyboard to start. Pressed keys turn blue, and keys you have pressed before stay marked green.'}
+kb.addEventListener('click',function(){setActive(true);kb.focus()});
+kb.addEventListener('focus',function(){setActive(true)});
+kb.addEventListener('blur',function(){setActive(false);down={};Object.keys(keys).forEach(paint);update()});
+document.addEventListener('keydown',function(e){
+  if(!active)return;
+  if(e.code==='Escape'){setActive(false);kb.blur();return}
+  if(e.code==='Tab')return;
+  e.preventDefault();
+  if(e.repeat){return}
+  down[e.code]=1;seen[e.code]=1;paint(e.code);update(e.code);
+});
+document.addEventListener('keyup',function(e){if(!active)return;e.preventDefault();delete down[e.code];paint(e.code);update(e.code)});
+window.addEventListener('blur',function(){down={};Object.keys(keys).forEach(paint);update()});
+$('kReset').addEventListener('click',function(){down={};seen={};max=0;Object.keys(keys).forEach(function(c){keys[c].classList.remove('on','seen')});$('kLast').textContent='-';update()});
+update();

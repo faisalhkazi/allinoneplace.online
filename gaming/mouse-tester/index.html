@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouse Polling Rate Test &amp; Double-Click Tester | Free Tool Hubs</title>
+<meta name="description" content="Free mouse tester. Estimate your mouse polling rate in Hz, track the peak, and find accidental double-clicks under 80 ms with left, right and middle button counters.">
+<link rel="canonical" href="https://freetoolhubs.in/gaming/mouse-tester/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mouse Polling Rate Test &amp; Double-Click Tester | Free Tool Hubs">
+<meta property="og:description" content="Free mouse tester. Estimate your mouse polling rate in Hz, track the peak, and find accidental double-clicks under 80 ms with left, right and middle button counters.">
+<meta property="og:url" content="https://freetoolhubs.in/gaming/mouse-tester/">
+<meta property="og:image" content="https://freetoolhubs.in/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-4992792502210826">
+<script>try{var t=JSON.parse(localStorage.getItem("aop-theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/ds-pages.css"><link rel="stylesheet" href="/tt.css"><link rel="stylesheet" href="/gm.css">
+<script src="/tools-data.js" defer></script><script src="/site-content.js" defer></script><script src="/ds.js" defer></script><script src="/gm.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mouse Polling Rate & Double-Click Tester", "url": "https://freetoolhubs.in/gaming/mouse-tester/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is polling rate?", "acceptedAnswer": {"@type": "Answer", "text": "It is how many times per second your mouse reports its position to the computer. A rate of 1000 Hz means one report every millisecond. Higher rates can make cursor movement look smoother."}}, {"@type": "Question", "name": "Why does my result look too low?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers do not always expose every mouse report. Chrome and Edge can show the full rate. Firefox and Safari may be limited by your screen refresh rate, so a 1000 Hz mouse can read about 60 to 240 Hz. Move the mouse fast and continuously to get the best reading."}}, {"@type": "Question", "name": "What is a double-click problem?", "acceptedAnswer": {"@type": "Answer", "text": "A worn mouse switch can register two clicks from a single press. If one press shows two clicks under 80 ms apart, the switch may be failing."}}, {"@type": "Question", "name": "Are some fast double clicks normal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A very quick deliberate double click can be under 80 ms for some people. A flagged result matters when it happens on a single slow press."}}, {"@type": "Question", "name": "Is anything recorded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The readings stay on this page and are not uploaded."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freetoolhubs.in/"},{"@type":"ListItem","position":2,"name":"Gaming Tools","item":"https://freetoolhubs.in/gaming/"},{"@type":"ListItem","position":3,"name":"Mouse Polling Rate &amp; Double-Click Tester","item":"https://freetoolhubs.in/gaming/mouse-tester/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4992792502210826" crossorigin="anonymous"></script></head>
+<body class="ds" data-page="gaming-mouse-tester">
+<a class="sr-only" href="#main">Skip to content</a>
+<header id="aop-header"></header>
+<main id="main"><div class="wrap tt-wrap">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/gaming/">Gaming Tools</a></li><li aria-current="page">Mouse Polling Rate &amp; Double-Click Tester</li></ol>
+<h1>Mouse Polling Rate &amp; Double-Click Tester</h1>
+<p>Two quick checks for your mouse. The polling rate test estimates how many position updates per second your mouse sends while you move it. The click test counts left, right and middle clicks and flags any two clicks on the same button under 80 milliseconds apart, which usually means a failing switch.</p>
+<p class="gm-note">Best on a desktop or laptop with a mouse. It also works on touch screens, but the measurements are most useful with the hardware you play on.</p>
+<div class="tt-card gm-tool">
+  <h2 style="margin-top:0">Polling rate test</h2>
+  <p>Move your mouse quickly in circles inside the box.</p>
+  <div id="padP" class="gm-click gm-pad" tabindex="0" role="application" aria-label="Move the mouse here to measure polling rate"><span>Move your mouse here</span></div>
+  <div class="gm-stats" aria-live="off">
+    <div><b id="hzNow">-</b><span>Live estimate (Hz)</span></div>
+    <div><b id="hzPeak">-</b><span>Peak (Hz)</span></div>
+    <div><b id="hzStd">-</b><span>Closest standard rate</span></div>
+    <div><b id="hzEv">0</b><span>Events counted</span></div>
+  </div>
+  <p class="tt-note" id="hzMode"></p>
+  <div class="tt-btns"><button type="button" class="tt-btn" id="hzReset">Reset polling test</button></div>
+</div>
+
+<div class="tt-card gm-tool">
+  <h2 style="margin-top:0">Click and double-click test</h2>
+  <p>Click inside the box with each mouse button. Two clicks on the same button less than <strong>80 ms</strong> apart are marked as a possible double-click.</p>
+  <div class="gm-zone">
+    <div id="padC" class="gm-click gm-pad" tabindex="0" role="application" aria-label="Click here with each mouse button"><span>Click here with the left, right and middle buttons</span></div>
+  </div>
+  <div class="gm-stats" aria-live="off">
+    <div><b id="cL">0</b><span>Left clicks</span></div>
+    <div><b id="cM">0</b><span>Middle clicks</span></div>
+    <div><b id="cR">0</b><span>Right clicks</span></div>
+    <div><b id="cD" class="tt-wr">0</b><span>Possible double-clicks</span></div>
+  </div>
+  <ol id="log" class="gm-rounds" aria-live="polite"></ol>
+  <div class="tt-btns"><button type="button" class="tt-btn" id="cReset">Reset click test</button></div>
+</div>
+
+<h2>How to use it</h2>
+<ol><li>For polling rate, move your mouse quickly in circles inside the first box. The live and peak readings update as you move.</li><li>For clicks, click inside the second box with each button. Counters go up for left, right and middle.</li><li>If two clicks on the same button arrive less than 80 ms apart, the test marks a possible double-click. Try one slow, single click to see whether it still happens.</li><li>Use Reset to start over.</li></ol>
+<section class="tt-faq"><h2>Frequently asked questions</h2><details><summary>What is polling rate?</summary><p>It is how many times per second your mouse reports its position to the computer. A rate of 1000 Hz means one report every millisecond. Higher rates can make cursor movement look smoother.</p></details><details><summary>Why does my result look too low?</summary><p>Browsers do not always expose every mouse report. Chrome and Edge can show the full rate. Firefox and Safari may be limited by your screen refresh rate, so a 1000 Hz mouse can read about 60 to 240 Hz. Move the mouse fast and continuously to get the best reading.</p></details><details><summary>What is a double-click problem?</summary><p>A worn mouse switch can register two clicks from a single press. If one press shows two clicks under 80 ms apart, the switch may be failing.</p></details><details><summary>Are some fast double clicks normal?</summary><p>Yes. A very quick deliberate double click can be under 80 ms for some people. A flagged result matters when it happens on a single slow press.</p></details><details><summary>Is anything recorded?</summary><p>No. The readings stay on this page and are not uploaded.</p></details></section>
+<section class="gm-related" aria-labelledby="gmRel"><h2 id="gmRel">Related Gaming Tools</h2><div class="gm-rel-grid"><a class="gm-rel" href="/gaming/cps-test/"><b>CPS Test: Click Speed Test</b><span>Measure clicks per second in 1, 5, 10 or 60 second tests. Keeps your personal best on this device.</span></a><a class="gm-rel" href="/gaming/reaction-time-test/"><b>Reaction Time Test</b><span>Click when the box turns green. Five rounds, average in milliseconds, and false-start detection.</span></a><a class="gm-rel" href="/gaming/keyboard-test/"><b>Keyboard Ghosting &amp; Key Rollover Test</b><span>See every key you press on an on-screen keyboard and find out how many keys register at once.</span></a><a class="gm-rel" href="/gaming/sensitivity-converter/"><b>FPS Sensitivity Converter &amp; eDPI Calculator</b><span>Convert mouse sensitivity between Valorant, CS2, Apex, Fortnite, Marvel Rivals and Warzone. See eDPI and cm/360.</span></a></div></section>
+<p class="tt-priv"><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.</p>
+</div></main>
+<footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/gaming/">Gaming Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var GM=window.GM,$=GM.$,esc=GM.esc;
+
+/* ---- polling rate ---- */
+var STD=[125,250,500,1000,2000,4000,8000];
+/* hz from a list of event timestamps (ms): median gap of recent events, ignoring pauses */
+GM.hz=function(ts){
+  var gaps=[];for(var i=1;i<ts.length;i++){var g=ts[i]-ts[i-1];if(g>0&&g<50)gaps.push(g)}
+  if(gaps.length<8)return 0;gaps=gaps.slice(-40).sort(function(a,b){return a-b});
+  var m=gaps[Math.floor(gaps.length/2)];return m>0?1000/m:0;
+};
+GM.nearest=function(h){var b=STD[0];STD.forEach(function(s){if(Math.abs(s-h)<Math.abs(b-h))b=s});return b};
+var padP=$('padP'),ts=[],peak=0,total=0,raw=('onpointerrawupdate' in window);
+$('hzMode').textContent=raw?'Your browser reports raw mouse updates, so this reading is close to your real polling rate.':'Your browser does not report raw mouse updates, so readings may be capped by your screen refresh rate. Chrome or Edge give the most accurate result.';
+function addStamp(t){ts.push(t);total++;if(ts.length>200)ts.shift()}
+function onMove(e){
+  var list=(e.getCoalescedEvents?e.getCoalescedEvents():null);
+  if(list&&list.length)list.forEach(function(c){addStamp(c.timeStamp)});else addStamp(e.timeStamp);
+  var h=GM.hz(ts);
+  if(h>0){peak=Math.max(peak,h);$('hzNow').textContent=Math.round(h);$('hzPeak').textContent=Math.round(peak);$('hzStd').textContent=GM.nearest(peak)}
+  $('hzEv').textContent=total;
+}
+padP.addEventListener(raw?'pointerrawupdate':'pointermove',onMove);
+$('hzReset').addEventListener('click',function(){ts=[];peak=0;total=0;['hzNow','hzPeak','hzStd'].forEach(function(i){$(i).textContent='-'});$('hzEv').textContent='0'});
+/* ---- clicks ---- */
+var padC=$('padC'),last={},cnt={0:0,1:0,2:0},dbl=0,logs=[],THR=80;
+var NAMES={0:'Left',1:'Middle',2:'Right'};
+function render(){
+  $('cL').textContent=cnt[0];$('cM').textContent=cnt[1];$('cR').textContent=cnt[2];$('cD').textContent=dbl;
+  $('log').innerHTML=logs.map(function(l){return '<li class="'+(l.d?'tt-wr':'')+'">'+esc(l.t)+'</li>'}).join('');
+}
+padC.addEventListener('mousedown',function(e){
+  if(!(e.button in cnt))return;e.preventDefault();
+  var now=e.timeStamp,b=e.button,gap=last[b]!=null?now-last[b]:null;last[b]=now;cnt[b]++;
+  var d=gap!=null&&gap<THR;if(d)dbl++;
+  logs.unshift({d:d,t:NAMES[b]+' click'+(gap!=null?' ('+Math.round(gap)+' ms after the previous '+NAMES[b].toLowerCase()+' click)':'')+(d?': possible double-click':'')});
+  if(logs.length>8)logs.pop();render();
+});
+padC.addEventListener('contextmenu',function(e){e.preventDefault()});
+padC.addEventListener('auxclick',function(e){e.preventDefault()});
+$('cReset').addEventListener('click',function(){last={};cnt={0:0,1:0,2:0};dbl=0;logs=[];render()});
+render();
+
+});</script>
+</body>
+</html>

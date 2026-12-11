@@ -15,8 +15,10 @@ for s in SPECS:
     faq = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in s['faq'])
     steps = ''.join('<li>%s</li>' % x for x in s['how'])
     url = '%s/gaming/%s/' % (SITE, s['slug'])
+    others = [r for r in SPECS if r['slug'] != s['slug']]
+    others.sort(key=lambda r: (r['cat'] != s['cat']))
     related = ''.join('<a class="gm-rel" href="/gaming/%s/"><b>%s</b><span>%s</span></a>' % (r['slug'], e(r['name']), e(r['short']))
-                      for r in SPECS if r['slug'] != s['slug'])
+                      for r in others[:4])
     app = {"@context": "https://schema.org", "@type": "WebApplication", "name": s['name'], "url": url,
            "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
@@ -40,7 +42,7 @@ if len(used) > 1:
         ''.join('<button type="button" class="gm-chip" data-c="%s" aria-pressed="false">%s</button>' % (c, e(CATS[c])) for c in used) + '</div>'
 cards = ''.join('<a class="gm-card" data-c="%s" href="/gaming/%s/"><span class="gm-cat">%s</span><h3>%s</h3><p>%s</p><span class="gm-go">Open tool &rarr;</span></a>'
                 % (s['cat'], s['slug'], e(CATS[s['cat']]), e(s['name']), e(s['short'])) for s in SPECS)
-hub_desc = 'Free gaming tools that run in your browser: sensitivity converter and eDPI calculator, crosshair generator and more. No sign-up, nothing uploaded.'
+hub_desc = 'Free gaming tools that run in your browser: sensitivity converter, crosshair generator, CPS test, reaction time test, mouse and keyboard testers. No sign-up, nothing uploaded.'
 itemlist = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
     {"@type": "ListItem", "position": i + 1, "name": s['name'], "url": '%s/gaming/%s/' % (SITE, s['slug'])} for i, s in enumerate(SPECS)]}
 hub = '''<!DOCTYPE html>
@@ -48,7 +50,7 @@ hub = '''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaming Tools: Sensitivity Converter, Crosshair Generator and More | Free Tool Hubs</title>
+<title>Gaming Tools: Sensitivity Converter, CPS Test and More | Free Tool Hubs</title>
 <meta name="description" content="%(d)s">
 <link rel="canonical" href="%(site)s/gaming/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -73,14 +75,14 @@ hub = '''<!DOCTYPE html>
 <section class="gm-hero">
   <p class="eyebrow" style="color:#d9ccff;margin:0">Gaming Utility &amp; Skill Lab</p>
   <h1>Gaming Tools</h1>
-  <p>Practical tools for players: convert your sensitivity between shooters, design a crosshair and more. Everything runs in your browser, so there is nothing to install and nothing to sign up for.</p>
+  <p>Practical tools for players: convert your sensitivity between shooters, design a crosshair, test your click speed and reflexes, and check your mouse and keyboard. Everything runs in your browser, so there is nothing to install and nothing to sign up for.</p>
   <ul class="gm-badges"><li>Free</li><li>No sign-up</li><li>Nothing uploaded</li></ul>
 </section>
 <h2 style="margin-top:30px">All gaming tools</h2>
 %(chips)s
 <div class="gm-grid" id="grid">%(cards)s</div>
 <h2 style="margin-top:34px">About these tools</h2>
-<p>Each tool is built to do one job well and to explain how it works, so you can trust the numbers and adjust them yourself. Sensitivity conversion is based on the way each game turns mouse movement into rotation. The crosshair generator gives you a live preview and the exact settings to enter in the game. Your last settings are remembered on your own device only.</p>
+<p>Each tool is built to do one job well and to explain how it works, so you can trust the numbers and adjust them yourself. Sensitivity conversion is based on the way each game turns mouse movement into rotation. The crosshair generator gives you a live preview and the exact settings to enter in the game. The skill and hardware tests measure click speed, reaction time, mouse polling rate and keyboard rollover in your browser. Your last settings and personal bests are remembered on your own device only.</p>
 </div></main>
 <footer id="aop-footer"><nav aria-label="Footer"><a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></nav></footer>
 <script>

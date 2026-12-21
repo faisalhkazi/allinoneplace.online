@@ -42,8 +42,8 @@ function isDark(){var t=document.documentElement.getAttribute('data-theme');retu
 applyTheme(store.get('aop-theme',null));
 
 /* Header / footer */
-var NAV_CATS=['calculators','business','developer','career'].filter(function(id){return catName[id]});
-var NAV_MORE=['text','health','converters','media'].filter(function(id){return catName[id]});
+var NAV_CATS=['calculators','developer','career'].filter(function(id){return catName[id]});
+var NAV_MORE=['business','text','health','converters','media'].filter(function(id){return catName[id]});
 function renderHeader(){
   var host=$('#aop-header');if(!host)return;
   var page=(/^\/(index\.html)?$/.test(location.pathname)?'index.html':'x');
@@ -52,7 +52,7 @@ function renderHeader(){
   if(NAV_MORE.length)links+=NAV_MORE.map(function(id){return mlink(id,'aop-xc')}).join('')+'<details class="aop-more"><summary>More</summary><div class="aop-mm">'+NAV_MORE.map(function(id){return mlink(id)}).join('')+'</div></details>';
   host.outerHTML='<header class="aop-header"><div class="wrap">'+
    '<a class="aop-brand" href="/" aria-label="Free Tool Hubs home"><img src="/assets/favicon.svg" alt="" width="28" height="28"><span>Free Tool Hubs</span></a>'+
-   '<nav class="aop-nav" id="aopNav" aria-label="Primary"><a href="/#browse" '+(page==='index.html'?'aria-current="page"':'')+'>All tools</a>'+links+'<a class="aop-hl" href="/resume-builder.html">Free ATS Resume</a><a class="aop-tt" href="/teacher-toolkit/">Teacher Toolkit</a><a class="aop-gm" href="/gaming/">Gaming Tools</a>'+(CFG.youtube?'<a class="aop-yt" href="'+esc(CFG.youtube)+'" target="_blank" rel="noopener">&#9654; YouTube</a>':'')+'</nav>'+
+   '<nav class="aop-nav" id="aopNav" aria-label="Primary"><a href="/#browse" '+(page==='index.html'?'aria-current="page"':'')+'>All tools</a>'+links+'<a class="aop-hl" href="/resume-builder.html">Free ATS Resume</a><a class="aop-tt" href="/teacher-toolkit/">Teacher Toolkit</a><a class="aop-gm" href="/gaming/">Gaming Tools</a><a class="aop-ap" href="/apps/">Premium Apps</a>'+(CFG.youtube?'<a class="aop-yt" href="'+esc(CFG.youtube)+'" target="_blank" rel="noopener">&#9654; YouTube</a>':'')+'</nav>'+
    '<a class="aop-icon-btn" href="/dashboard/" aria-label="Your dashboard: favorites and history" title="Your dashboard">'+ICON_STAR+'</a>'+
    '<button class="aop-icon-btn" id="aopSearchBtn" type="button" aria-label="Search tools">'+ICON_SEARCH+'</button>'+
    '<button class="aop-icon-btn" id="aopTheme" type="button" aria-label="Toggle light and dark mode"></button>'+
@@ -79,7 +79,7 @@ function renderFooter(){
    '<div class="foot-cols">'+
     '<div><div class="fh">Free Tool Hubs</div><p style="margin:0;max-width:30ch">Practical tools for work, business, creativity and everyday life.</p></div>'+
     '<div><div class="fh">Tools</div><ul>'+catLinks+'</ul></div>'+
-    '<div><div class="fh">More</div><ul>'+more+'<li><a href="/templates.html">Templates</a></li><li><a href="/videos.html">Videos</a></li>'+yt+'</ul></div>'+
+    '<div><div class="fh">More</div><ul>'+more+'<li><a href="/templates.html">Templates</a></li><li><a href="/videos.html">Videos</a></li><li><a href="/apps/">Premium Apps</a></li>'+yt+'</ul></div>'+
     '<div><div class="fh">Company</div><ul><li><a href="/guides/">Guides</a></li><li><a href="/about.html">About</a></li><li><a href="/hire-me/">Hire me</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms &amp; Conditions</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="#" id="adChoices" hidden>Ad choices</a></li></ul></div>'+
    '</div>'+
    '<div class="foot-note"><span>© '+new Date().getFullYear()+' Free Tool Hubs. Results are for general information; verify financial, tax or legal decisions with a qualified professional.</span></div>'+

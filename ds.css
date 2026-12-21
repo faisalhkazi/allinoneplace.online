@@ -349,7 +349,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 @media(max-width:700px){.ds .tiles .tile{min-height:200px;padding:26px 20px;margin-bottom:18px;top:calc(var(--header-h,64px) + 10px + var(--i,0)*8px)}.ds .tiles .tile-ico{display:none}.ds .tiles .tile-blurb{font-size:14px}}
 
 /* Header fits one more pill (Gaming Tools) on mid-size screens */
-@media(min-width:901px) and (max-width:1560px){.aop-nav{gap:0}.aop-nav a,.aop-more summary{padding-left:8px;padding-right:8px;font-size:13px;white-space:nowrap}.aop-nav a.aop-hl,.aop-nav a.aop-tt,.aop-nav a.aop-gm,.aop-nav a.aop-yt{padding-left:11px;padding-right:11px}}
+@media(min-width:901px) and (max-width:1720px){.aop-nav{gap:0}.aop-nav a,.aop-more summary{padding-left:8px;padding-right:8px;font-size:13px;white-space:nowrap}.aop-nav a.aop-hl,.aop-nav a.aop-tt,.aop-nav a.aop-gm,.aop-nav a.aop-ap,.aop-nav a.aop-yt{padding-left:11px;padding-right:11px}}
 @media(min-width:901px) and (max-width:1120px){.aop-nav a[href^="/?c="]{display:none}}
 
 /* extra category tabs: inline on wide screens, a plain More menu on mid-size screens */
@@ -362,4 +362,24 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .aop-mm a{white-space:nowrap}
 @media(min-width:901px){.aop-nav a.aop-xc{display:none}.aop-more{display:block}.aop-nav a{white-space:nowrap}}
 @media(min-width:901px) and (max-width:1240px){.aop-more{display:none}}
-@media(min-width:901px) and (max-width:1390px){.aop-nav a,.aop-more summary{padding-left:6px;padding-right:6px}.aop-nav a.aop-hl,.aop-nav a.aop-tt,.aop-nav a.aop-gm,.aop-nav a.aop-yt{padding-left:9px;padding-right:9px}}
+@media(min-width:901px) and (max-width:1520px){.aop-nav a,.aop-more summary{padding-left:5px;padding-right:5px;font-size:12.5px}.aop-nav a.aop-hl,.aop-nav a.aop-tt,.aop-nav a.aop-gm,.aop-nav a.aop-ap,.aop-nav a.aop-yt{padding-left:9px;padding-right:9px}}
+
+/* Premium Apps */
+.app-band{margin-top:8px;padding:28px;border-radius:var(--r-lg,28px);background:linear-gradient(135deg,#7c2d12 0%,#b45309 55%,#92400e 100%);color:#fff}
+.app-band h1{color:#fff;font-size:clamp(26px,4vw,40px);line-height:1.12;margin:6px 0 10px}
+.app-band p{color:rgba(255,255,255,.9);max-width:60ch;margin:0}
+.app-band .app-eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.app-card{border:1px solid var(--border,rgba(128,128,128,.3));border-radius:16px;overflow:hidden;background:var(--surface,transparent);display:flex;flex-direction:column}
+.app-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.app-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.app-body h3{margin:0;font-size:20px}.app-body p{margin:0}
+.app-body ul{margin:4px 0;padding-left:20px}
+.app-tag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:rgba(180,83,9,.15);color:#b45309}
+.app-cta{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:8px}
+.ds .app-btn,.ds .app-btn:hover{background:#b45309;color:#fff;font-weight:600}
+.app-price{font-weight:700}
+.app-steps{padding-left:22px}.app-note{color:var(--text-3);font-size:14px}
+.aop-nav a.aop-ap{background:linear-gradient(135deg,#b45309,#92400e);color:#fff;font-weight:600}
+.aop-nav a.aop-ap:hover{filter:brightness(1.1);color:#fff}
+@media(max-width:900px){.aop-nav a.aop-ap{margin:4px 0;text-align:center}}

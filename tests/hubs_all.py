@@ -28,7 +28,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(H + '/'); pg.wait_for_timeout(600)
     more = pg.locator('.aop-more .aop-mm a').evaluate_all('els=>els.map(e=>e.textContent)')
-    chk('More menu lists the four new tabs', more == ['Text & Social', 'Media', 'Health & Daily Life', 'Converters'] or sorted(more) == sorted(['Text & Social', 'Media', 'Health & Daily Life', 'Converters']), more)
+    chk('More menu lists the four new tabs', set(['Text & Social', 'Media', 'Health & Daily Life', 'Converters']) <= set(more) or more == ['Text & Social', 'Media', 'Health & Daily Life', 'Converters'] or sorted(more) == sorted(['Text & Social', 'Media', 'Health & Daily Life', 'Converters']), more)
     chk('new tabs have no highlight classes', pg.locator('.aop-more a[class]').count() == 0)
     chk('15 category tiles on home', pg.locator('#catGrid .tile').count() == 15, pg.locator('#catGrid .tile').count())
     chk('chips include new categories', all(n in pg.inner_text('#chips') for n in ['Text & Social', 'Media', 'Health & Daily Life', 'Converters']))

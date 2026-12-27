@@ -154,6 +154,7 @@ window.AOP_TOOLS = [
   {n:'BGMI & Free Fire Sensitivity Generator', d:'Starting camera, ADS and gyroscope values for your phone and play style.', c:'gaming', u:'gaming/bgmi-freefire-sensitivity/', k:'bgmi free fire sensitivity gyroscope gyro settings mobile pubg battlegrounds', added:'2026-12-11', pop:1},
   {n:'Stylish Gaming Name Generator', d:'25+ fancy nicknames and clan tags with character count and one-click copy.', c:'gaming', u:'gaming/gaming-name-generator/', k:'gaming name nickname generator clan tag stylish font unicode bgmi free fire discord', added:'2026-12-11', pop:1},
   {n:'Browser Aim Trainer', d:'Gridshot and Tracking modes with accuracy, score and a saved high score.', c:'gaming', u:'gaming/aim-trainer/', k:'aim trainer gridshot tracking flick practice mouse', added:'2026-12-11'},
+  {n:'Chess', d:'Play four bots, Amateur to Master, or two players on one screen.', c:'gaming', u:'gaming/chess/', k:'chess game online play computer two player board', added:'2026-12-27'},
   {n:'Tier List Maker', d:'Drag and drop your own images or text into S to F rows and export a PNG.', c:'gaming', u:'gaming/tier-list-maker/', k:'tier list maker ranking drag drop png export', added:'2026-12-11'},
 
   {n:'Classic Snake', d:'Snake with Slow, Normal and Fast speeds and a wrap-around mode.', c:'gaming', u:'gaming/snake/', k:'snake game play online free classic arcade', added:'2026-12-12', pop:1},

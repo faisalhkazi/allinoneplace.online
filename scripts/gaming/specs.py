@@ -395,4 +395,25 @@ SPECS = [
             ['Is there any copyrighted material in it?', 'No. All characters, crates and backgrounds are drawn by the page itself and the sounds are made by the browser, so there are no image or audio files.'],
         ],
     },
+    {
+        'slug': 'chess',
+        'name': 'Chess',
+        'title': 'Chess Online: Play the Computer or a Friend Free',
+        'short': 'Play chess against four computer bots, or two players on one screen, with legal move hints and undo.',
+        'desc': 'Play chess free in your browser against four bots (Amateur, Medium, High, Master) or a friend on the same screen. Legal move hints, undo, move list, no sign-up.',
+        'cat': 'game', 'game': True, 'how_title': 'How to play',
+        'intro': 'A full game of chess in your browser. Play against four bots, from Amateur to Master, or pass the device back and forth with a friend. Tap a piece to see where it can go.',
+        'how': [
+            'Choose Play computer or Two players. Against the computer, pick the Amateur, Medium, High or Master bot and your colour.',
+            'Tap or click a piece to see its legal moves, then tap a highlighted square.',
+            'When a pawn reaches the far end, choose a queen, rook, bishop or knight.',
+            'Use Undo to take a move back, Flip board to turn it round, and New game to start again.',
+        ],
+        'faq': [
+            ['Are all the chess rules included?', 'Yes. Castling, en passant, pawn promotion, check, checkmate, stalemate, the fifty-move rule, threefold repetition and draws by insufficient material are all handled.'],
+            ['How strong is the computer?', 'Amateur makes plenty of mistakes, Medium looks a couple of moves ahead, High thinks for up to about two seconds and Master for up to about six. Master is the name of the top bot here, not a chess title, and a strong club player should still be able to beat it.'],
+            ['Can two people play?', 'Yes. Choose Two players and take turns on the same device. There is no online multiplayer.'],
+            ['Is my game saved?', 'No. Your opponent, level and colour choices are remembered on this device, but a game in progress is lost if you close or reload the page.'],
+        ],
+    },
 ]

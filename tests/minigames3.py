@@ -165,15 +165,15 @@ with sync_playwright() as p:
     pg.close()
     # ============ cross-links / hub / sitemap ============
     pg = page('')
-    chk('hub lists 17 tools', pg.locator('#grid .gm-card').count() == 17)
+    chk('hub lists 18 tools', pg.locator('#grid .gm-card').count() == 18)
     pg.click('.gm-chip[data-c=game]'); pg.wait_for_timeout(150)
     vis = pg.evaluate("Array.from(document.querySelectorAll('#grid .gm-card')).filter(function(c){return c.offsetParent!==null}).length")
-    chk('Mini games filter shows 7 games', vis == 7, vis)
+    chk('Mini games filter shows 8 games', vis == 8, vis)
     pg.close()
     import urllib.request
     sm = urllib.request.urlopen('http://127.0.0.1:8765/sitemap.xml').read().decode()
-    games = ['snake', '2048', 'endless-runner', 'block-stacker', 'brick-breaker', 'pixel-platformer', 'run-and-gun']
-    chk('all 7 games in sitemap', all('/gaming/%s/' % g in sm for g in games))
+    games = ['snake', '2048', 'endless-runner', 'block-stacker', 'brick-breaker', 'pixel-platformer', 'run-and-gun', 'chess']
+    chk('all 8 games in sitemap', all('/gaming/%s/' % g in sm for g in games))
     inbound = {g: 0 for g in games}
     for g in games:
         html = urllib.request.urlopen(B + g + '/').read().decode()

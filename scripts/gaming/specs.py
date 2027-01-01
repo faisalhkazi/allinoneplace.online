@@ -397,14 +397,16 @@ SPECS = [
     },
     {
         'slug': 'chess',
+        'privacy': 'games against the bots and on one screen stay in your browser. Online play uses Google Firebase: it gives you an anonymous ID and stores the moves and times of your games. There is no chat and you do not enter any personal details. See the <a href="/privacy-policy.html">Privacy Policy</a>.',
         'name': 'Chess',
         'title': 'Chess Online: Play the Computer or a Friend Free',
-        'short': 'Play chess against four computer bots, or two players on one screen, with legal move hints and undo.',
-        'desc': 'Play chess free in your browser against four bots (Amateur, Medium, High, Master) or a friend on the same screen. Legal move hints, undo, move list, no sign-up.',
+        'short': 'Play chess online, against four computer bots, or with a friend on one screen.',
+        'desc': 'Play chess free in your browser against four bots (Amateur, Medium, High, Master) a friend on one screen, or other players online with clocks. No sign-up.',
         'cat': 'game', 'game': True, 'how_title': 'How to play',
-        'intro': 'A full game of chess in your browser. Play against four bots, from Amateur to Master, or pass the device back and forth with a friend. Tap a piece to see where it can go.',
+        'intro': 'A full game of chess in your browser. Play against four bots, from Amateur to Master, play another visitor online with a clock, or pass the device back and forth with a friend. Tap a piece to see where it can go.',
         'how': [
-            'Choose Play computer or Two players. Against the computer, pick the Amateur, Medium, High or Master bot and your colour.',
+            'For online play choose Play online, pick 1, 3, 5 or 10 minutes and press Play. Play a friend gives you an invite link instead.',
+            'Choose Play computer or Two players for offline games. Against the computer, pick the Amateur, Medium, High or Master bot and your colour.',
             'Tap or click a piece to see its legal moves, then tap a highlighted square.',
             'When a pawn reaches the far end, choose a queen, rook, bishop or knight.',
             'Use Undo to take a move back, Flip board to turn it round, and New game to start again.',
@@ -412,8 +414,9 @@ SPECS = [
         'faq': [
             ['Are all the chess rules included?', 'Yes. Castling, en passant, pawn promotion, check, checkmate, stalemate, the fifty-move rule, threefold repetition and draws by insufficient material are all handled.'],
             ['How strong is the computer?', 'Amateur makes plenty of mistakes, Medium looks a couple of moves ahead, High thinks for up to about two seconds and Master for up to about six. Master is the name of the top bot here, not a chess title, and a strong club player should still be able to beat it.'],
-            ['Can two people play?', 'Yes. Choose Two players and take turns on the same device. There is no online multiplayer.'],
-            ['Is my game saved?', 'No. Your opponent, level and colour choices are remembered on this device, but a game in progress is lost if you close or reload the page.'],
+            ['Can two people play?', 'Yes. Take turns on one device with Two players, or choose Play online to be matched with a waiting player or to invite a friend with a link. If nobody else is waiting, you can play a bot meanwhile.'],
+            ['Do I need an account to play online?', 'No. You appear as a guest with a random name. There is no chat and no rating.'],
+            ['Is my game saved?', 'No. Your opponent, level and colour choices are remembered on this device, but a bot or one-screen game is lost if you close or reload the page. An online game continues if you reload in the same tab.'],
         ],
     },
 ]

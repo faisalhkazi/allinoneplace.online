@@ -34,7 +34,7 @@ for s in SPECS:
     faqld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s['faq']]}
     out = T
-    for k, v in {'{{SLUG}}': s['slug'], '{{NAME}}': e(s['name']), '{{TITLE}}': e(s['title']), '{{DESC}}': e(s['desc'], quote=True),
+    for k, v in {'{{SLUG}}': s['slug'], '{{NAME}}': e(s['name']), '{{TITLE}}': e(s['title']), '{{PRIVACY}}': '<p class="tt-priv"><strong>Privacy:</strong> %s</p>' % s.get('privacy', 'this tool runs entirely in your browser. Nothing you enter is uploaded. Settings and personal bests are saved only on this device.'), '{{DESC}}': e(s['desc'], quote=True),
                  '{{INTRO}}': s['intro'], '{{URL}}': url, '{{BODY}}': body, '{{SCRIPT}}': script, '{{FAQ}}': faq, '{{HOW}}': steps,
                  '{{RELATED}}': related, '{{DESKTOP}}': (DESKTOP % (' or keyboard' if 'keyboard' in s['slug'] else '')) if s.get('desktop') else '',
                  '{{HOWH}}': s.get('how_title', 'How to use it'), '{{EXTRAJS}}': '<script src="/gmgame.js" defer></script>' if s.get('game') else '',

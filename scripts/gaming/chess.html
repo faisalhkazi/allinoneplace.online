@@ -39,13 +39,17 @@
 @media(max-width:900px){.ch-moves{height:150px}.ch-side{width:calc(var(--sz) + 20px)}}
 .gm-stats{display:none}
 @media(prefers-reduced-motion:reduce){.ch-sq .pc{transition:none!important}}
+.ch-online{margin:6px 0}.ch-online [hidden],.ch-online[hidden]{display:none!important}
+.ch-invite{display:flex;gap:8px;flex-wrap:wrap}.ch-invite input{flex:1;min-width:200px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit}
+.ch-clock{margin-left:auto;font:700 22px/1 ui-monospace,monospace;padding:7px 10px;border-radius:8px;background:rgba(128,128,128,.18)}.ch-clock.low{background:#c62828;color:#fff}
 </style>
 <div class="tt-card gm-tool">
   <div class="tt-btns">
-    <div class="tt-seg" id="mode" role="group" aria-label="Opponent"><button type="button" data-v="cpu">Play computer</button><button type="button" data-v="two">Two players</button></div>
+    <div class="tt-seg" id="mode" role="group" aria-label="Opponent"><button type="button" data-v="cpu">Play computer</button><button type="button" data-v="two">Two players</button><button type="button" data-v="online">Play online</button></div>
     <div class="tt-seg" id="level" role="group" aria-label="Bot level"><button type="button" data-v="1">Amateur</button><button type="button" data-v="2">Medium</button><button type="button" data-v="3">High</button><button type="button" data-v="4">Master</button></div>
     <div class="tt-seg" id="side" role="group" aria-label="Your colour"><button type="button" data-v="w">Play White</button><button type="button" data-v="b">Play Black</button></div>
   </div>
+  <div id="chOnline" class="ch-online" hidden></div>
   <div class="tt-btns">
     <button type="button" class="tt-btn pri" id="chNew">New game</button>
     <button type="button" class="tt-btn" id="chUndo">Undo</button>
@@ -69,7 +73,7 @@
 <table class="gm-keys"><tbody>
 <tr><th>Move a piece</th><td>Click or tap the piece, then a highlighted square</td></tr>
 <tr><th>Keyboard</th><td><kbd>Tab</kbd> to a square and press <kbd>Enter</kbd></td></tr>
-<tr><th>Take back a move</th><td>Undo button</td></tr>
+<tr><th>Take back a move</th><td>Undo button (not in online games)</td></tr>
 </tbody></table>
 <script src="/chess-engine.js"></script><script src="/chess-pieces.js"></script>
 <!--SCRIPT-->
@@ -108,6 +112,9 @@ function play(m){
   if(window.GG)GG.sfx(over?'win':(cap?'eat':'move'));
   draw();maybeCpu();
 }
+var net=null;
+function online(){return opt.mode==='online'}
+function choose(m){if(online()){sel=-1;promo=null;net.send(name(m.f)+name(m.t)+(m.promo||''));draw()}else play(m)}
 function cpuTurn(){return opt.mode==='cpu'&&st.turn!==opt.side}
 function maybeCpu(){
   if(over||!cpuTurn())return;
@@ -133,11 +140,11 @@ function undo(){
   sel=-1;promo=null;moves=legal(st);over='';draw();maybeCpu();
 }
 function tap(i){
-  if(over||busy||cpuTurn()||promo)return;
+  if(over||busy||cpuTurn()||promo||(online()&&!(net&&net.myTurn())))return;
   var hit=sel>=0?moves.filter(function(m){return m.f===sel&&m.t===i}):[];
   if(hit.length){
     if(hit[0].promo){promo=hit;draw();$('chPromo').querySelector('button').focus();return}
-    play(hit[0]);return;
+    choose(hit[0]);return;
   }
   sel=colour(st.b[i])===st.turn&&sel!==i?i:-1;draw();
 }
@@ -149,9 +156,9 @@ function players(){
   [['chBot',bottom],['chTop',bottom==='w'?'b':'w']].forEach(function(x){
     var col=x[1],taken='',full={p:8,n:2,b:2,r:2,q:1};
     'pnbrq'.split('').forEach(function(t){var c=col==='w'?t:t.toUpperCase();for(var k=count[c]||0;k<full[t];k++)taken+=chessPiece(c)});
-    var adv=col==='w'?lead:-lead,nm=opt.mode==='cpu'?(col===opt.side?'You':BOTS[opt.level]):(col==='w'?'White':'Black');
+    var adv=col==='w'?lead:-lead,nm=opt.mode==='cpu'?(col===opt.side?'You':BOTS[opt.level]):(online()&&net?net.name(col):(col==='w'?'White':'Black'));
     var el=$(x[0]);el.className='ch-player'+(!over&&st.turn===col?' turn':'');
-    el.innerHTML='<span class="ch-av">'+chessPiece(col==='w'?'K':'k')+'</span><div><b>'+nm+'</b><span class="ch-taken">'+taken+(adv>0?'<i>+'+adv+'</i>':'')+'</span></div>';
+    el.innerHTML='<span class="ch-av">'+chessPiece(col==='w'?'K':'k')+'</span><div><b>'+nm+'</b><span class="ch-taken">'+taken+(adv>0?'<i>+'+adv+'</i>':'')+'</span></div>'+(online()&&net?'<span class="ch-clock" data-col="'+col+'">'+net.clock(col)+'</span>':'');
   });
 }
 function slide(){ /* animate the piece that just moved */
@@ -175,12 +182,13 @@ function draw(){
     el.setAttribute('aria-label',name(i)+(col?' '+(col==='w'?'white ':'black ')+PNAME[c.toLowerCase()]:' empty')+(to?', legal move':''));
   });
   var who=st.turn==='w'?'White':'Black';
-  $('chStatus').textContent=over||(busy?'Computer is thinking\u2026':who+' to move'+(check>=0?' (check)':''));
+  $('chStatus').textContent=online()&&net?net.status():over||(busy?'Computer is thinking\u2026':who+' to move'+(check>=0?' (check)':''));
   $('chPromo').hidden=!promo;
   var list='';for(var k=0;k<hist.length;k+=2)list+='<li><span>'+esc(hist[k].note)+'</span><span>'+(hist[k+1]?esc(hist[k+1].note):'')+'</span></li>';
   players(); slide();
   var ol=$('chMoves');ol.innerHTML=list;ol.scrollTop=ol.scrollHeight;
   $('chUndo').disabled=!hist.length;
+  ['chNew','chUndo'].forEach(function(id){$(id).style.display=online()?'none':''});
   ['mode','level','side'].forEach(function(id){
     document.querySelectorAll('#'+id+' button').forEach(function(b){var a=String(opt[id])===b.getAttribute('data-v');b.className=a?'on':'';b.setAttribute('aria-pressed',String(a))});
   });
@@ -190,17 +198,51 @@ function draw(){
 ['mode','level','side'].forEach(function(id){
   document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){
     var v=b.getAttribute('data-v');if(id==='level')v=+v;
-    if(opt[id]===v)return;opt[id]=v;GM.set('gm-chess-opt-v1',opt);
+    if(opt[id]===v)return;
+    if(!(id==='mode'&&v==='online'))GM.set('gm-chess-opt-v1',Object.assign({},opt,{[id]:v,mode:id==='mode'?v:(online()?'cpu':opt.mode)}));
+    if(id==='mode'&&online()&&net&&!net.leave())return;
+    opt[id]=v;
+    if(id==='mode'&&v==='online'){goOnline();return}
+    if(id==='mode')$('chOnline').hidden=true;
     if(id==='level'){draw();if(busy){stopBot();token++;busy=false;maybeCpu()}}else newGame();
   })});
 });
-$('chPromo').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(promo)play(promo.filter(function(m){return m.promo===b.getAttribute('data-p')})[0])})});
+$('chPromo').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(promo)choose(promo.filter(function(m){return m.promo===b.getAttribute('data-p')})[0])})});
 $('chNew').addEventListener('click',newGame);
 $('chUndo').addEventListener('click',undo);
 $('chFlip').addEventListener('click',function(){flip=!flip;draw()});
 $('chSound').addEventListener('click',function(){GG.setMuted(!GG.muted());draw()});
+var netApi={
+  box:$('chOnline'),
+  reset:function(asBlack){newGame();flip=asBlack;draw()},
+  sync:function(list){
+    var mine=hist.map(function(h,i){var m=i+1<hist.length?hist[i+1].last:last;return name(m.f)+name(m.t)+(m.promo||'')});
+    if(mine.length>list.length||mine.some(function(x,i){return x!==list[i]})){var f=flip;newGame();flip=f;mine=[]}
+    for(var i=mine.length;i<list.length;i++){
+      var m=moves.filter(function(x){return name(x.f)+name(x.t)+(x.promo||'')===list[i]})[0];
+      if(!m)break; /* an impossible move from the other side is ignored */
+      play(m);
+    }
+    draw();
+  },
+  boardResult:result,
+  loneKing:function(col){return st.b.filter(function(c){return colour(c)===col}).length===1},
+  ended:function(text){over=text;sel=-1;promo=null},
+  sound:function(n){if(window.GG)GG.sfx(n)},
+  redraw:draw
+};
+function goOnline(joinId){
+  opt.mode='online';newGame();$('chOnline').hidden=false;$('chStatus').textContent='Connecting\u2026';
+  var start=function(){net=net||ChessOnline(netApi);net.enter(joinId);draw()};
+  if(window.ChessOnline){start();return}
+  var s=document.createElement('script');s.src='/chess-online.js';s.onload=start;
+  s.onerror=function(){$('chStatus').textContent='Could not load online play. Please reload and try again.'};
+  document.head.appendChild(s);
+}
 window.CHESS={fromFen:fromFen,perft:perft,legal:legal,
   state:function(){return {turn:st.turn,over:over,board:st.b.join(''),moves:hist.map(function(h){return h.note}),busy:busy}},
   load:function(f){stopBot();token++;st=fromFen(f);hist=[];seen={};seen[key(st)]=1;sel=-1;last=null;promo=null;busy=false;moves=legal(st);over=result();draw()},
   think:function(f,l){var m=think(fromFen(f),l);return name(m.f)+name(m.t)+(m.promo||'')}};
 newGame();
+var invite=/[?&]game=([\w-]+)/.exec(location.search);
+if(invite)goOnline(invite[1]);
